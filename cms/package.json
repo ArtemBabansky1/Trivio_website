@@ -1,0 +1,15 @@
+{
+  "name": "trivio-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/start.mjs"
+  },
+  "dependencies": {
+    "@payloadcms/db-sqlite": "^3.94.2",
+    "cheerio": "^1.2.0",
+    "express": "^5.3.0",
+    "lucide-static": "^1.80.0",
+    "payload": "^3.94.2"
+  }
+}

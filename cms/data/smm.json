@@ -1,0 +1,249 @@
+{
+ "services": [
+  {
+   "title": "Google Tag Manager",
+   "provider": "gtm",
+   "category": "Менеджер тегов",
+   "identifier": "GTM-P3T3HCRD",
+   "description": "Опубликованный контейнер, версия 28.",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "Google Analytics 4",
+   "provider": "ga4",
+   "category": "Аналитика",
+   "identifier": "G-M5EYGEVK3N",
+   "description": "Теги событий GA4 внутри GTM.",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "Яндекс Метрика",
+   "provider": "ym",
+   "category": "Аналитика",
+   "identifier": "70290574",
+   "description": "Инициализация и вызовы reachGoal через GTM.",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "VK Реклама / Top.Mail.Ru",
+   "provider": "vk",
+   "category": "Рекламный пиксель",
+   "identifier": "3487838, 3578074, 3588972",
+   "description": "Разные ID используются для целей, просмотров GTM и счётчика в HTML.",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "Andata Tag Manager",
+   "provider": "andata",
+   "category": "Менеджер тегов",
+   "identifier": "",
+   "description": "На страницах подключён скрипт опубликованного контейнера.",
+   "source": "https://trivio.ru/",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "Tilda Statistics",
+   "provider": "tilda",
+   "category": "Статистика сайта",
+   "identifier": "",
+   "description": "Подключён tilda-stat. На главной включён сбор глубины прокрутки.",
+   "source": "https://trivio.ru/",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "Tilda Forms",
+   "provider": "forms",
+   "category": "Формы заявок",
+   "identifier": "",
+   "description": "Формы «Отправить запрос» и «Подключиться» содержат идентификаторы приёмщиков Tilda. После первой формы указан переход на /webinars_25. Конечная CRM из разметки не определяется.",
+   "source": "https://trivio.ru/",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "SalesNinja",
+   "provider": "salesninja",
+   "category": "Персонализация",
+   "identifier": "",
+   "description": "Загрузчик и инициализация в опубликованном теге GTM.",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт"
+  },
+  {
+   "provider": "calltracking",
+   "title": "Calltracking.ru",
+   "category": "Коллтрекинг",
+   "identifier": "68330.12915",
+   "description": "На страницах загружается скрипт подмены номера телефона.",
+   "source": "https://trivio.ru/",
+   "scope": "Действующий сайт"
+  },
+  {
+   "provider": "marquiz",
+   "title": "Marquiz",
+   "category": "Квиз",
+   "identifier": "6556e4fd5419780025d88d97",
+   "description": "Вызов Marquiz.init подключает квиз. Автооткрытие отключено.",
+   "source": "https://trivio.ru/",
+   "scope": "Действующий сайт"
+  },
+  {
+   "provider": "tgtrack",
+   "title": "TGTrack",
+   "category": "Атрибуция Telegram",
+   "identifier": "70290574",
+   "description": "На десяти посадочных страницах скрипт связывает переход в Telegram-канал trivio_ru с Яндекс Метрикой.",
+   "source": "https://trivio.ru/samolet-tg",
+   "scope": "Действующий сайт"
+  },
+  {
+   "provider": "tbank",
+   "title": "Т-Банк",
+   "category": "Партнёрская форма",
+   "identifier": "",
+   "description": "Встроенная партнёрская форма передаёт параметры кампании через адрес iframe.",
+   "source": "https://trivio.ru/tbank",
+   "scope": "Действующий сайт"
+  },
+  {
+   "provider": "powerbi",
+   "title": "Microsoft Power BI",
+   "category": "Встроенные отчёты",
+   "identifier": "",
+   "description": "На отдельных страницах размещены отчёты Power BI в iframe.",
+   "source": "https://trivio.ru/sluzba_podderzki_2",
+   "scope": "Действующий сайт"
+  },
+  {
+   "provider": "youtube",
+   "title": "YouTube",
+   "category": "Видео",
+   "identifier": "",
+   "description": "Плеер встроен в материалы блога.",
+   "source": "https://trivio.ru/blog/tpost/4dzz4u93h1-krilya-priyatnih-puteshestvii",
+   "scope": "Действующий сайт"
+  }
+ ],
+ "events": [
+  {
+   "title": "Переход или копирование телефона",
+   "trigger": "Ссылка tel: или копирование номера с фрагментом 707 / 023",
+   "identifier": "Clickorcopy_phone · tel123 · contact_phone",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт",
+   "description": "GA4 и Метрика получают цели по ссылке tel: или по условию копирования. Цель VK — contact_phone."
+  },
+  {
+   "title": "Действие с почтой",
+   "trigger": "Переход по адресу @trivio, копирование или контекстное меню ссылки mailto:",
+   "identifier": "copy_mail · copymail · contact_email",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт",
+   "description": "GA4 и VK получают события перехода по ссылке @trivio, копирования mailto: и контекстного меню. Метрика получает copymail при переходе и копировании."
+  },
+  {
+   "title": "Отправка формы",
+   "trigger": "Событие submit_form или появление сообщения об успехе",
+   "identifier": "submit_form · allforms · form_success",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт",
+   "description": "При submit_form настроены GA4, Метрика и VK. Видимость не менее 50% сообщения об успехе запускает цели GA4 и Метрики. Сам клик по кнопке заявки не доказывает отправку."
+  },
+  {
+   "title": "Прокрутка до конца",
+   "trigger": "Вертикальная прокрутка до 100%",
+   "identifier": "scroll100 · 100scroll",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт",
+   "description": "GA4 — scroll100, Метрика — 100scroll. Порог задаёт вертикальный триггер GTM."
+  },
+  {
+   "title": "Минута активности",
+   "trigger": "Событие active_true после 60 секунд",
+   "identifier": "60sec · 60_sec",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт",
+   "description": "GA4 — 60sec, Метрика — 60_sec. Условие задано скриптом активности посетителя."
+  },
+  {
+   "title": "Переход к кейсу",
+   "trigger": "Нажатие ссылки «Перейти к кейсу»",
+   "identifier": "calc_gotocase · calc_case",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт",
+   "description": "GA4 — calc_gotocase, Метрика — calc_case. Условие сравнивает текст ссылки."
+  },
+  {
+   "title": "Результат калькулятора",
+   "trigger": "Кнопка с классом js-btn-submit-form-calculate",
+   "identifier": "calc_getresult · calc_result",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт",
+   "description": "GA4 — calc_getresult, Метрика — calc_result. Условие сравнивает класс нажатого элемента."
+  },
+  {
+   "title": "Форма в кейсе",
+   "trigger": "Отправка формы js-form на пути /cases/",
+   "identifier": "calc_case_subform · form_case",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт",
+   "description": "GA4 — calc_case_subform, Метрика — form_case. Нужны событие формы, класс js-form и /cases/ в URL."
+  },
+  {
+   "title": "Активное время",
+   "trigger": "Скрипт ActiveScore с порогом 30 секунд",
+   "identifier": "Динамическая цель Метрики",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт",
+   "description": "Скрипт ActiveScore отправляет цель в Метрику. Порог — 30 секунд активности."
+  },
+  {
+   "title": "Просмотр страницы",
+   "trigger": "Событие pageView в dataLayer",
+   "identifier": "pageView",
+   "source": "https://www.googletagmanager.com/gtm.js?id=GTM-P3T3HCRD",
+   "scope": "Действующий сайт",
+   "description": "Тег GA4 берёт имя события из dataLayer и передаёт параметры page, title, referrer."
+  }
+ ],
+ "links": [
+  {
+   "title": "hr-link.ru",
+   "url": "https://hr-link.ru/?utm_source=ip&utm_medium=trivio&utm_campaign=article",
+   "description": "Размеченная ссылка со страницы /blog/tpost/0c2x9b2ay1-kedo-chto-eto-takoe-i-dlya-chego-nuzhno",
+   "source": "https://trivio.ru/blog/tpost/0c2x9b2ay1-kedo-chto-eto-takoe-i-dlya-chego-nuzhno",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "hr-link.ru",
+   "url": "https://hr-link.ru/business_trips?utm_source=ip&utm_medium=trivio&utm_campaign=article",
+   "description": "Размеченная ссылка со страницы /blog/tpost/0c2x9b2ay1-kedo-chto-eto-takoe-i-dlya-chego-nuzhno",
+   "source": "https://trivio.ru/blog/tpost/0c2x9b2ay1-kedo-chto-eto-takoe-i-dlya-chego-nuzhno",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "xn--80akibcicpdbetz7e2g.xn--p1ai",
+   "url": "https://xn--80akibcicpdbetz7e2g.xn--p1ai/questions/view/246705?utm_source=chatgpt.com",
+   "description": "Размеченная ссылка со страницы /blog/tpost/622y6ouvj1-komandirovka-v-filial-kompanii-kak-oform",
+   "source": "https://trivio.ru/blog/tpost/622y6ouvj1-komandirovka-v-filial-kompanii-kak-oform",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "volodarskogo.1586.cafe",
+   "url": "https://volodarskogo.1586.cafe/?utm_campaign=promo&utm_medium=cpc&utm_source=yandexkarta",
+   "description": "Размеченная ссылка со страницы /blog/tpost/s2urj5bdp1-komandirovka-v-tyumen",
+   "source": "https://trivio.ru/blog/tpost/s2urj5bdp1-komandirovka-v-tyumen",
+   "scope": "Действующий сайт"
+  },
+  {
+   "title": "yandex.ru",
+   "url": "https://yandex.ru/maps/50/perm/?from=mapframe&ll=56.239391%2C58.014288&mode=usermaps&source=mapframe&um=constructor%3A337ffa89234a431ba13bb8db9d8c743ade393fc074c5b40426cb2e8c9ef5671f&utm_source=mapframe&z=14",
+   "description": "Размеченная ссылка со страницы /blog/tpost/z007cxv8g1-komandirovka-v-perm",
+   "source": "https://trivio.ru/blog/tpost/z007cxv8g1-komandirovka-v-perm",
+   "scope": "Действующий сайт"
+  }
+ ]
+}

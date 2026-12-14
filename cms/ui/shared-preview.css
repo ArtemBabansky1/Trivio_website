@@ -1,0 +1,4 @@
+html{overflow:hidden;background:transparent}
+body{width:1320px;margin:0;zoom:calc(100vw / 1320px);background:#191919}
+body:has(#header-row){padding:32px 50px}
+#footer{margin:0;padding-inline:50px;width:100%;height:auto;border-radius:0}

@@ -1,0 +1,44 @@
+@font-face { font-family: 'Flight Symbols'; src:url('fonts/flight-symbols.ttf'); unicode-range:U+1F816; }
+.phone-ui { position:absolute; left:0; top:0; opacity:0; pointer-events:none; overflow:hidden; }
+.phone-screen-clip { position:absolute; left:4.5285%; top:2.2562%; width:90.943%; height:95.4512%; border-radius:15.36% / 7.09%; overflow:hidden; background:#f6f8fc; }
+.phone-screen-clip .screen { transform-origin:0 0; font-family:'TT Norms','Flight Symbols',sans-serif; color:#050505; font-synthesis:none; }
+.phone-screen-clip img { display:block; }
+.phone-screen-clip .glass { box-shadow:inset 0 .6px .5px rgba(255,255,255,.78); background-image:linear-gradient(140deg,rgba(255,255,255,.04),transparent 55%,rgba(255,255,255,.025)); }
+.phone-screen-clip .progressive-blur::before { content:''; position:absolute; inset:0; backdrop-filter:blur(2px); mask-image:linear-gradient(transparent,#000); pointer-events:none; }
+.phone-status { position:absolute; inset:0; width:100%; height:100%; clip-path:inset(0 0 92.48% 0); }
+#support-phone { cursor:pointer; border-radius:15%; }
+
+[data-entry="count"] { font-variant-numeric: tabular-nums; }
+[data-entry="columns"] > div { height: var(--column-height); }
+@media (prefers-reduced-motion:no-preference) {
+  .motion-ready [data-entry]:not([data-entered]) { opacity:0; }
+  [data-entry="object"],[data-entry="device"] { transform-origin:50% 75%; }
+  .motion-ready :is([data-entry="gauge"],[data-entry="columns"]):not([data-entered]) { opacity: 1; }
+  .analytics-sector { transform-box: view-box; transform-origin: 50% 50%; }
+  .motion-ready [data-entry="gauge"]:not([data-entered]) .analytics-sector { transform: rotate(-160deg); }
+  [data-entry="gauge"][data-entered] .analytics-sector {
+    animation: sweep-sector var(--hero-device-duration) var(--motion-ease-in-out) backwards;
+  }
+  .motion-ready [data-entry="columns"]:not([data-entered]) > div {
+    height: 25px;
+  }
+  [data-entry="columns"][data-entered] > div {
+    animation: grow-column var(--hero-device-duration) var(--motion-ease-in-out) 160ms backwards;
+  }
+  [role=tab],button,a { transition:background-color 170ms ease,color 170ms ease,filter 170ms ease; }
+  #cases article > a [data-name="Text:align"] > div { transition:background-color 240ms ease; }
+}
+@media print {
+  * { animation:none !important; }
+  [data-entry] { opacity:1 !important; transform:none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hero-panel { animation: hero-backdrop var(--motion-duration) var(--motion-ease-in-out) both; }
+}
+@keyframes hero-backdrop { from { background-color: var(--canvas); } to { background-color: var(--dark-panel); } }
+
+@keyframes sweep-sector { from { transform: rotate(-160deg); } to { transform: rotate(0); } }
+@keyframes grow-column {
+  from { height: 25px; }
+  to { height: var(--column-height); }
+}

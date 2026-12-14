@@ -1,0 +1,708 @@
+/* Layout and typography from the Figma component frames. */
+[class~="-rotate-45"] { rotate:-45deg; }
+[class~="-scale-y-100"] { scale:1 -1; }
+[class~="-translate-x-1/2"] { --tx:-50%; translate:var(--tx) var(--ty,0px); }
+[class~="-translate-y-1/2"] { --ty:-50%; translate:var(--tx,0px) var(--ty); }
+[class~="[text-box-edge:cap_alphabetic]"] { text-box-edge:cap alphabetic; }
+[class~="[text-box-trim:trim-both]"] { text-box-trim:trim-both; }
+[class~="[text-decoration-skip-ink:none]"] { text-decoration-skip-ink:none; }
+[class~="[text-underline-position:from-font]"] { text-underline-position:from-font; }
+[class~="[word-break:break-word]"] { word-break:break-word; }
+.absolute { position:absolute; }
+[class~="backdrop-blur-[16px]"] { backdrop-filter:blur(16px); }
+[class~="backdrop-blur-[24px]"] { backdrop-filter:blur(24px); }
+[class~="backdrop-blur-[8px]"] { backdrop-filter:blur(8px); }
+[class~="bg-[#0055fe]"] { background-color:var(--digital-blue); }
+[class~="bg-[#121214]"] { background-color:#121214; }
+[class~="bg-[#191919]"] { background-color:var(--dark-panel); }
+[class~="bg-[#242427]"] { background-color:#242427; }
+[class~="bg-[#464646]"] { background-color:var(--heading); }
+[class~="bg-[#e6eef5]"] { background-color:var(--gray); }
+[class~="bg-[#f5f5f7]"] { background-color:var(--canvas); }
+[class~="bg-[#f6f8fc]"] { background-color:var(--light-gray); }
+[class~="bg-[#ff5d5d]"] { background-color:#ff5d5d; }
+[class~="bg-[rgba(255,255,255,0.07)]"] { background-color:rgba(255,255,255,0.07); }
+[class~="bg-[rgba(255,255,255,0.12)]"] { background-color:rgba(255,255,255,0.12); }
+[class~="bg-[rgba(255,255,255,0.14)]"] { background-color:rgba(255,255,255,0.14); }
+[class~="bg-[rgba(255,255,255,0.92)]"] { background-color:rgba(255,255,255,0.92); }
+[class~="bg-[rgba(67,97,238,0.1)]"] { background-color:rgba(67,97,238,0.1); }
+[class~="bg-[var(--new-blue,#0055fe)]"] { background-color:var(--new-blue,#0055fe); }
+.bg-black { background:#000; }
+.bg-gradient-to-b { background:linear-gradient(to bottom,var(--from-color) 25%,var(--via-color) 52%,var(--to-color)); }
+.bg-white { background:var(--white); }
+.block { display:block; }
+.border { border-width:1px; }
+.border-10 { border-width:10px; }
+[class~="border-[#1c1b1e]"] { border-color:#1c1b1e; }
+[class~="border-[#4361ee]"] { border-color:var(--primary); }
+[class~="border-[#464646]"] { border-color:var(--heading); }
+[class~="border-[#767676]"] { border-color:#767676; }
+[class~="border-[#e6eef5]"] { border-color:var(--gray); }
+[class~="border-[0.433px]"] { border-color:0.433px; }
+[class~="border-[0.465px]"] { border-color:0.465px; }
+[class~="border-[0.597px]"] { border-color:0.597px; }
+[class~="border-[0.866px]"] { border-color:0.866px; }
+[class~="border-[rgba(0,0,0,0)]"] { border-color:rgba(0,0,0,0); }
+[class~="border-[rgba(255,255,255,0.1)]"] { border-color:rgba(255,255,255,0.1); }
+[class~="border-[rgba(255,255,255,0.16)]"] { border-color:rgba(255,255,255,0.16); }
+[class~="border-[rgba(255,255,255,0.2)]"] { border-color:rgba(255,255,255,0.2); }
+[class~="border-[rgba(255,255,255,0.25)]"] { border-color:rgba(255,255,255,0.25); }
+[class~="border-b-[0.433px]"] { border-bottom-width:0.433px; }
+[class~="border-b-[0.502px]"] { border-bottom-width:0.502px; }
+[class~="border-b-[0.644px]"] { border-bottom-width:0.644px; }
+[class~="border-b-[1.5px]"] { border-bottom-width:1.5px; }
+[class~="border-r-[1.5px]"] { border-right-width:1.5px; }
+.border-solid { border-style:solid; }
+.border-t { border-top-width:1px; }
+.col-1 { grid-column:1; }
+.col-2 { grid-column:2; }
+.col-3 { grid-column:3; }
+.col-4 { grid-column:4; }
+.content-stretch { align-content:stretch; }
+.contents { display:contents; }
+.decoration-from-font { text-decoration-thickness:from-font; }
+.decoration-solid { text-decoration-style:solid; }
+.flex { display:flex; }
+[class~="flex-[1_0_0]"] { flex:1 0 0; }
+[class~="flex-[216_0_0]"] { flex:216 0 0; }
+[class~="flex-[406.203_0_0]"] { flex:406.203 0 0; }
+.flex-col { flex-direction:column; }
+.flex-none { flex:none; }
+[class~="font-['Arimo:Regular']"] { font-family:'Arial',Arial,sans-serif; font-weight:400; }
+[class~="font-['Nunito_Sans:Medium']"] { font-family:'Nunito Sans',Arial,sans-serif; font-weight:500; }
+[class~="font-['Onest:Medium']"] { font-family:'Onest',Arial,sans-serif; font-weight:500; }
+[class~="font-['TT_Neoris:Medium']"] { font-family:'TT Neoris',Arial,sans-serif; font-weight:500; }
+[class~="font-['TT_Neoris:Regular']"] { font-family:'TT Neoris',Arial,sans-serif; font-weight:400; }
+[class~="font-['TT_Neoris_Hero:Medium']"] { font-family:'TT Neoris Hero',Arial,sans-serif; font-weight:500; }
+[class~="font-['TT_Neoris_Hero:Regular']"] { font-family:'TT Neoris Hero',Arial,sans-serif; font-weight:400; }
+[class~="font-['TT_Norms:Bold']"] { font-family:'TT Norms',Arial,sans-serif; font-weight:700; }
+[class~="font-['TT_Norms:Medium']"] { font-family:'TT Norms',Arial,sans-serif; font-weight:500; }
+[class~="font-['TT_Norms:Regular']"] { font-family:'TT Norms',Arial,sans-serif; font-weight:400; }
+.font-medium { font-weight:500; }
+.font-normal { font-weight:400; }
+[class~="from-1/4"] { --from-pos:25%; }
+[class~="from-[rgba(14,17,22,0)]"] { --from-color:rgba(14,17,22,0); }
+[class~="gap-[100px]"] { gap:100px; }
+[class~="gap-[10px]"] { gap:10px; }
+[class~="gap-[122px]"] { gap:122px; }
+[class~="gap-[16px]"] { gap:16px; }
+[class~="gap-[18px]"] { gap:18px; }
+[class~="gap-[19.129px]"] { gap:19.129px; }
+[class~="gap-[20px]"] { gap:20px; }
+[class~="gap-[24px]"] { gap:24px; }
+[class~="gap-[25px]"] { gap:25px; }
+[class~="gap-[3.7px]"] { gap:3.7px; }
+[class~="gap-[3.826px]"] { gap:3.826px; }
+[class~="gap-[30px]"] { gap:30px; }
+[class~="gap-[4.329px]"] { gap:4.329px; }
+[class~="gap-[4.745px]"] { gap:4.745px; }
+[class~="gap-[5.739px]"] { gap:5.739px; }
+[class~="gap-[50px]"] { gap:50px; }
+[class~="gap-[62px]"] { gap:62px; }
+[class~="gap-[7.4px]"] { gap:7.4px; }
+[class~="gap-[7.652px]"] { gap:7.652px; }
+[class~="gap-[8px]"] { gap:8px; }
+[class~="gap-x-[10px]"] { column-gap:10px; }
+[class~="gap-x-[20px]"] { column-gap:20px; }
+[class~="gap-x-[23px]"] { column-gap:23px; }
+[class~="gap-x-[24px]"] { column-gap:24px; }
+[class~="gap-y-[10px]"] { row-gap:10px; }
+[class~="gap-y-[20px]"] { row-gap:20px; }
+[class~="gap-y-[24px]"] { row-gap:24px; }
+[class~="gap-y-[64px]"] { row-gap:64px; }
+[class~="gap-y-[8px]"] { row-gap:8px; }
+.grid { display:grid; }
+[class~="grid-cols-[__239.20px_956.80px]"] { grid-template-columns:239.20px 956.80px; }
+[class~="grid-cols-[___147.56px_200.87px_147.57px]"] { grid-template-columns:147.56px 200.87px 147.57px; }
+[class~="grid-cols-[max-content]"] { grid-template-columns:max-content; }
+[class~="grid-cols-[repeat(2,minmax(0,1fr))]"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+[class~="grid-cols-[repeat(3,minmax(0,1fr))]"] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+[class~="grid-cols-[repeat(4,fit-content(100%))]"] { grid-template-columns:repeat(4,fit-content(100%)); }
+[class~="grid-rows-[_140.40px]"] { grid-template-rows:140.40px; }
+[class~="grid-rows-[_147.57px]"] { grid-template-rows:147.57px; }
+[class~="grid-rows-[_166.39px]"] { grid-template-rows:166.39px; }
+[class~="grid-rows-[_530.88px]"] { grid-template-rows:530.88px; }
+[class~="grid-rows-[_650px]"] { grid-template-rows:650px; }
+[class~="grid-rows-[max-content]"] { grid-template-rows:max-content; }
+[class~="grid-rows-[repeat(1,minmax(0,1fr))]"] { grid-template-rows:repeat(1,minmax(0,1fr)); }
+[class~="grid-rows-[repeat(2,minmax(0,1fr))]"] { grid-template-rows:repeat(2,minmax(0,1fr)); }
+.h-0 { height:0; }
+[class~="h-[0.74px]"] { height:0.74px; }
+[class~="h-[105.297px]"] { height:105.297px; }
+[class~="h-[109.195px]"] { height:109.195px; }
+[class~="h-[114.02%]"] { height:114.02%; }
+[class~="h-[116.61px]"] { height:116.61px; }
+[class~="h-[126.75%]"] { height:126.75%; }
+[class~="h-[127.652px]"] { height:127.652px; }
+[class~="h-[130px]"] { height:130px; }
+[class~="h-[134.55%]"] { height:134.55%; }
+[class~="h-[142.06%]"] { height:142.06%; }
+[class~="h-[147.57px]"] { height:147.57px; }
+[class~="h-[151.967px]"] { height:151.967px; }
+[class~="h-[152.23px]"] { height:152.23px; }
+[class~="h-[153.72%]"] { height:153.72%; }
+[class~="h-[162.79%]"] { height:162.79%; }
+[class~="h-[165.43%]"] { height:165.43%; }
+[class~="h-[166px]"] { height:166px; }
+[class~="h-[16px]"] { height:16px; }
+[class~="h-[17.02px]"] { height:17.02px; }
+[class~="h-[176.867px]"] { height:176.867px; }
+[class~="h-[18.398px]"] { height:18.398px; }
+[class~="h-[180px]"] { height:180px; }
+[class~="h-[18px]"] { height:18px; }
+[class~="h-[190.134px]"] { height:190.134px; }
+[class~="h-[195.266px]"] { height:195.266px; }
+[class~="h-[211.522px]"] { height:211.522px; }
+[class~="h-[225.154px]"] { height:225.154px; }
+[class~="h-[228.787px]"] { height:228.787px; }
+[class~="h-[246.875px]"] { height:246.875px; }
+[class~="h-[249px]"] { height:249px; }
+[class~="h-[258px]"] { height:258px; }
+[class~="h-[25px]"] { height:25px; }
+[class~="h-[26.781px]"] { height:26.781px; }
+[class~="h-[268.562px]"] { height:268.562px; }
+[class~="h-[27.814px]"] { height:27.814px; }
+[class~="h-[270px]"] { height:270px; }
+[class~="h-[275.9px]"] { height:275.9px; }
+[class~="h-[29px]"] { height:29px; }
+[class~="h-[30.012px]"] { height:30.012px; }
+[class~="h-[312.657px]"] { height:312.657px; }
+[class~="h-[32.597px]"] { height:32.597px; }
+[class~="h-[32.5px]"] { height:32.5px; }
+[class~="h-[32.82px]"] { height:32.82px; }
+[class~="h-[36.797px]"] { height:36.797px; }
+[class~="h-[393.192px]"] { height:393.192px; }
+[class~="h-[395.973px]"] { height:395.973px; }
+[class~="h-[40px]"] { height:40px; }
+[class~="h-[42px]"] { height:42px; }
+[class~="h-[435px]"] { height:435px; }
+[class~="h-[437.781px]"] { height:437.781px; }
+[class~="h-[44.195px]"] { height:44.195px; }
+[class~="h-[443px]"] { height:443px; }
+[class~="h-[445.402px]"] { height:445.402px; }
+[class~="h-[46.619px]"] { height:46.619px; }
+[class~="h-[463px]"] { height:463px; }
+[class~="h-[49.344px]"] { height:49.344px; }
+[class~="h-[500px]"] { height:500px; }
+[class~="h-[50px]"] { height:50px; }
+[class~="h-[52px]"] { height:52px; }
+[class~="h-[530.875px]"] { height:530.875px; }
+[class~="h-[55.195px]"] { height:55.195px; }
+[class~="h-[55.898px]"] { height:55.898px; }
+[class~="h-[564.286px]"] { height:564.286px; }
+[class~="h-[57.548px]"] { height:57.548px; }
+[class~="h-[583.471px]"] { height:583.471px; }
+[class~="h-[60.316px]"] { height:60.316px; }
+[class~="h-[610px]"] { height:610px; }
+[class~="h-[620.124px]"] { height:620.124px; }
+[class~="h-[639.562px]"] { height:639.562px; }
+[class~="h-[650px]"] { height:650px; }
+[class~="h-[65px]"] { height:65px; }
+[class~="h-[68.898px]"] { height:68.898px; }
+[class~="h-[72.797px]"] { height:72.797px; }
+[class~="h-[76.695px]"] { height:76.695px; }
+[class~="h-[80.594px]"] { height:80.594px; }
+[class~="h-[hypot(67.7797cqw,-32.2203cqh)]"] { height:hypot(67.7797cqw,-32.2203cqh); }
+.h-full { height:100%; }
+.heading-line { display:block; }
+.inline-grid { display:inline-grid; }
+.inset-0 { inset:0; }
+[class~="inset-[-2px_0_0_0]"] { inset:-2px 0 0 0; }
+[class~="inset-[24.89%_-28.19%_-36.22%_44.7%]"] { inset:24.89% -28.19% -36.22% 44.7%; }
+[class~="inset-[75.5%_30.8%_21.73%_65.52%]"] { inset:75.5% 30.8% 21.73% 65.52%; }
+.items-center { align-items:center; }
+.items-end { align-items:end; }
+.items-start { align-items:start; }
+.justify-between { justify-content:space-between; }
+.justify-center { justify-content:center; }
+.justify-end { justify-content:end; }
+.justify-self-start { justify-self:start; }
+.justify-self-stretch { justify-self:stretch; }
+[class~="leading-[0]"] { line-height:0; }
+[class~="leading-[1.18]"] { line-height:1.18; }
+[class~="leading-[1.1]"] { line-height:1.1; }
+[class~="leading-[1.2]"] { line-height:1.2; }
+[class~="leading-[1.4]"] { line-height:1.4; }
+[class~="leading-[10.36px]"] { line-height:10.36px; }
+[class~="leading-[12.243px]"] { line-height:12.243px; }
+[class~="leading-[12.328px]"] { line-height:12.328px; }
+[class~="leading-[13.285px]"] { line-height:13.285px; }
+[class~="leading-[16.561px]"] { line-height:16.561px; }
+[class~="leading-[18.4px]"] { line-height:18.4px; }
+[class~="leading-[18px]"] { line-height:18px; }
+[class~="leading-[19.2px]"] { line-height:19.2px; }
+[class~="leading-[20.8px]"] { line-height:20.8px; }
+[class~="leading-[32.2px]"] { line-height:32.2px; }
+[class~="leading-[48.3px]"] { line-height:48.3px; }
+[class~="leading-[5.356px]"] { line-height:5.356px; }
+[class~="leading-[51.84px]"] { line-height:51.84px; }
+[class~="leading-[63.6px]"] { line-height:63.6px; }
+[class~="leading-[8.88px]"] { line-height:8.88px; }
+.leading-none { line-height:1; }
+.left-0 { left:0; }
+[class~="left-1/2"] { left:50%; }
+[class~="left-[-12.85%]"] { left:-12.85%; }
+[class~="left-[-14.56%]"] { left:-14.56%; }
+[class~="left-[-7.81%]"] { left:-7.81%; }
+[class~="left-[-76.89%]"] { left:-76.89%; }
+[class~="left-[11.93px]"] { left:11.93px; }
+[class~="left-[118.63px]"] { left:118.63px; }
+[class~="left-[122.46px]"] { left:122.46px; }
+[class~="left-[127.51px]"] { left:127.51px; }
+[class~="left-[12px]"] { left:12px; }
+[class~="left-[130px]"] { left:130px; }
+[class~="left-[134.41px]"] { left:134.41px; }
+[class~="left-[145.71px]"] { left:145.71px; }
+[class~="left-[15.71px]"] { left:15.71px; }
+[class~="left-[153.54px]"] { left:153.54px; }
+[class~="left-[160.97px]"] { left:160.97px; }
+[class~="left-[17.93px]"] { left:17.93px; }
+[class~="left-[18px]"] { left:18px; }
+[class~="left-[236.77px]"] { left:236.77px; }
+[class~="left-[275.92px]"] { left:275.92px; }
+[class~="left-[294px]"] { left:294px; }
+[class~="left-[30px]"] { left:30px; }
+[class~="left-[313.21px]"] { left:313.21px; }
+[class~="left-[350.61px]"] { left:350.61px; }
+[class~="left-[36.36px]"] { left:36.36px; }
+[class~="left-[54.2px]"] { left:54.2px; }
+[class~="left-[63.81px]"] { left:63.81px; }
+[class~="left-[904.03px]"] { left:904.03px; }
+[class~="max-w-[489.21600341796875px]"] { max-width:489.21600341796875px; }
+.max-w-none { max-width:none; }
+.mb-0 { margin-bottom:0; }
+[class~="min-h-[200px]"] { min-height:200px; }
+[class~="min-h-[260px]"] { min-height:260px; }
+[class~="min-h-[40px]"] { min-height:40px; }
+[class~="min-h-[42px]"] { min-height:42px; }
+[class~="min-h-[50px]"] { min-height:50px; }
+.min-h-px { min-height:1px; }
+.min-w-full { min-width:100%; }
+.min-w-px { min-width:1px; }
+.ml-0 { margin-left:0; }
+[class~="ml-[39.17px]"] { margin-left:39.17px; }
+.mt-0 { margin-top:0; }
+[class~="mt-[12.75px]"] { margin-top:12.75px; }
+[class~="mt-[14.64px]"] { margin-top:14.64px; }
+.not-italic { font-style:normal; }
+.object-bottom { object-position:bottom; }
+.object-cover { object-fit:cover; }
+.opacity-38 { opacity:0.38; }
+.opacity-50 { opacity:0.5; }
+.opacity-92 { opacity:0.92; }
+.overflow-clip { overflow:clip; }
+.overflow-hidden { overflow:hidden; }
+[class~="p-[10px]"] { padding:10px; }
+[class~="p-[12px]"] { padding:12px; }
+[class~="p-[20px]"] { padding:20px; }
+[class~="p-[27px]"] { padding:27px; }
+[class~="p-[28px]"] { padding:28px; }
+[class~="p-[30px]"] { padding:30px; }
+[class~="pb-[11.477px]"] { padding-bottom:11.477px; }
+[class~="pb-[13.071px]"] { padding-bottom:13.071px; }
+[class~="pb-[14.234px]"] { padding-bottom:14.234px; }
+[class~="pb-[20px]"] { padding-bottom:20px; }
+[class~="pb-[5.739px]"] { padding-bottom:5.739px; }
+[class~="pb-[56px]"] { padding-bottom:56px; }
+[class~="pb-[6px]"] { padding-bottom:6px; }
+[class~="pb-[8.505px]"] { padding-bottom:8.505px; }
+[class~="pl-[14.8px]"] { padding-left:14.8px; }
+[class~="pl-[19.129px]"] { padding-left:19.129px; }
+[class~="pl-[20px]"] { padding-left:20px; }
+[class~="pl-[34.161px]"] { padding-left:34.161px; }
+[class~="pl-[41.753px]"] { padding-left:41.753px; }
+.place-items-start { place-items:start; }
+.pointer-events-none { pointer-events:none; }
+[class~="pr-[25.114px]"] { padding-right:25.114px; }
+[class~="pr-[30px]"] { padding-right:30px; }
+[class~="pr-[37.008px]"] { padding-right:37.008px; }
+[class~="pr-[38.906px]"] { padding-right:38.906px; }
+[class~="pr-[6px]"] { padding-right:6px; }
+[class~="pt-[10px]"] { padding-top:10px; }
+[class~="pt-[14.8px]"] { padding-top:14.8px; }
+[class~="pt-[14px]"] { padding-top:14px; }
+[class~="pt-[15.303px]"] { padding-top:15.303px; }
+[class~="pt-[18px]"] { padding-top:18px; }
+[class~="pt-[22px]"] { padding-top:22px; }
+[class~="pt-[24px]"] { padding-top:24px; }
+[class~="pt-[2px]"] { padding-top:2px; }
+[class~="pt-[3.826px]"] { padding-top:3.826px; }
+[class~="pt-[4.44px]"] { padding-top:4.44px; }
+[class~="pt-[42px]"] { padding-top:42px; }
+[class~="pt-[46px]"] { padding-top:46px; }
+[class~="pt-[5.694px]"] { padding-top:5.694px; }
+[class~="pt-[50px]"] { padding-top:50px; }
+[class~="pt-[6.562px]"] { padding-top:6.562px; }
+[class~="pt-[6px]"] { padding-top:6px; }
+[class~="px-[10.351px]"] { padding-inline:10.351px; }
+[class~="px-[11.477px]"] { padding-inline:11.477px; }
+[class~="px-[12px]"] { padding-inline:12px; }
+[class~="px-[14.234px]"] { padding-inline:14.234px; }
+[class~="px-[14.8px]"] { padding-inline:14.8px; }
+[class~="px-[15px]"] { padding-inline:15px; }
+[class~="px-[16px]"] { padding-inline:16px; }
+[class~="px-[17.01px]"] { padding-inline:17.01px; }
+[class~="px-[18px]"] { padding-inline:18px; }
+[class~="px-[19.129px]"] { padding-inline:19.129px; }
+[class~="px-[20px]"] { padding-inline:20px; }
+[class~="px-[23px]"] { padding-inline:23px; }
+[class~="px-[300px]"] { padding-inline:300px; }
+[class~="px-[30px]"] { padding-inline:30px; }
+[class~="px-[330px]"] { padding-inline:330px; }
+[class~="py-[100px]"] { padding-block:100px; }
+[class~="py-[10px]"] { padding-block:10px; }
+[class~="py-[11.1px]"] { padding-block:11.1px; }
+[class~="py-[11.477px]"] { padding-block:11.477px; }
+[class~="py-[14px]"] { padding-block:14px; }
+[class~="py-[15px]"] { padding-block:15px; }
+[class~="py-[20px]"] { padding-block:20px; }
+[class~="py-[3.826px]"] { padding-block:3.826px; }
+[class~="py-[5.175px]"] { padding-block:5.175px; }
+[class~="py-[50px]"] { padding-block:50px; }
+[class~="py-[5px]"] { padding-block:5px; }
+[class~="py-[8px]"] { padding-block:8px; }
+[class~="py-[9.489px]"] { padding-block:9.489px; }
+.relative { position:relative; }
+.rotate-135 { rotate:135deg; }
+.rotate-90 { rotate:90deg; }
+[class~="rotate-[-115.42deg]"] { rotate:-115.42deg; }
+[class~="rotate-[14.45deg]"] { rotate:14.45deg; }
+[class~="rotate-[18.51deg]"] { rotate:18.51deg; }
+[class~="rotate-[19.51deg]"] { rotate:19.51deg; }
+[class~="rounded-[11.477px]"] { border-radius:11.477px; }
+[class~="rounded-[15px]"] { border-radius:15px; }
+[class~="rounded-[17.01px]"] { border-radius:17.01px; }
+[class~="rounded-[17.216px]"] { border-radius:17.216px; }
+[class~="rounded-[18px]"] { border-radius:18px; }
+[class~="rounded-[19.538px]"] { border-radius:19.538px; }
+[class~="rounded-[20px]"] { border-radius:20px; }
+[class~="rounded-[22px]"] { border-radius:22px; }
+[class~="rounded-[24.458px]"] { border-radius:24.458px; }
+[class~="rounded-[24px]"] { border-radius:24px; }
+[class~="rounded-[28px]"] { border-radius:28px; }
+[class~="rounded-[2px]"] { border-radius:2px; }
+[class~="rounded-[30px]"] { border-radius:30px; }
+[class~="rounded-[35px]"] { border-radius:35px; }
+[class~="rounded-[4px]"] { border-radius:4px; }
+[class~="rounded-[5.739px]"] { border-radius:5.739px; }
+[class~="rounded-[50px]"] { border-radius:50px; }
+[class~="rounded-[60px]"] { border-radius:60px; }
+[class~="rounded-[7.763px]"] { border-radius:7.763px; }
+[class~="rounded-[97.678px]"] { border-radius:97.678px; }
+[class~="rounded-[999px]"] { border-radius:999px; }
+.row-1 { grid-row:1; }
+.self-center { align-self:center; }
+.self-end { align-self:end; }
+.self-start { align-self:start; }
+.self-stretch { align-self:stretch; }
+[class~="shadow-[-4px_0px_11px_0px_rgba(0,0,0,0.15)]"] { box-shadow:-4px 0px 11px 0px rgba(0,0,0,0.15); }
+[class~="shadow-[0px_0.866px_4.329px_0px_rgba(0,0,0,0.1)]"] { box-shadow:0px 0.866px 4.329px 0px rgba(0,0,0,0.1); }
+[class~="shadow-[0px_0.93px_4.652px_0px_rgba(0,0,0,0.1)]"] { box-shadow:0px 0.93px 4.652px 0px rgba(0,0,0,0.1); }
+[class~="shadow-[0px_1.193px_5.965px_0px_rgba(0,0,0,0.1)]"] { box-shadow:0px 1.193px 5.965px 0px rgba(0,0,0,0.1); }
+.shrink-0 { flex-shrink:0; }
+[class~="size-[10px]"] { width:10px; height:10px; }
+[class~="size-[14.142px]"] { width:14.142px; height:14.142px; }
+[class~="size-[147.563px]"] { width:147.563px; height:147.563px; }
+[class~="size-[147.57px]"] { width:147.57px; height:147.57px; }
+[class~="size-[16.402px]"] { width:16.402px; height:16.402px; }
+[class~="size-[16px]"] { width:16px; height:16px; }
+[class~="size-[18.5px]"] { width:18.5px; height:18.5px; }
+[class~="size-[18px]"] { width:18px; height:18px; }
+[class~="size-[20px]"] { width:20px; height:20px; }
+[class~="size-[22px]"] { width:22px; height:22px; }
+[class~="size-[23px]"] { width:23px; height:23px; }
+[class~="size-[24px]"] { width:24px; height:24px; }
+[class~="size-[40px]"] { width:40px; height:40px; }
+[class~="size-[44px]"] { width:44px; height:44px; }
+[class~="size-[7.652px]"] { width:7.652px; height:7.652px; }
+[class~="size-[8px]"] { width:8px; height:8px; }
+.size-full { width:100%; height:100%; }
+[class~="text-[#050505]"] { color:var(--black); }
+[class~="text-[#171719]"] { color:#171719; }
+[class~="text-[#1e1e1e]"] { color:#1e1e1e; }
+[class~="text-[#4361ee]"] { color:var(--primary); }
+[class~="text-[#464646]"] { color:var(--heading); }
+[class~="text-[#64646a]"] { color:#64646a; }
+[class~="text-[#8394a7]"] { color:var(--dark-gray); }
+[class~="text-[#9aa3b2]"] { color:#9aa3b2; }
+[class~="text-[#a0a0a8]"] { color:#a0a0a8; }
+[class~="text-[#f5f5f7]"] { color:var(--canvas); }
+[class~="text-[10.36px]"] { font-size:10.36px; }
+[class~="text-[11.387px]"] { font-size:11.387px; }
+[class~="text-[12.421px]"] { font-size:12.421px; }
+[class~="text-[12px]"] { font-size:12px; }
+[class~="text-[13.285px]"] { font-size:13.285px; }
+[class~="text-[13.39px]"] { font-size:13.39px; }
+[class~="text-[13.608px]"] { font-size:13.608px; }
+[class~="text-[16px]"] { font-size:16px; }
+[class~="text-[20px]"] { font-size:20px; }
+[class~="text-[25px]"] { font-size:25px; }
+[class~="text-[28px]"] { font-size:28px; }
+[class~="text-[30px]"] { font-size:30px; }
+[class~="text-[40px]"] { font-size:40px; }
+[class~="text-[42px]"] { font-size:42px; }
+[class~="text-[48px]"] { font-size:48px; }
+[class~="text-[60px]"] { font-size:60px; }
+[class~="text-[7.652px]"] { font-size:7.652px; }
+[class~="text-[8.88px]"] { font-size:8.88px; }
+[class~="text-[9.182px]"] { font-size:9.182px; }
+[class~="text-[rgba(255,255,255,0.72)]"] { color:rgba(255,255,255,0.72); }
+[class~="text-[rgba(255,255,255,0.82)]"] { color:rgba(255,255,255,0.82); }
+[class~="text-[rgba(255,255,255,0.85)]"] { color:rgba(255,255,255,0.85); }
+.text-balance { text-wrap:balance; }
+.text-black { color:#000; }
+.text-center { text-align:center; }
+.text-pretty { text-wrap:pretty; }
+.text-right { text-align:right; }
+.text-white { color:var(--white); }
+[class~="to-[rgba(14,17,22,0.96)]"] { --to-color:rgba(14,17,22,0.96); }
+.top-0 { top:0; }
+[class~="top-[-18.54%]"] { top:-18.54%; }
+[class~="top-[-4.04%]"] { top:-4.04%; }
+[class~="top-[-7.64%]"] { top:-7.64%; }
+[class~="top-[-9.19%]"] { top:-9.19%; }
+[class~="top-[103.47px]"] { top:103.47px; }
+[class~="top-[118.03px]"] { top:118.03px; }
+[class~="top-[119px]"] { top:119px; }
+[class~="top-[134px]"] { top:134px; }
+[class~="top-[14.5px]"] { top:14.5px; }
+[class~="top-[14.93px]"] { top:14.93px; }
+[class~="top-[157px]"] { top:157px; }
+[class~="top-[172.73px]"] { top:172.73px; }
+[class~="top-[177.68px]"] { top:177.68px; }
+[class~="top-[18px]"] { top:18px; }
+[class~="top-[252.72px]"] { top:252.72px; }
+[class~="top-[27.96px]"] { top:27.96px; }
+[class~="top-[278.22px]"] { top:278.22px; }
+[class~="top-[284.02px]"] { top:284.02px; }
+[class~="top-[310.41px]"] { top:310.41px; }
+[class~="top-[342.61px]"] { top:342.61px; }
+[class~="top-[361.01px]"] { top:361.01px; }
+[class~="top-[37.09px]"] { top:37.09px; }
+[class~="top-[51px]"] { top:51px; }
+[class~="top-[57.88px]"] { top:57.88px; }
+[class~="top-[70.84px]"] { top:70.84px; }
+[class~="top-[74.42px]"] { top:74.42px; }
+[class~="top-[88.48px]"] { top:88.48px; }
+[class~="top-[90px]"] { top:90px; }
+[class~="top-[calc(50%+9.59px)]"] { top:calc(50% + 9.59px); }
+[class~="tracking-[-0.16px]"] { letter-spacing:-0.16px; }
+[class~="tracking-[-0.2px]"] { letter-spacing:-0.2px; }
+[class~="tracking-[-0.42px]"] { letter-spacing:-0.42px; }
+[class~="tracking-[-0.6px]"] { letter-spacing:-0.6px; }
+[class~="tracking-[-0.7px]"] { letter-spacing:-0.7px; }
+[class~="tracking-[-1.05px]"] { letter-spacing:-1.05px; }
+[class~="tracking-[-1.2px]"] { letter-spacing:-1.2px; }
+[class~="tracking-[-1.68px]"] { letter-spacing:-1.68px; }
+.underline { text-decoration:underline; }
+[class~="via-[52%]"] { --via-pos:52%; }
+[class~="via-[rgba(14,17,22,0.55)]"] { --via-color:rgba(14,17,22,0.55); }
+.w-0 { width:0; }
+[class~="w-[1033.917px]"] { width:1033.917px; }
+[class~="w-[110.425px]"] { width:110.425px; }
+[class~="w-[111.49%]"] { width:111.49%; }
+[class~="w-[114.61px]"] { width:114.61px; }
+[class~="w-[120.41%]"] { width:120.41%; }
+[class~="w-[1220px]"] { width:1220px; }
+[class~="w-[123.226px]"] { width:123.226px; }
+[class~="w-[128.563px]"] { width:128.563px; }
+[class~="w-[131.546px]"] { width:131.546px; }
+[class~="w-[132.23%]"] { width:132.23%; }
+[class~="w-[132px]"] { width:132px; }
+[class~="w-[133.667px]"] { width:133.667px; }
+[class~="w-[135.242px]"] { width:135.242px; }
+[class~="w-[14.8px]"] { width:14.8px; }
+[class~="w-[16.031px]"] { width:16.031px; }
+[class~="w-[168.678px]"] { width:168.678px; }
+[class~="w-[182.253px]"] { width:182.253px; }
+[class~="w-[1820.002px]"] { width:1820.002px; }
+[class~="w-[1820px]"] { width:1820px; }
+[class~="w-[1895px]"] { width:1895px; }
+[class~="w-[190.524px]"] { width:190.524px; }
+[class~="w-[190.586px]"] { width:190.586px; }
+[class~="w-[194.455px]"] { width:194.455px; }
+[class~="w-[199.661px]"] { width:199.661px; }
+[class~="w-[200.867px]"] { width:200.867px; }
+[class~="w-[203.751px]"] { width:203.751px; }
+[class~="w-[213.271px]"] { width:213.271px; }
+[class~="w-[221.195px]"] { width:221.195px; }
+[class~="w-[221.203px]"] { width:221.203px; }
+[class~="w-[222px]"] { width:222px; }
+[class~="w-[234.191px]"] { width:234.191px; }
+[class~="w-[239.101px]"] { width:239.101px; }
+[class~="w-[240.325px]"] { width:240.325px; }
+[class~="w-[245.315px]"] { width:245.315px; }
+[class~="w-[245.346px]"] { width:245.346px; }
+[class~="w-[255.245px]"] { width:255.245px; }
+[class~="w-[257.717px]"] { width:257.717px; }
+[class~="w-[259px]"] { width:259px; }
+[class~="w-[25px]"] { width:25px; }
+[class~="w-[260.577px]"] { width:260.577px; }
+[class~="w-[273.27%]"] { width:273.27%; }
+[class~="w-[28.311px]"] { width:28.311px; }
+[class~="w-[285.971px]"] { width:285.971px; }
+[class~="w-[286.975px]"] { width:286.975px; }
+[class~="w-[299.068px]"] { width:299.068px; }
+[class~="w-[299.534px]"] { width:299.534px; }
+[class~="w-[300.584px]"] { width:300.584px; }
+[class~="w-[309.135px]"] { width:309.135px; }
+[class~="w-[309.617px]"] { width:309.617px; }
+[class~="w-[310.006px]"] { width:310.006px; }
+[class~="w-[312.184px]"] { width:312.184px; }
+[class~="w-[336.664px]"] { width:336.664px; }
+[class~="w-[342.664px]"] { width:342.664px; }
+[class~="w-[343px]"] { width:343px; }
+[class~="w-[353px]"] { width:353px; }
+[class~="w-[3626.648px]"] { width:3626.648px; }
+[class~="w-[366.455px]"] { width:366.455px; }
+[class~="w-[406.656px]"] { width:406.656px; }
+[class~="w-[406.664px]"] { width:406.664px; }
+[class~="w-[421px]"] { width:421px; }
+[class~="w-[426.455px]"] { width:426.455px; }
+[class~="w-[44.6px]"] { width:44.6px; }
+[class~="w-[446.734px]"] { width:446.734px; }
+[class~="w-[447px]"] { width:447px; }
+[class~="w-[470.438px]"] { width:470.438px; }
+[class~="w-[470px]"] { width:470px; }
+[class~="w-[480.5px]"] { width:480.5px; }
+[class~="w-[480px]"] { width:480px; }
+[class~="w-[481px]"] { width:481px; }
+[class~="w-[502.734px]"] { width:502.734px; }
+[class~="w-[502px]"] { width:502px; }
+[class~="w-[534.123px]"] { width:534.123px; }
+[class~="w-[540.5px]"] { width:540.5px; }
+[class~="w-[546.506px]"] { width:546.506px; }
+[class~="w-[550px]"] { width:550px; }
+[class~="w-[560px]"] { width:560px; }
+[class~="w-[577.547px]"] { width:577.547px; }
+[class~="w-[59.809px]"] { width:59.809px; }
+[class~="w-[652.418px]"] { width:652.418px; }
+[class~="w-[65px]"] { width:65px; }
+[class~="w-[66.352px]"] { width:66.352px; }
+[class~="w-[678px]"] { width:678px; }
+[class~="w-[790px]"] { width:790px; }
+[class~="w-[89.676px]"] { width:89.676px; }
+[class~="w-[8px]"] { width:8px; }
+[class~="w-[92.046px]"] { width:92.046px; }
+[class~="w-[93.924px]"] { width:93.924px; }
+[class~="w-[98.225px]"] { width:98.225px; }
+[class~="w-[hypot(-32.2203cqw,-67.7797cqh)]"] { width:hypot(-32.2203cqw,-67.7797cqh); }
+[class~="w-[min-content]"] { width:min-content; }
+.w-full { width:100%; }
+.whitespace-nowrap { white-space:nowrap; }
+.whitespace-pre { white-space:pre; }
+.whitespace-pre-wrap { white-space:pre-wrap; }
+
+[class~="bg-[#282828]"] { background-color:#282828; }
+[class~="bg-[#eaeef4]"] { background-color:var(--trivio-white); }
+[class~="bg-[#ec72ff]"] { background-color:#ec72ff; }
+[class~="h-[122.23%]"] { height:122.23%; }
+[class~="h-[578.357px]"] { height:578.357px; }
+[class~="inset-[-0.74%_-0.61%]"] { inset:-0.74% -0.61%; }
+[class~="inset-[26.74%_24.88%_7.36%_24.88%]"] { inset:26.74% 24.88% 7.36% 24.88%; }
+[class~="inset-[72.09%_14.04%_17.83%_79.56%]"] { inset:72.09% 14.04% 17.83% 79.56%; }
+[class~="left-[-9.26%]"] { left:-9.26%; }
+[class~="left-[0.33px]"] { left:0.33px; }
+[class~="left-[5.56px]"] { left:5.56px; }
+[class~="py-[27px]"] { padding-block:27px; }
+[class~="text-[#0055fe]"] { color:var(--digital-blue); }
+[class~="text-[#191919]"] { color:var(--dark-panel); }
+[class~="top-[26.02px]"] { top:26.02px; }
+[class~="top-[6.69px]"] { top:6.69px; }
+[class~="w-[1004.897px]"] { width:1004.897px; }
+[class~="w-[118.55%]"] { width:118.55%; }
+[class~="w-[406px]"] { width:406px; }
+
+[class~="bg-[rgba(234,238,244,0.7)]"] { background-color:rgba(234,238,244,0.7); }
+[class~="bg-[rgba(255,255,255,0.5)]"] { background-color:rgba(255,255,255,0.5); }
+[class~="bg-[rgba(255,255,255,0.7)]"] { background-color:rgba(255,255,255,0.7); }
+[class~="h-[11.925px]"] { height:11.925px; }
+[class~="h-[120.39%]"] { height:120.39%; }
+[class~="h-[14.906px]"] { height:14.906px; }
+[class~="h-[156px]"] { height:156px; }
+[class~="h-[157px]"] { height:157px; }
+[class~="h-[164.47%]"] { height:164.47%; }
+[class~="h-[175.76%]"] { height:175.76%; }
+[class~="h-[179.615px]"] { height:179.615px; }
+[class~="h-[191px]"] { height:191px; }
+[class~="h-[199.913px]"] { height:199.913px; }
+[class~="h-[205.164px]"] { height:205.164px; }
+[class~="h-[211.502px]"] { height:211.502px; }
+[class~="h-[230.087px]"] { height:230.087px; }
+[class~="h-[250px]"] { height:250px; }
+[class~="h-[256.498px]"] { height:256.498px; }
+[class~="h-[326.009px]"] { height:326.009px; }
+[class~="h-[396.864px]"] { height:396.864px; }
+[class~="h-[62.607px]"] { height:62.607px; }
+[class~="h-[72.481px]"] { height:72.481px; }
+[class~="h-[73.974px]"] { height:73.974px; }
+[class~="h-[95.401px]"] { height:95.401px; }
+[class~="inset-[-12.08%_-7.55%]"] { inset:-12.08% -7.55%; }
+[class~="inset-[-13.42%]"] { inset:-13.42%; }
+[class~="inset-[-15.09%_-7.55%]"] { inset:-15.09% -7.55%; }
+.justify-self-center { justify-self:center; }
+[class~="left-[-0.04px]"] { left:-0.04px; }
+[class~="left-[-0.12px]"] { left:-0.12px; }
+[class~="left-[-10.21%]"] { left:-10.21%; }
+[class~="left-[-15.59%]"] { left:-15.59%; }
+[class~="left-[-57.87px]"] { left:-57.87px; }
+[class~="left-[112.9px]"] { left:112.9px; }
+[class~="left-[134px]"] { left:134px; }
+[class~="left-[141px]"] { left:141px; }
+[class~="left-[142px]"] { left:142px; }
+[class~="left-[388.15px]"] { left:388.15px; }
+[class~="left-[calc(50%+13.42px)]"] { left:calc(50% + 13.42px); }
+[class~="left-[calc(50%-0.97px)]"] { left:calc(50% - 0.97px); }
+[class~="left-[calc(50%-8.94px)]"] { left:calc(50% - 8.94px); }
+.mask-alpha { mask-mode:alpha; }
+.mask-intersect { mask-composite:intersect; }
+.mask-no-clip { mask-clip:no-clip; }
+.mask-no-repeat { mask-repeat:no-repeat; }
+[class~="mask-position-[-12.972px_-16.397px]"] { mask-position:-12.972px -16.397px; }
+[class~="mask-position-[-26.833px_-52.173px]"] { mask-position:-26.833px -52.173px; }
+[class~="mask-position-[-32.05px_-38.757px]"] { mask-position:-32.05px -38.757px; }
+[class~="mask-position-[-49.192px_-43.229px]"] { mask-position:-49.192px -43.229px; }
+[class~="mask-position-[-54.41px_-29.813px]"] { mask-position:-54.41px -29.813px; }
+[class~="mask-position-[0px_0px,_0px_0px]"] { mask-position:0px 0px, 0px 0px; }
+[class~="mask-size-[95.401px_95.401px,_95.401px_95.401px]"] { mask-size:95.401px 95.401px, 95.401px 95.401px; }
+[class~="mask-size-[95.401px_95.401px]"] { mask-size:95.401px 95.401px; }
+[class~="rotate-[14.12deg]"] { rotate:14.12deg; }
+[class~="rotate-[16.84deg]"] { rotate:16.84deg; }
+[class~="rotate-[24.63deg]"] { rotate:24.63deg; }
+[class~="rotate-[3.13deg]"] { rotate:3.13deg; }
+[class~="size-[13.416px]"] { width:13.416px; height:13.416px; }
+[class~="size-[190.944px]"] { width:190.944px; height:190.944px; }
+[class~="size-[95.401px]"] { width:95.401px; height:95.401px; }
+.text-ellipsis { text-overflow:ellipsis; }
+[class~="top-1/2"] { top:50%; }
+[class~="top-[-10.82%]"] { top:-10.82%; }
+[class~="top-[-24px]"] { top:-24px; }
+[class~="top-[-31.79%]"] { top:-31.79%; }
+[class~="top-[-54.8px]"] { top:-54.8px; }
+[class~="top-[-56.82%]"] { top:-56.82%; }
+[class~="top-[0.17px]"] { top:0.17px; }
+[class~="top-[113px]"] { top:113px; }
+[class~="top-[114px]"] { top:114px; }
+[class~="top-[154px]"] { top:154px; }
+[class~="top-[79px]"] { top:79px; }
+[class~="top-[86.62px]"] { top:86.62px; }
+[class~="top-[calc(50%+10.43px)]"] { top:calc(50% + 10.43px); }
+[class~="top-[calc(50%+2.98px)]"] { top:calc(50% + 2.98px); }
+[class~="top-[calc(50%-11.18px)]"] { top:calc(50% - 11.18px); }
+[class~="top-[calc(50%-2.24px)]"] { top:calc(50% - 2.24px); }
+[class~="w-[118.99%]"] { width:118.99%; }
+[class~="w-[128.92%]"] { width:128.92%; }
+[class~="w-[151.678px]"] { width:151.678px; }
+[class~="w-[207.589px]"] { width:207.589px; }
+[class~="w-[217.61px]"] { width:217.61px; }
+[class~="w-[228.206px]"] { width:228.206px; }
+[class~="w-[229.143px]"] { width:229.143px; }
+[class~="w-[23.85px]"] { width:23.85px; }
+[class~="w-[241.174px]"] { width:241.174px; }
+[class~="w-[258.116px]"] { width:258.116px; }
+[class~="w-[258px]"] { width:258px; }
+[class~="w-[266.036px]"] { width:266.036px; }
+[class~="w-[266px]"] { width:266px; }
+[class~="w-[355.111px]"] { width:355.111px; }
+[class~="w-[67.524px]"] { width:67.524px; }
+[class~="w-[95.051px]"] { width:95.051px; }
