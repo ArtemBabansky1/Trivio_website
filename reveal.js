@@ -24,22 +24,22 @@
     easing: pageTokens.getPropertyValue('--motion-ease-in-out').trim()
   };
   const styles = {
-    'hero-device': slide,
+    'hero-device': { ...slide, from: { opacity: 1, translate: '0 100%' }, to: { opacity: 1, translate: '0 0' } },
     'hero-gradient': {
-      from: {opacity:0, filter:'blur(6px)'}, to: {opacity:1, filter:'blur(0px)'},
-      duration:slide.duration, easing:slide.easing
+      from: { opacity: 0, filter: 'blur(64px)' }, to: { opacity: 1, filter: 'blur(0px)' },
+      duration: 1800, easing: ease
     },
     'feature-card': { ...slide, from: {opacity: 0}, to: {opacity: 1} },
     handset: { ...slide, from: {opacity: 0, translate: '0 100px'} },
     'hero-rise': {from:{opacity:0,translate:'0 40px'},to:{opacity:1,translate:'0 0'}, duration:700},
     'hero-copy': {from:{opacity:0,translate:'0 35px'},to:{opacity:1,translate:'0 0'}, duration:1050,easing:copySpring},
-    // Keep reading positions fixed as the page comes to rest.
-    rise: {from:{opacity:0},to:{opacity:1},duration:700},
-    copy: {from:{opacity:0},to:{opacity:1},duration:850,easing:copySpring},
-    card: {from:{opacity:0},to:{opacity:1},duration:800},
+    // Keep reading positions fixed and unify all section/card fades with feature-card.
+    rise: { ...slide, from: { opacity: 0 }, to: { opacity: 1 } },
+    copy: { ...slide, from: { opacity: 0 }, to: { opacity: 1 } },
+    card: { ...slide, from: { opacity: 0 }, to: { opacity: 1 } },
     object: {from:{opacity:0,translate:'0 45px',transform:'perspective(900px) rotateX(12deg) rotateY(-9deg) scale(.92)'},to:{opacity:1,translate:'0 0',transform:'perspective(900px) rotateX(0) rotateY(0) scale(1)'},duration:1050},
-    photo: {from:{opacity:0,clipPath:'inset(10% 0 0 0 round 20px)',scale:'.96'},to:{opacity:1,clipPath:'inset(0% 0 0 0 round 20px)',scale:'1'},duration:1100},
-    'photo-background':{from:{opacity:.05,clipPath:'inset(0 0 8% 0 round 30px)'},to:{opacity:1,clipPath:'inset(0 0 0% 0 round 30px)'},duration:1150},
+    photo: { ...slide, from: { opacity: 0 }, to: { opacity: 1 } },
+    'photo-background': { ...slide, from: { opacity: 0 }, to: { opacity: 1 } },
     device:{from:{opacity:0,translate:'0 72px',scale:'.97'},to:{opacity:1,translate:'0 0',scale:'1'},duration:1150},
   };
   const headingWords = new WeakMap();
@@ -127,13 +127,13 @@
     }
     if (type === 'gauge' || type === 'columns') return; // CSS animates the shapes as a group.
     const effect = element.hasAttribute('data-reveal-group')
-      ? {from:{opacity:0},to:{opacity:1},duration:320,easing:ease}
+      ? styles['feature-card']
       : styles[type];
     if(effect) element.animate([effect.from,effect.to],{duration:effect.duration,delay,easing:effect.easing || ease,fill:'backwards'});
   }
   const observer=new IntersectionObserver(entries=>{
     for(const e of entries) if(e.isIntersecting) enter(e.target);
-  },{threshold:.055,rootMargin:'0px 0px -4% 0px'});
+  },{threshold:.02,rootMargin:'0px 0px -2% 0px'});
   // Trigger the shell, heading and artwork from the card boundary. Two cards
   // on the same row therefore start together even if their illustrations sit
   // at different heights inside them.
@@ -150,6 +150,7 @@
   // Prepare text before scrolling; the visibility callback only starts its animation.
   for (const element of elements) {
     if (element.dataset.entry === 'words') headingWords.set(element, splitWords(element));
+    if (element.dataset.entry === 'hero-device' || element.dataset.entry === 'hero-gradient') { enter(element); continue; }
     const group = element.closest('[data-reveal-group]');
     if (!group) observer.observe(element);
     else if (group === element) groups.observe(group);

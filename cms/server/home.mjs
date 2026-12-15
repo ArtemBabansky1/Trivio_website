@@ -79,7 +79,7 @@ function documentModel(changes = {}, render = false, tracking = false) {
           }
         }
       }
-      if (node.closest('#language-options,svg,script,style,template,.client-group[aria-hidden=true]').length || (id === 'hero' && node.text() === '✓')) continue
+      if (node.closest('#language-options,svg,script,style,template,.client-group[aria-hidden=true],.macbook-screen').length || (id === 'hero' && node.text() === '✓')) continue
       const children = node.contents().toArray()
       const textNodes = children.filter(n => n.type === 'text' && n.data.trim())
       const heading = node.closest('h1,h2,h3,h4').length > 0

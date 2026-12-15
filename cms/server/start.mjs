@@ -25,7 +25,7 @@ app.use('/admin',express.static(path.join(cms,'ui'),{index:'index.html',maxAge:0
 app.use('/admin-icons',express.static(path.join(cms,'node_modules/lucide-static/icons')))
 app.use('/thumbnails',express.static(path.join(cms,'thumbs')))
 for(const dir of ['assets','fonts'])app.use('/'+dir,express.static(path.join(root,dir)))
-const siteFiles=['corners.js','layout.css','motion.css','page.js','phones.js','policies.js','reveal.js','site.css','tokens.css','trip-picker.js']
+const siteFiles=['corners.js','hero-fluid.js','layout.css','lock-screen.html','motion.css','page.js','phones.js','policies.js','reveal.js','site.css','tokens.css','trip-picker.js']
 for(const name of siteFiles)app.get('/'+name,(_,res)=>res.sendFile(path.join(root,name)))
 const all=async collection=>(await payload.find({collection,depth:0,pagination:false,sort:'id'})).docs
 // Only published menu destinations belong to the workspace, including on older databases.

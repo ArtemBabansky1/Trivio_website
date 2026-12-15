@@ -7,11 +7,369 @@
   const settle = 'cubic-bezier(.45,0,.55,1)';
   const ready = new WeakMap();
   const running = new WeakSet();
+  const clockListeners = new Set();
   const definitions = [
+    ['#hero-devices [data-node-id="7764:525"]', 'home'],
+    ['.feature-max-phone', 'max'],
     ['[data-node-id="7766:1324"]', 'support'],
     ['#support-phone', 'support'],
     ['[data-node-id="7766:1225"] > div', 'flights'],
   ];
+
+  // Shared minute-boundary clock ticker for all live iPhone clocks on the page.
+  function scheduleClockTick() {
+    const now = new Date();
+    const msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50;
+    setTimeout(() => {
+      for (const fn of clockListeners) fn();
+      scheduleClockTick();
+    }, msToNextMinute);
+  }
+  scheduleClockTick();
+
+  function formatLocalTime() {
+    const now = new Date();
+    return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  }
+
+  function updateMacOSClock() {
+    const timeEl = document.getElementById('macos-time');
+    const dateEl = document.getElementById('macos-date');
+    if (!timeEl && !dateEl) return;
+    const now = new Date();
+    if (timeEl) timeEl.textContent = formatLocalTime();
+    if (dateEl) {
+      const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      const months = ['янв.', 'фев.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сен.', 'окт.', 'ноя.', 'дек.'];
+      dateEl.textContent = days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()];
+    }
+  }
+  updateMacOSClock();
+  (function tickMacOSClock() {
+    const now = new Date();
+    const ms = (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50;
+    setTimeout(() => { updateMacOSClock(); tickMacOSClock(); }, ms);
+  })();
+
+  // Scale & animate the vector MacBook Hero dashboard using the exact iPhone easing curves.
+  const mbViewport = document.getElementById('macbook-ui');
+  if (mbViewport) {
+    const dash = mbViewport.querySelector('.mb-dashboard');
+    const scaleDash = () => {
+      const w = mbViewport.clientWidth;
+      if (w > 0 && dash) dash.style.transform = 'scale(' + (w / 1441) + ')';
+    };
+    scaleDash();
+    new ResizeObserver(scaleDash).observe(mbViewport);
+
+    const playMacBook = () => {
+      if (reduced.matches || !dash) return;
+      const topEls = [...dash.querySelectorAll('[data-mb-anim="top"]')];
+      const botEls = [...dash.querySelectorAll('[data-mb-anim="bottom"]')];
+      topEls.forEach((el, i) => {
+        el.animate(
+          [{ translate: '0 -48px', opacity: 0 }, { translate: '0 0', opacity: 1 }],
+          { delay: i * 110, duration: 920, fill: 'backwards', easing: travel }
+        );
+      });
+      botEls.forEach((el) => {
+        const order = Math.max(0, Number(el.dataset.mbOrder || 2) - 2);
+        el.animate(
+          [
+            { translate: '0 110px', opacity: 0 },
+            { translate: '0 -3px', opacity: 1, offset: .82 },
+            { translate: '0 0', opacity: 1 }
+          ],
+          { delay: 100 + order * 85, duration: 1150, fill: 'backwards', easing: travel }
+        );
+      });
+      // Finance charts: start as perfect circles (30×30 vertical, 14×14 horizontal) and grow ease-in-out.
+      dash.querySelectorAll('.mb-bar').forEach((bar, i) => {
+        const targetH = bar.style.height || getComputedStyle(bar).height;
+        bar.animate(
+          [{ height: '30px' }, { height: targetH }],
+          { delay: 620 + i * 70, duration: 760, fill: 'backwards', easing: 'ease-in-out' }
+        );
+      });
+      dash.querySelectorAll('.mb-cat-bar').forEach((bar, i) => {
+        const targetW = bar.style.width || getComputedStyle(bar).width;
+        bar.animate(
+          [{ width: '14px' }, { width: targetW }],
+          { delay: 680 + i * 95, duration: 760, fill: 'backwards', easing: 'ease-in-out' }
+        );
+      });
+    };
+    setTimeout(playMacBook, 480);
+    const mbHost = mbViewport.closest('[data-node-id="7781:9"]');
+    if (mbHost) {
+      mbHost.style.cursor = 'pointer';
+      mbHost.addEventListener('click', playMacBook);
+    }
+  }
+
+  function formatLocalDate() {
+    const str = new Intl.DateTimeFormat('ru-RU', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    }).format(new Date());
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+
+  // Ported from assets/phone-story/screen.js: cubic-bezier(.85,0,.15,1) & (.45,0,.55,1)
+  function easeCurve(t, a) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 12; i++) {
+      const u = (lo + hi) / 2, v = 1 - u;
+      const x = 3 * v * v * u * a + 3 * v * u * u * (1 - a) + u * u * u;
+      if (x < t) lo = u;
+      else hi = u;
+    }
+    const u = (lo + hi) / 2;
+    return u * u * (3 - 2 * u);
+  }
+
+  // Reconstructs a smooth 2D background gradient inside [x0..x1, y0..y1] from its 4 edges.
+  function inpaintCoons(ctx, x0, y0, x1, y1) {
+    const w = x1 - x0 + 1;
+    const h = y1 - y0 + 1;
+    const img = ctx.getImageData(x0, y0, w, h);
+    const d = img.data;
+    const idx = (x, y) => (y * w + x) * 4;
+    const cTL = idx(0, 0), cTR = idx(w - 1, 0), cBL = idx(0, h - 1), cBR = idx(w - 1, h - 1);
+    for (let y = 1; y < h - 1; y++) {
+      const v = y / (h - 1), iv = 1 - v;
+      const iL = idx(0, y), iR = idx(w - 1, y);
+      for (let x = 1; x < w - 1; x++) {
+        const u = x / (w - 1), iu = 1 - u;
+        const iT = idx(x, 0), iB = idx(x, h - 1);
+        const o = idx(x, y);
+        for (let c = 0; c < 3; c++) {
+          const val = iu * d[iL + c] + u * d[iR + c]
+                    + iv * d[iT + c] + v * d[iB + c]
+                    - iu * iv * d[cTL + c] - u * iv * d[cTR + c]
+                    - iu * v * d[cBL + c] - u * v * d[cBR + c];
+          d[o + c] = Math.max(0, Math.min(255, Math.round(val)));
+        }
+        d[o + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, x0, y0);
+  }
+
+  const homeCards = [
+    [15, 141, 345, 80, 20, .08], [15, 236, 165, 160, 20, .16], [195, 236, 165, 160, 20, .24],
+    [15, 411, 345, 50, 24, .32], [15, 476, 310, 208, 20, .40], [340, 476, 310, 208, 20, .48],
+  ];
+
+  // Replace baked "14:04" using the poster's own adjacent status-bar pixels (zero color mismatch).
+  function paintStatusClock(ctx, poster) {
+    ctx.save();
+    ctx.drawImage(
+      poster,
+      60.32 + 112 * 1211.36 / 375, 62 + 16 * 2623 / 812, 4 * 1211.36 / 375, 22 * 2623 / 812,
+      40, 16, 58, 22
+    );
+    ctx.fillStyle = '#050505';
+    ctx.font = '600 14.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", "TT Neoris", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(formatLocalTime(), 66.5, 27.5);
+    ctx.restore();
+  }
+
+  async function mountHome(host) {
+    const poster = host.querySelector(':scope > img');
+    await poster.decode();
+    const shell = document.createElement('div');
+    shell.className = 'phone-ui';
+    shell.setAttribute('aria-hidden', 'true');
+    const viewport = document.createElement('div');
+    viewport.className = 'phone-screen-clip';
+    const canvas = document.createElement('canvas');
+    const ratio = 2;
+    canvas.width = 375 * ratio;
+    canvas.height = 812 * ratio;
+    canvas.style.cssText = 'display:block;width:100%;height:100%;';
+    viewport.append(canvas);
+    shell.append(viewport);
+    host.append(shell);
+    const size = () => {
+      const width = parseFloat(getComputedStyle(poster).width);
+      const height = width * 2748 / 1332;
+      shell.style.width = width + 'px';
+      shell.style.height = height + 'px';
+    };
+    size();
+    new ResizeObserver(size).observe(host);
+
+    const ctx = canvas.getContext('2d');
+    ctx.scale(ratio, ratio);
+    const paint = (x, y, w, h, dy = 0) => ctx.drawImage(
+      poster,
+      60.32 + x * 1211.36 / 375, 62 + y * 2623 / 812, w * 1211.36 / 375, h * 2623 / 812,
+      x, y + dy, w, h
+    );
+    const drawHome = (t) => {
+      if (t >= 3.65) {
+        paint(0, 0, 375, 812);
+        paintStatusClock(ctx, poster);
+        return;
+      }
+      ctx.fillStyle = '#f6f8fc';
+      ctx.fillRect(0, 0, 375, 812);
+      for (const [x, y, w, h, r, at] of [...homeCards].reverse()) {
+        const phase = t - at;
+        const dy = (836 - y + 5) * (1 - easeCurve(phase / 1.25, .85)) - 5 * (1 - easeCurve((phase - 1.25) / .35, .45));
+        ctx.save();
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y + dy, w, h, r);
+        else ctx.rect(x, y + dy, w, h);
+        ctx.clip();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x, y + dy, w, h);
+        ctx.globalAlpha = easeCurve((phase - .68) / .7, .85);
+        paint(x, y, Math.min(375 - x, w), h, dy);
+        ctx.restore();
+      }
+      ctx.globalAlpha = easeCurve((t - 2.06) / .52, .85);
+      paint(140, 692, 96, 16);
+      ctx.globalAlpha = easeCurve((t - 2.18) / .6, .45);
+      paint(0, 724, 375, 88, 84 * (1 - easeCurve((t - 2.42) / .85, .85)));
+      ctx.globalAlpha = 1;
+      paint(0, 45, 375, 83, -123 * (1 - easeCurve(t / 1.1, .85)));
+      paint(0, 0, 375, 48);
+      paintStatusClock(ctx, poster);
+    };
+
+    let settled = false;
+    clockListeners.add(() => {
+      if (settled) paintStatusClock(ctx, poster);
+    });
+
+    if (!reduced.matches) {
+      drawHome(0);
+      shell.style.opacity = '1';
+    }
+
+    return {
+      shell,
+      drawHome,
+      setSettled: (v) => { settled = v; },
+    };
+  }
+
+  async function playHome(ui) {
+    const { shell, drawHome, setSettled } = ui;
+    setSettled(false);
+    drawHome(0);
+    shell.style.opacity = '1';
+    const start = performance.now();
+    await new Promise(resolve => {
+      const tick = (now) => {
+        const t = (now - start) / 1000;
+        drawHome(t);
+        if (t < 3.65) requestAnimationFrame(tick);
+        else resolve();
+      };
+      requestAnimationFrame(tick);
+    });
+    drawHome(4);
+    setSettled(true);
+  }
+
+  // Max lock-screen iPhone (1230 × 2540): seamlessly inpaint baked 9:41 + date and render live time/date.
+  async function mountMax(host) {
+    const poster = host.querySelector(':scope > img');
+    await poster.decode();
+    const W = 615, H = 1270;
+    const clean = document.createElement('canvas');
+    clean.width = W;
+    clean.height = H;
+    const cleanCtx = clean.getContext('2d', { willReadFrequently: true });
+    cleanCtx.drawImage(poster, 0, 0, W, H);
+    // Erase baked top-left 9:41, center date, and center big 9:41 via smooth Coons gradient fill.
+    inpaintCoons(cleanCtx, 90, 54, 154, 85);
+    inpaintCoons(cleanCtx, 190, 161, 425, 198);
+    inpaintCoons(cleanCtx, 170, 205, 430, 314);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    canvas.className = 'phone-max-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    const ctx = canvas.getContext('2d');
+
+    const draw = () => {
+      const time = formatLocalTime();
+      const date = formatLocalDate();
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(clean, 0, 0);
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      // Top-left status bar time
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 22.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", "TT Neoris", sans-serif';
+      ctx.fillText(time, 121.5, 69.5);
+      // Lock-screen date
+      ctx.fillStyle = 'rgba(255,255,255,0.96)';
+      ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "SF Pro Display", "TT Neoris", sans-serif';
+      ctx.fillText(date, 307.5, 179.5);
+      // Lock-screen large time
+      ctx.fillStyle = 'rgba(255,255,255,0.96)';
+      ctx.font = '600 124px -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", sans-serif';
+      ctx.fillText(time, 307.5, 261);
+      ctx.restore();
+    };
+    draw();
+    clockListeners.add(draw);
+    host.append(canvas);
+    return { canvas, draw };
+  }
+
+  // Persistent live status-bar clock overlay for support & flights phones (zero background seam).
+  async function attachStatusClock(host) {
+    const poster = host.querySelector(':scope > img');
+    if (!poster) return;
+    await poster.decode();
+    const canvas = document.createElement('canvas');
+    const ratio = 2;
+    canvas.width = 58 * ratio;
+    canvas.height = 22 * ratio;
+    canvas.className = 'phone-live-clock';
+    canvas.setAttribute('aria-hidden', 'true');
+    const ctx = canvas.getContext('2d');
+    ctx.scale(ratio, ratio);
+    const draw = () => {
+      ctx.drawImage(
+        poster,
+        60.32 + 112 * 1211.36 / 375, 62 + 16 * 2623 / 812, 4 * 1211.36 / 375, 22 * 2623 / 812,
+        0, 0, 58, 22
+      );
+      ctx.fillStyle = '#050505';
+      ctx.font = '600 14.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", "TT Neoris", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(formatLocalTime(), 26.5, 11.5);
+    };
+    const size = () => {
+      const width = parseFloat(getComputedStyle(poster).width);
+      const height = width * 2748 / 1332;
+      canvas.style.left = (width * (60.32 + 40 * 1211.36 / 375) / 1332) + 'px';
+      canvas.style.top = (height * (62 + 16 * 2623 / 812) / 2748) + 'px';
+      canvas.style.width = (width * (58 * 1211.36 / 375) / 1332) + 'px';
+      canvas.style.height = (height * (22 * 2623 / 812) / 2748) + 'px';
+    };
+    draw();
+    size();
+    new ResizeObserver(size).observe(host);
+    clockListeners.add(draw);
+    host.append(canvas);
+  }
+
   async function mount(host, kind) {
     const poster = host.querySelector(':scope > img');
     await poster.decode();
@@ -29,7 +387,9 @@
     hardware.removeAttribute('loading');
     hardware.className = 'phone-status';
     shell.append(viewport, hardware);
-    host.append(shell);
+    const liveClock = host.querySelector(':scope > .phone-live-clock');
+    if (liveClock) host.insertBefore(shell, liveClock);
+    else host.append(shell);
     const size = () => {
       const width = parseFloat(getComputedStyle(poster).width);
       const height = width * 2748 / 1332;
@@ -45,7 +405,12 @@
   }
 
   function prepare(host, kind) {
-    if (!ready.has(host)) ready.set(host, mount(host, kind));
+    if (!ready.has(host)) {
+      const task = kind === 'home' ? mountHome(host)
+        : kind === 'max' ? mountMax(host)
+        : mount(host, kind);
+      ready.set(host, task);
+    }
     return ready.get(host);
   }
 
@@ -87,17 +452,51 @@
   }
 
   async function play(host, kind) {
-    if (reduced.matches || running.has(host)) return;
+    if (running.has(host)) return;
+    if (reduced.matches) {
+      if (kind === 'home') {
+        const ui = await prepare(host, kind);
+        ui.drawHome(4);
+        ui.setSettled(true);
+        ui.shell.style.opacity = '1';
+      }
+      return;
+    }
     running.add(host);
     try {
       const ui = await prepare(host, kind);
-      if (!reduced.matches) await playLayers(ui, kind);
+      if (kind === 'home') await playHome(ui);
+      else if (!reduced.matches) await playLayers(ui, kind);
     } finally { running.delete(host); }
   }
 
   for (const [selector,kind] of definitions) {
     const host=document.querySelector(selector);
     if (!host) continue;
+    if (kind === 'home') {
+      prepare(host, kind).then(() => {
+        const delay = Math.max(0, Number(host.dataset.delay || 0) + 180 - performance.now());
+        setTimeout(() => play(host, kind).catch(() => {}), delay);
+      }).catch(() => {});
+      host.style.cursor = 'pointer';
+      host.addEventListener('click', () => play(host, kind).catch(() => {}));
+      continue;
+    }
+    if (kind === 'max') {
+      const warmMax = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        warmMax.disconnect();
+        prepare(host, kind).catch(() => {});
+      }, { rootMargin: '950px 0px' });
+      warmMax.observe(host);
+      continue;
+    }
+    const warmClock = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      warmClock.disconnect();
+      attachStatusClock(host).catch(() => {});
+    }, { rootMargin: '950px 0px' });
+    warmClock.observe(host);
     const warm=new IntersectionObserver(([entry])=>{
       if (!entry.isIntersecting || reduced.matches) return;
       warm.disconnect();prepare(host,kind).catch(()=>{});
