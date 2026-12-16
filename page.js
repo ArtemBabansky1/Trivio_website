@@ -274,11 +274,157 @@
     if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom) result.close();
   }});
   const language=byId('language'), pop=byId('language-options');
+  let activeLanguageTrigger = language;
+  language?.addEventListener('click', () => { activeLanguageTrigger = language; });
   pop?.addEventListener('beforetoggle',e=>{
-    if(e.newState!=='open')return;
-    const box=language.getBoundingClientRect();
-    const zoom=box.width/language.offsetWidth;
+    if(e.newState!=='open' || !activeLanguageTrigger)return;
+    const box=activeLanguageTrigger.getBoundingClientRect();
+    const zoom=box.width/activeLanguageTrigger.offsetWidth;
     pop.style.left=box.left/zoom+'px';
     pop.style.top=(box.bottom+8)/zoom+'px';
   });
+
+  // Floating sticky header: mirrors #header-row, reveals on scroll-up below #clients,
+  // adapts to dark sections (#stories, #footer), and hides when #clients re-enters at top.
+  const heroHeader = byId('header-row');
+  const clientsSection = byId('clients');
+  if (heroHeader && clientsSection) {
+    const wrapper = document.createElement('div');
+    wrapper.id = 'floating-header';
+    wrapper.className = 'floating-header';
+    wrapper.setAttribute('aria-hidden', 'true');
+    wrapper.inert = true;
+
+    const bar = document.createElement('div');
+    bar.className = 'floating-header-bar';
+
+    const row = heroHeader.cloneNode(true);
+    row.removeAttribute('id');
+    row.removeAttribute('data-entry');
+    row.removeAttribute('data-entered');
+    row.classList.add('floating-header-row');
+
+    const actions = row.querySelector('[data-node-id="7622:1805"]');
+    if (actions) actions.classList.add('floating-header-actions');
+
+    const clonedPop = row.querySelector('#language-options');
+    if (clonedPop) clonedPop.remove();
+
+    const clonedLang = row.querySelector('#language');
+    if (clonedLang) {
+      clonedLang.id = 'floating-language';
+      clonedLang.addEventListener('click', () => { activeLanguageTrigger = clonedLang; });
+    }
+
+    const logoImg = row.querySelector('img[src*="trivio-logo.svg"]');
+    if (logoImg) {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 -0.5 131.6 33.6');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      svg.setAttribute('overflow', 'visible');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('class', 'floating-header-logo');
+      const paths = [
+        'M97.7184 6.23092C97.7184 7.4076 96.8046 8.35653 95.6713 8.35653C94.5374 8.35653 93.6236 7.4076 93.6236 6.23092H89.931V32.1175H93.6236C93.6236 30.9409 94.5374 29.992 95.6713 29.992C96.8046 29.992 97.7184 30.9409 97.7184 32.1175H101.412V19.1742V6.23092H97.7184Z',
+        'M17.6991 23.4625V32.1186H13.8333C6.74614 32.1186 3.22147 28.5878 3.22147 21.5263V14.7305H0V6.22627H3.22147V9.53674e-07H13.3785V6.22627H17.5854V14.7305H13.3785V21.7161C13.3785 22.3236 13.5302 22.7791 13.8333 23.0449C14.1365 23.3107 14.5913 23.4625 15.2736 23.4625H17.6991Z',
+        'M35.5181 7.13612C36.9969 6.21504 38.5895 5.75451 40.182 5.75451V16.7691H37.3002C35.3664 16.7691 33.9634 17.1145 33.0534 17.8054C32.1433 18.4962 31.6883 19.6859 31.6883 21.4129V32.1205H21.5262V5.9464H31.6883V10.7821C32.7501 9.28531 34.0392 8.0572 35.5181 7.13612Z',
+        'M72.0138 22.4385L76.177 6.23092H87.0631L78.3929 32.1175H65.5968L56.9267 6.23092H67.8127L72.0138 22.4385Z',
+        'M110.907 30.9841C108.824 29.9087 107.196 28.3341 106.022 26.2986C104.848 24.2631 104.28 21.882 104.28 19.1552C104.28 16.4284 104.848 14.0473 106.022 12.0118C107.196 9.97631 108.824 8.44012 110.907 7.36474C112.99 6.28941 115.3 5.75172 117.913 5.75172C120.526 5.75172 122.836 6.28941 124.919 7.36474C127.002 8.44012 128.63 10.0147 129.804 12.0118C130.978 14.0473 131.546 16.4284 131.546 19.1552C131.546 21.882 130.978 24.2631 129.804 26.2986C128.63 28.3341 127.002 29.8703 124.919 30.9841C122.836 32.0978 120.526 32.5971 117.913 32.5971C115.3 32.5971 112.99 32.0978 110.907 30.9841ZM120.299 22.5733C120.943 21.8052 121.246 20.6914 121.246 19.1936C121.246 17.6958 120.905 16.582 120.299 15.8139C119.655 15.0459 118.86 14.6618 117.913 14.6618C116.966 14.6618 116.171 15.0459 115.527 15.8139C114.884 16.582 114.581 17.6958 114.581 19.1936C114.581 20.6914 114.884 21.8052 115.527 22.5733C116.133 23.3414 116.966 23.7255 117.951 23.7255C118.935 23.7255 119.655 23.3414 120.299 22.5733Z',
+        'M46.9047 32.1175C46.9047 30.9426 47.8569 29.9951 49.0375 29.9951C50.2181 29.9951 51.1703 30.9426 51.1703 32.1175H55.0169V6.23092H51.1703C51.1703 7.4059 50.2181 8.35343 49.0375 8.35343C47.8569 8.35343 46.9047 7.4059 46.9047 6.23092H43.0581V32.0797L46.9047 32.1175Z'
+      ];
+      for (const d of paths) {
+        const p = document.createElementNS(svgNS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('fill', 'currentColor');
+        svg.append(p);
+      }
+      logoImg.replaceWith(svg);
+    }
+
+    row.querySelectorAll('[data-node-id]').forEach(el => el.removeAttribute('data-node-id'));
+    row.removeAttribute('data-node-id');
+
+    bar.append(row);
+    wrapper.append(bar);
+    document.body.append(wrapper);
+
+    const darkSections = [byId('stories'), byId('footer')].filter(Boolean);
+    let lastY = window.scrollY;
+    let deltaAccum = 0;
+    let visible = false;
+    let rafId = 0;
+
+    function setVisible(next) {
+      if (visible === next) return;
+      visible = next;
+      wrapper.classList.toggle('is-visible', next);
+      wrapper.setAttribute('aria-hidden', String(!next));
+      wrapper.inert = !next;
+      if (!next && pop && activeLanguageTrigger === clonedLang && pop.matches(':popover-open')) {
+        pop.hidePopover();
+      }
+    }
+
+    function syncTheme() {
+      const scale = bar.offsetWidth ? bar.getBoundingClientRect().width / bar.offsetWidth : 1;
+      const probeY = 51 * scale;
+      const onDark = darkSections.some(section => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= probeY && rect.bottom >= probeY;
+      });
+      wrapper.classList.toggle('is-dark', onDark);
+    }
+
+    function onScroll() {
+      rafId = 0;
+      const y = window.scrollY;
+      const dy = y - lastY;
+      lastY = y;
+
+      syncTheme();
+
+      // Hide whenever #clients (the two client marquee rows) is visible at or above top of viewport.
+      if (clientsSection.getBoundingClientRect().bottom > 0) {
+        deltaAccum = 0;
+        setVisible(false);
+        return;
+      }
+
+      if (dy === 0) return;
+      if ((dy > 0 && deltaAccum < 0) || (dy < 0 && deltaAccum > 0)) deltaAccum = 0;
+      deltaAccum += dy;
+
+      if (deltaAccum <= -10) {
+        setVisible(true);
+      } else if (deltaAccum >= 10) {
+        setVisible(false);
+      }
+    }
+
+    const scheduleScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(onScroll);
+    };
+    window.addEventListener('scroll', scheduleScroll, { passive: true });
+    window.addEventListener('resize', syncTheme, { passive: true });
+    syncTheme();
+  }
+
+  // Lock each client marquee's loop distance to the exact CSS-pixel offset between groups.
+  const tracks = [...document.querySelectorAll('.client-track')];
+  if (tracks.length) {
+    const syncMarquees = () => {
+      for (const track of tracks) {
+        const groups = track.querySelectorAll('.client-group');
+        if (groups.length < 2) continue;
+        const shift = groups[1].offsetLeft - groups[0].offsetLeft;
+        if (shift > 0) track.style.setProperty('--marquee-shift', -shift + 'px');
+      }
+    };
+    const logos = tracks.flatMap(t => [...t.querySelectorAll('img')]);
+    Promise.all(logos.map(img => img.decode().catch(() => {}))).then(syncMarquees);
+    syncMarquees();
+    window.addEventListener('resize', syncMarquees, { passive: true });
+  }
 })();

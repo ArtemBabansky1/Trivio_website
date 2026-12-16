@@ -2,7 +2,9 @@ import express from 'express'
 import { load } from 'cheerio'
 import { fileURLToPath } from 'node:url'
 import { createLocalReq, logoutOperation } from 'payload'
+import fs from 'node:fs'
 import path from 'node:path'
+import zlib from 'node:zlib'
 import { payload, editorLogin, editorEmail, navigation } from './store.mjs'
 import { normalizeChanges } from './editor-layout.mjs'
 import { blocks, renderHome, menuButtons, validLink } from './home.mjs'
@@ -24,9 +26,22 @@ app.use(express.json({limit:'256kb'}))
 app.use('/admin',express.static(path.join(cms,'ui'),{index:'index.html',maxAge:0}))
 app.use('/admin-icons',express.static(path.join(cms,'node_modules/lucide-static/icons')))
 app.use('/thumbnails',express.static(path.join(cms,'thumbs')))
-for(const dir of ['assets','fonts'])app.use('/'+dir,express.static(path.join(root,dir)))
+app.use('/assets',express.static(path.join(root,'assets'),{maxAge:'1h'}))
+app.use('/fonts',express.static(path.join(root,'fonts'),{maxAge:'7d'}))
 const siteFiles=['corners.js','hero-fluid.js','layout.css','lock-screen.html','motion.css','page.js','phones.js','policies.js','reveal.js','site.css','tokens.css','trip-picker.js']
-for(const name of siteFiles)app.get('/'+name,(_,res)=>res.sendFile(path.join(root,name)))
+const mimeTypes={'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8'}
+function sendCompressed(req,res,buf,type,cacheControl){
+  res.set('Cache-Control',cacheControl).set('Vary','Accept-Encoding').type(type)
+  const ae=req.get('accept-encoding')||''
+  if(ae.includes('br')) return res.set('Content-Encoding','br').send(zlib.brotliCompressSync(buf,{params:{[zlib.constants.BROTLI_PARAM_QUALITY]:4}}))
+  if(ae.includes('gzip')) return res.set('Content-Encoding','gzip').send(zlib.gzipSync(buf))
+  res.send(buf)
+}
+for(const name of siteFiles){
+  const filePath=path.join(root,name)
+  const type=mimeTypes[path.extname(name)]||'application/octet-stream'
+  app.get('/'+name,(req,res)=>sendCompressed(req,res,fs.readFileSync(filePath),type,req.query.v?'public, max-age=604800':'no-cache'))
+}
 const all=async collection=>(await payload.find({collection,depth:0,pagination:false,sort:'id'})).docs
 // Only published menu destinations belong to the workspace, including on older databases.
 const menuKeys=navigation.map(item=>item.key)
@@ -48,7 +63,7 @@ function homepage() {
   return html
 }
 let publicHTML=homepage()
-app.get(['/','/index.html'],(_,res)=>res.set('Cache-Control','no-cache').type('html').send(publicHTML))
+app.get(['/','/index.html'],(req,res)=>sendCompressed(req,res,Buffer.from(publicHTML,'utf8'),'text/html; charset=utf-8','no-cache'))
 app.get('/tracking.js',(_,res)=>res.sendFile(path.join(cms,'server','tracking.js')))
 app.use('/api',(_,res,next)=>{res.set('Cache-Control','no-store');next()})
 app.post('/api/login',async(req,res)=>{

@@ -100,11 +100,6 @@
       });
     };
     setTimeout(playMacBook, 480);
-    const mbHost = mbViewport.closest('[data-node-id="7781:9"]');
-    if (mbHost) {
-      mbHost.style.cursor = 'pointer';
-      mbHost.addEventListener('click', playMacBook);
-    }
   }
 
   function formatLocalDate() {
@@ -478,8 +473,6 @@
         const delay = Math.max(0, Number(host.dataset.delay || 0) + 180 - performance.now());
         setTimeout(() => play(host, kind).catch(() => {}), delay);
       }).catch(() => {});
-      host.style.cursor = 'pointer';
-      host.addEventListener('click', () => play(host, kind).catch(() => {}));
       continue;
     }
     if (kind === 'max') {

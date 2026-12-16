@@ -7,16 +7,18 @@
     <title>Trivio — простые и удобные командировки</title>
     <link rel="preload" href="fonts/neoris-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/neoris-medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/hero-macbook.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="assets/iphone-home.webp" as="image" type="image/webp" fetchpriority="high">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="tokens.css?v=49ead3566df7">
     <link rel="stylesheet" href="layout.css?v=bce81adaf56c">
-    <link rel="stylesheet" href="site.css?v=20261215i">
+    <link rel="stylesheet" href="site.css?v=20261216g">
     <link rel="stylesheet" href="motion.css?v=20261215f">
     <script defer src="corners.js?v=8e8b58eb19bf"></script>
     <script defer src="policies.js?v=5dcc4f094fbf"></script>
-    <script defer src="trip-picker.js?v=cb17d155e8f9"></script>
-    <script defer src="page.js?v=1982202f6e34"></script>
-    <script defer src="phones.js?v=20261215f"></script>
+    <script defer src="trip-picker.js?v=20261216a"></script>
+    <script defer src="page.js?v=20261216g"></script>
+    <script defer src="phones.js?v=20261216a"></script>
     <script defer src="reveal.js?v=20261215d"></script>
   </head>
   <body>
@@ -61,7 +63,7 @@
           <div class="absolute h-[578.357px] left-[5.56px] top-[-14px] w-[1004.897px]" data-node-id="7781:9" data-name="download (5) 1" data-entry="hero-device" data-delay="300">
             <div class="absolute inset-0 overflow-hidden pointer-events-none">
               <div class="macbook-frame">
-                <img alt="" class="macbook-hardware" src="assets/hero-macbook.webp" decoding="async">
+                <img alt="" class="macbook-hardware" src="assets/hero-macbook.webp" decoding="async" fetchpriority="high">
                 <div class="macbook-screen">
                   <div class="macos-menubar" aria-hidden="true">
                     <div class="macos-notch"><span class="macos-camera"></span></div>
@@ -94,7 +96,7 @@
                           <div class="mb-main-left">
                             <img class="mb-logo" src="assets/macbook-ui/trivio-mark.svg" width="34" height="30" alt="">
                             <div class="mb-ai-btn">
-                              <img class="mb-ai-robot" src="assets/macbook-ui/ai-robot.png" alt="">
+                              <img class="mb-ai-robot" src="assets/macbook-ui/ai-robot.webp" width="180" height="165" decoding="async" alt="">
                               <span>AI поиск</span>
                             </div>
                             <div class="mb-services-pill">
@@ -243,7 +245,7 @@
             </div>
           </div>
           <div class="absolute h-[639.562px] left-[904.03px] shadow-[-4px_0px_11px_0px_rgba(0,0,0,0.15)] top-[26px] w-[310.006px]" data-node-id="7764:525" data-name="home-iphone18-pro-black-1404-transparent 1" data-entry="hero-device" data-delay="420">
-            <img alt="Главный экран Trivio на iPhone" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/iphone-home.webp" decoding="async">
+            <img alt="Главный экран Trivio на iPhone" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/iphone-home.webp" decoding="async" fetchpriority="high">
           </div>
         </div>
         </div>
@@ -272,6 +274,17 @@
             <img class="client-logo" style="--logo-h:30px" src="assets/clients/yadro.webp" width="142" height="100" alt="" decoding="async">
             <img class="client-logo" style="--logo-h:24px" src="assets/clients/samolet.webp" width="275" height="100" alt="" decoding="async">
           </div>
+          <div class="client-group" aria-hidden="true">
+            <img class="client-logo client-logo-dark" style="--logo-h:28px" src="assets/clients/lukoil.webp" width="385" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:24px" src="assets/clients/lime.webp" width="274" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:32px" src="assets/clients/mareven.webp" width="278" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:32px" src="assets/clients/vk.webp" width="100" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:32px" src="assets/clients/sgs.webp" width="207" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:30px" src="assets/clients/knauf.webp" width="155" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:34px" src="assets/clients/renewal.webp" width="175" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:30px" src="assets/clients/yadro.webp" width="142" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:24px" src="assets/clients/samolet.webp" width="275" height="100" alt="" decoding="async">
+          </div>
         </div></div>
         <div class="client-marquee"><div class="client-track">
           <div class="client-group">
@@ -283,6 +296,16 @@
             <img class="client-logo" style="--logo-h:32px" src="assets/clients/chernogolovka.webp" width="455" height="100" alt="Черноголовка" decoding="async">
             <img class="client-logo" style="--logo-h:28px" src="assets/clients/alfa.webp" width="485" height="100" alt="АльфаСтрахование" decoding="async">
             <img class="client-logo" style="--logo-h:28px" src="assets/clients/otp.webp" width="324" height="100" alt="ОТП Банк" decoding="async">
+          </div>
+          <div class="client-group" aria-hidden="true">
+            <img class="client-logo" style="--logo-h:28px" src="assets/clients/nps.webp" width="452" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:28px" src="assets/clients/tass.webp" width="161" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:28px" src="assets/clients/gsp.svg" width="384" height="100" alt="" decoding="async">
+            <img class="client-logo client-logo-dark" style="--logo-h:22px" src="assets/clients/rutube.webp" width="354" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:30px" src="assets/clients/petrovich.webp" width="352" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:32px" src="assets/clients/chernogolovka.webp" width="455" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:28px" src="assets/clients/alfa.webp" width="485" height="100" alt="" decoding="async">
+            <img class="client-logo" style="--logo-h:28px" src="assets/clients/otp.webp" width="324" height="100" alt="" decoding="async">
           </div>
           <div class="client-group" aria-hidden="true">
             <img class="client-logo" style="--logo-h:28px" src="assets/clients/nps.webp" width="452" height="100" alt="" decoding="async">
@@ -425,14 +448,14 @@
             <h3 class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Medium'] leading-[48.3px] not-italic relative shrink-0 text-[#464646] text-[25px] tracking-[-1.05px] whitespace-nowrap word-reveal" data-node-id="7753:277" data-entry="words">Уведомления в Max</h3>
             <p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] min-w-full not-italic relative shrink-0 text-[#464646] text-[16px] text-pretty w-[min-content] whitespace-pre-wrap" data-node-id="7753:278">Согласовывайте поездки и авансовые <br aria-hidden="true">отчеты и получайте уведомления сервиса прямо в Max.</p>
             <div class="feature-max-phone" data-node-id="8047:2237" data-name="iphone-max-notification-transparent 1" data-entry="card-art">
-              <img alt="Уведомление Trivio в Max на iPhone" src="assets/iphone-max-notification.png" decoding="async" loading="lazy">
+              <img alt="Уведомление Trivio в Max на iPhone" src="assets/iphone-max-notification.webp" width="615" height="1270" decoding="async" loading="lazy">
             </div>
           </div>
           <div class="bg-white content-stretch flex flex-col gap-[20px] items-start justify-self-stretch overflow-clip p-[30px] relative rounded-[30px] self-stretch shrink-0" data-node-id="7753:291" data-squircle="30" data-entry="feature-card">
             <h3 class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Medium'] leading-[48.3px] not-italic relative shrink-0 text-[#464646] text-[25px] tracking-[-1.05px] whitespace-nowrap word-reveal" data-node-id="7753:292" data-entry="words">Авансовые отчеты</h3>
             <p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] min-w-full not-italic relative shrink-0 text-[#464646] text-[16px] text-pretty w-[min-content] whitespace-pre-wrap" data-node-id="7753:293">Сотрудники оформляют авансовый отчет прямо в Trivio: автоматический расчет суточных и согласование перед отправкой <br aria-hidden="true">в учетную систему.</p>
             <div class="feature-reports-art" data-node-id="8044:255" data-name="Изображение ChatGPT 29 сент. 2026 г., 15_13_02 1" data-entry="card-art">
-              <img alt="" src="assets/reports-notepad.png" loading="lazy" decoding="async">
+              <img alt="" src="assets/reports-notepad.webp" width="680" height="680" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="bg-white content-stretch flex flex-col items-start justify-between justify-self-stretch overflow-clip p-[30px] relative rounded-[30px] self-stretch shrink-0" data-node-id="7753:273" data-squircle="30" data-entry="feature-card" data-delay="70">
@@ -717,7 +740,7 @@
                     </div>
                   </div>
                   <div class="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-['TT_Neoris:Regular'] gap-[16px] items-start min-h-px not-italic p-[20px] relative text-white w-full" data-node-id="7764:710" data-name="Текст карточки">
-                    <p class="leading-[32.2px] relative shrink-0 text-[25px] tracking-[-0.7px] w-full whitespace-pre-wrap" data-node-id="7764:712">Вебинар «Большой четверки»: Trivio, Контур, <br aria-hidden="true">Т-Банк, Авито</p>
+                    <p class="leading-[32.2px] relative shrink-0 text-[25px] tracking-[-0.7px] w-full whitespace-pre-wrap" data-node-id="7764:712">Вебинар «Большой четверки»: Trivio, Контур, Т-Банк, Авито</p>
                     <p class="leading-[18.4px] overflow-hidden relative shrink-0 text-[16px] text-ellipsis text-pretty w-full" data-node-id="7764:714">Узнайте, как ведущие игроки рынков вместе упрощают процессы и увеличивают бизнес-показатели.</p>
                   </div>
                 </a>
@@ -822,46 +845,17 @@
           <div class="bg-white content-stretch flex flex-col gap-[20px] items-start justify-self-stretch overflow-clip p-[30px] relative rounded-[30px] self-stretch shrink-0" data-node-id="7765:895" data-squircle="30" data-entry="feature-card" data-reveal-group>
             <h3 class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Medium'] leading-[48.3px] not-italic relative shrink-0 text-[#464646] text-[30px] tracking-[-1.05px] whitespace-nowrap word-reveal" data-node-id="7765:896" data-entry="words">Интеграция с вашим КЭДО</h3>
             <p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#464646] text-[16px] text-pretty w-[312.184px] whitespace-pre-wrap" data-node-id="7765:897">Документы по командировкам передаются в кадровые процессы без ручной рутины <br aria-hidden="true">и потери данных.</p>
-            <div class="absolute gap-x-[20px] gap-y-[20px] grid-cols-[___147.56px_200.87px_147.57px] grid-rows-[_147.57px] inline-grid left-[30px] top-[134px]" data-node-id="7766:1227" data-name="Container" data-entry="logo-sequence">
-              <div class="col-1 justify-self-start overflow-clip relative row-1 self-end shrink-0 size-[147.563px]" data-node-id="7766:1228" data-name="Image">
-                <div class="-translate-x-1/2 -translate-y-1/2 absolute contents left-1/2 top-1/2" data-node-id="7790:31" data-name="Clip path group">
-                  <div class="-translate-x-1/2 -translate-y-1/2 absolute contents left-1/2 top-1/2" data-node-id="7790:18" data-name="Group">
-                    <div class="-translate-x-1/2 -translate-y-1/2 absolute contents left-1/2 top-1/2" data-node-id="7790:23" data-name="Clip path group">
-                      <div class="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 mask-position-[0px_0px,_0px_0px] mask-size-[95.401px_95.401px,_95.401px_95.401px] size-[95.401px] top-1/2" data-node-id="7790:19" style='mask-image:url("assets/kedo-left-mask.svg"), url("assets/kedo-left-mask.svg")' data-name="Group">
-                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/kedo-left-base.svg" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                    <div class="-translate-x-1/2 -translate-y-1/2 absolute h-[62.607px] left-[calc(50%-0.97px)] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-12.972px_-16.397px] mask-size-[95.401px_95.401px] top-1/2 w-[67.524px]" data-node-id="7790:24" style='mask-image:url("assets/kedo-left-mask.svg")' data-name="Vector">
-                      <img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/kedo-left-mark.svg" loading="lazy" decoding="async">
-                    </div>
-                    <div class="-translate-x-1/2 -translate-y-1/2 absolute left-[calc(50%-8.94px)] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-32.05px_-38.757px] mask-size-[95.401px_95.401px] size-[13.416px] top-[calc(50%-2.24px)]" data-node-id="7790:25" style='mask-image:url("assets/kedo-left-mask.svg")' data-name="Vector">
-                      <div class="absolute inset-[-13.42%]">
-                        <img alt="" class="block max-w-none size-full" src="assets/kedo-left-dot.svg" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                    <div class="-translate-x-1/2 -translate-y-1/2 absolute h-[11.925px] left-[calc(50%-8.94px)] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-26.833px_-52.173px] mask-size-[95.401px_95.401px] top-[calc(50%+10.43px)] w-[23.85px]" data-node-id="7790:26" style='mask-image:url("assets/kedo-left-mask.svg")' data-name="Vector">
-                      <div class="absolute inset-[-15.09%_-7.55%]">
-                        <img alt="" class="block max-w-none size-full" src="assets/kedo-left-curve.svg" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                    <div class="-translate-x-1/2 -translate-y-1/2 absolute left-[calc(50%+13.42px)] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-54.41px_-29.813px] mask-size-[95.401px_95.401px] size-[13.416px] top-[calc(50%-11.18px)]" data-node-id="7790:27" style='mask-image:url("assets/kedo-left-mask.svg")' data-name="Vector">
-                      <div class="absolute inset-[-13.42%]">
-                        <img alt="" class="block max-w-none size-full" src="assets/kedo-left-dot.svg" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                    <div class="-translate-x-1/2 -translate-y-1/2 absolute h-[14.906px] left-[calc(50%+13.42px)] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-49.192px_-43.229px] mask-size-[95.401px_95.401px] top-[calc(50%+2.98px)] w-[23.85px]" data-node-id="7790:28" style='mask-image:url("assets/kedo-left-mask.svg")' data-name="Vector">
-                      <div class="absolute inset-[-12.08%_-7.55%]">
-                        <img alt="" class="block max-w-none size-full" src="assets/kedo-left-small-dot.svg" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                  </div>
+            <div class="absolute gap-x-[20px] gap-y-[20px] grid-cols-[___147.56px_200.87px_147.57px] grid-rows-[_147.57px] inline-grid left-[30px] top-[134px]" style="grid-template-columns:118px 186px 191px;column-gap:25px" data-node-id="7766:1227" data-name="Container" data-entry="logo-sequence">
+              <div class="col-1 justify-self-start overflow-clip relative row-1 self-end shrink-0 size-[147.563px]" style="width:118px" data-node-id="7766:1228" data-name="Image">
+                <div class="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-[95.401px] top-1/2" data-node-id="7790:19">
+                  <img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/kedo-left.svg" loading="lazy" decoding="async">
                 </div>
               </div>
               <div class="col-2 h-[73.974px] w-[151.678px] justify-self-center relative row-1 self-center" data-node-id="7790:40">
                 <img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/kedo-center.svg" loading="lazy" decoding="async">
               </div>
-              <div class="col-3 h-[95.401px] justify-self-center relative row-1 self-center shrink-0 w-[95.051px]" data-node-id="7790:51">
-                <img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/kedo-right.svg" loading="lazy" decoding="async">
+              <div class="col-3 h-[95.401px] justify-self-center relative row-1 self-center shrink-0 w-[95.051px]" style="width:168px;height:53px" data-node-id="7790:51">
+                <img alt="VK Tech" class="absolute block inset-0 max-w-none size-full" src="assets/kedo-right.svg" loading="lazy" decoding="async">
               </div>
             </div>
           </div>

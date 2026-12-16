@@ -31,9 +31,16 @@
       input.dispatchEvent(new Event('change', {bubbles: true}));
       trigger.focus({preventScroll: true});
     }
+    trigger.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch') e.preventDefault();
+    });
     trigger.addEventListener('click', () => {
-      trigger.focus({preventScroll: true});
-      if (menu.hidden) open(); else close();
+      if (menu.hidden) {
+        trigger.focus({preventScroll: true});
+        open();
+      } else {
+        close();
+      }
     });
     trigger.addEventListener('keydown', event => {
       if (event.key === 'Tab') { close(); return; }
@@ -56,6 +63,6 @@
       option.addEventListener('click', () => choose(index));
     });
     document.addEventListener('pointerdown', e => { if (!picker.contains(e.target)) close(); });
-    trigger.addEventListener('blur', close);
+    picker.addEventListener('focusout', e => { if (!picker.contains(e.relatedTarget)) close(); });
   }
 })();
