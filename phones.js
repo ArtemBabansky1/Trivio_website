@@ -332,12 +332,21 @@
     ctx.restore();
   }
 
+  // Scale 1332 × 2748 artboard source rects to any optimized poster resolution.
+  function posterScale(poster) {
+    return {
+      sx: (poster.naturalWidth || 1332) / 1332,
+      sy: (poster.naturalHeight || 2748) / 2748,
+    };
+  }
+
   // Replace baked "14:04" and solid battery using the poster's own adjacent status-bar pixels (zero color mismatch).
   function paintStatusClock(ctx, poster) {
+    const { sx, sy } = posterScale(poster);
     ctx.save();
     ctx.drawImage(
       poster,
-      60.32 + 112 * 1211.36 / 375, 62 + 16 * 2623 / 812, 4 * 1211.36 / 375, 22 * 2623 / 812,
+      (60.32 + 112 * 1211.36 / 375) * sx, (62 + 16 * 2623 / 812) * sy, (4 * 1211.36 / 375) * sx, (22 * 2623 / 812) * sy,
       40, 16, 58, 22
     );
     ctx.fillStyle = '#050505';
@@ -348,7 +357,7 @@
     // Replace baked solid battery (322.16..349.10, 21.05..33.43) with crisp iOS battery matching Pocket iPhone.
     ctx.drawImage(
       poster,
-      60.32 + 318 * 1211.36 / 375, 62 + 19 * 2623 / 812, 2.5 * 1211.36 / 375, 17 * 2623 / 812,
+      (60.32 + 318 * 1211.36 / 375) * sx, (62 + 19 * 2623 / 812) * sy, (2.5 * 1211.36 / 375) * sx, (17 * 2623 / 812) * sy,
       320, 19, 32, 17
     );
     drawIosBattery(ctx, 322.2, 21.55);
@@ -382,9 +391,10 @@
 
     const ctx = canvas.getContext('2d');
     ctx.scale(ratio, ratio);
+    const { sx, sy } = posterScale(poster);
     const paint = (x, y, w, h, dy = 0) => ctx.drawImage(
       poster,
-      60.32 + x * 1211.36 / 375, 62 + y * 2623 / 812, w * 1211.36 / 375, h * 2623 / 812,
+      (60.32 + x * 1211.36 / 375) * sx, (62 + y * 2623 / 812) * sy, (w * 1211.36 / 375) * sx, (h * 2623 / 812) * sy,
       x, y + dy, w, h
     );
     const drawHome = (t) => {
@@ -518,10 +528,11 @@
     canvas.setAttribute('aria-hidden', 'true');
     const ctx = canvas.getContext('2d');
     ctx.scale(ratio, ratio);
+    const { sx, sy } = posterScale(poster);
     const draw = () => {
       ctx.drawImage(
         poster,
-        60.32 + 112 * 1211.36 / 375, 62 + 16 * 2623 / 812, 4 * 1211.36 / 375, 22 * 2623 / 812,
+        (60.32 + 112 * 1211.36 / 375) * sx, (62 + 16 * 2623 / 812) * sy, (4 * 1211.36 / 375) * sx, (22 * 2623 / 812) * sy,
         0, 0, 58, 22
       );
       ctx.fillStyle = '#050505';
@@ -540,7 +551,7 @@
     battCtx.scale(battRatio, battRatio);
     battCtx.drawImage(
       poster,
-      60.32 + 318 * 1211.36 / 375, 62 + 19 * 2623 / 812, 2.5 * 1211.36 / 375, 17 * 2623 / 812,
+      (60.32 + 318 * 1211.36 / 375) * sx, (62 + 19 * 2623 / 812) * sy, (2.5 * 1211.36 / 375) * sx, (17 * 2623 / 812) * sy,
       0, 0, 32, 17
     );
     drawIosBattery(battCtx, 2.2, 2.55);
