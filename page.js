@@ -136,18 +136,20 @@
       button.style.setProperty('--copy-height', style.height);
     }
   }
-  document.fonts.ready.then(() => {
-    const list = selectedService.parentElement;
-    let width;
-    new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width === width) return;
-      width = entry.contentRect.width;
-      requestAnimationFrame(fitServiceText);
-    }).observe(list);
-  });
+  if (selectedService) {
+    document.fonts.ready.then(() => {
+      const list = selectedService.parentElement;
+      let width;
+      new ResizeObserver(([entry]) => {
+        if (entry.contentRect.width === width) return;
+        width = entry.contentRect.width;
+        requestAnimationFrame(fitServiceText);
+      }).observe(list);
+    });
+  }
 
   function selectService(next) {
-    if (selectedService === next) return;
+    if (!selectedService || selectedService === next) return;
     const previousCopy = selectedService.querySelector('.service-copy');
     selectedService.setAttribute('aria-expanded', 'false');
     selectedService.removeAttribute('aria-describedby');
@@ -158,7 +160,7 @@
     next.setAttribute('aria-describedby', nextCopy.id);
     nextCopy.setAttribute('aria-hidden', 'false');
     selectedService = next;
-    byId('service-illustration').dispatchEvent(new CustomEvent('policychange', {detail: next.dataset.service}));
+    byId('service-illustration')?.dispatchEvent(new CustomEvent('policychange', {detail: next.dataset.service}));
   }
   serviceButtons.forEach(button => button.addEventListener('click', () => selectService(button)));
 
@@ -426,5 +428,50 @@
     Promise.all(logos.map(img => img.decode().catch(() => {}))).then(syncMarquees);
     syncMarquees();
     window.addEventListener('resize', syncMarquees, { passive: true });
+  }
+
+  // Custom progress-fill vertical scrollbar (V2).
+  const v2Scrollbar = byId('v2-scrollbar');
+  const v2ScrollFill = byId('v2-scrollbar-fill');
+  if (v2Scrollbar && v2ScrollFill) {
+    let sbRaf = 0;
+    const syncScrollbar = () => {
+      sbRaf = 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      v2ScrollFill.style.height = (progress * 100).toFixed(3) + '%';
+    };
+    const scheduleScrollbar = () => {
+      if (!sbRaf) sbRaf = requestAnimationFrame(syncScrollbar);
+    };
+    const scrubTo = (clientY) => {
+      const rect = v2Scrollbar.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo({ top: ratio * maxScroll, behavior: 'auto' });
+    };
+    let dragging = false;
+    v2Scrollbar.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      v2Scrollbar.classList.add('is-dragging');
+      try { v2Scrollbar.setPointerCapture(e.pointerId); } catch {}
+      scrubTo(e.clientY);
+    });
+    v2Scrollbar.addEventListener('pointermove', (e) => {
+      if (dragging) scrubTo(e.clientY);
+    });
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      v2Scrollbar.classList.remove('is-dragging');
+      try { if (v2Scrollbar.hasPointerCapture(e.pointerId)) v2Scrollbar.releasePointerCapture(e.pointerId); } catch {}
+    };
+    v2Scrollbar.addEventListener('pointerup', endDrag);
+    v2Scrollbar.addEventListener('pointercancel', endDrag);
+    v2Scrollbar.addEventListener('click', (e) => scrubTo(e.clientY));
+    window.addEventListener('scroll', scheduleScrollbar, { passive: true });
+    window.addEventListener('resize', scheduleScrollbar, { passive: true });
+    new ResizeObserver(scheduleScrollbar).observe(document.documentElement);
+    syncScrollbar();
   }
 })();

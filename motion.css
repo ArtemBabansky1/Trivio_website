@@ -7,7 +7,7 @@
 .phone-screen-clip .glass { box-shadow:inset 0 .6px .5px rgba(255,255,255,.78); background-image:linear-gradient(140deg,rgba(255,255,255,.04),transparent 55%,rgba(255,255,255,.025)); }
 .phone-screen-clip .progressive-blur::before { content:''; position:absolute; inset:0; backdrop-filter:blur(2px); mask-image:linear-gradient(transparent,#000); pointer-events:none; }
 .phone-status { position:absolute; inset:0; width:100%; height:100%; clip-path:inset(0 0 92.48% 0); }
-.phone-live-clock { position:absolute; pointer-events:none; display:block; z-index:2; }
+.phone-live-clock, .phone-live-battery { position:absolute; pointer-events:none; display:block; z-index:2; }
 .phone-max-canvas { position:absolute; left:0; top:0; width:100%; height:237.82%; max-width:none; pointer-events:none; display:block; }
 #support-phone { cursor:pointer; border-radius:15%; }
 
@@ -16,7 +16,12 @@
 @media (prefers-reduced-motion:no-preference) {
   .motion-ready [data-entry]:not([data-entered]) { opacity:0; }
   [data-entry="object"],[data-entry="device"] { transform-origin:50% 75%; }
-  .motion-ready :is([data-entry="gauge"],[data-entry="columns"],[data-entry="hero-device"]):not([data-entered]) { opacity: 1; }
+  .motion-ready :is([data-entry="gauge"],[data-entry="columns"],[data-entry="hero-device"],[data-entry="pocket-stage"],[data-entry="pocket-device"],[data-entry="route-pills"],[data-entry="route-arc"],[data-entry="static-card"]):not([data-entered]) { opacity: 1; }
+  .motion-ready [data-entry="pocket-device"]:not([data-entered]) { translate: 0 100%; }
+  .motion-ready [data-entry="route-pills"]:not([data-entered]) .v2-route-badge { translate: 0 56px; }
+  .motion-ready [data-entry="route-pills"]:not([data-entered]) .v2-route-sep { opacity: 0; }
+  .motion-ready [data-entry="route-arc"]:not([data-entered]) .v3-route-arc-svg { clip-path: inset(0 100% 0 0); }
+  .motion-ready [data-entry="route-arc"]:not([data-entered]) .v3-route-node { offset-distance: 0%; }
   .analytics-sector { transform-box: view-box; transform-origin: 50% 50%; }
   .motion-ready [data-entry="gauge"]:not([data-entered]) .analytics-sector { transform: rotate(-160deg); }
   [data-entry="gauge"][data-entered] .analytics-sector {

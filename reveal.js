@@ -25,6 +25,7 @@
   };
   const styles = {
     'hero-device': { ...slide, from: { opacity: 1, translate: '0 100%' }, to: { opacity: 1, translate: '0 0' } },
+    'pocket-device': { ...slide, from: { opacity: 1, translate: '0 100%' }, to: { opacity: 1, translate: '0 0' } },
     'hero-gradient': {
       from: { opacity: 0, filter: 'blur(64px)' }, to: { opacity: 1, filter: 'blur(0px)' },
       duration: 1800, easing: ease
@@ -116,16 +117,49 @@
       job.frame = requestAnimationFrame(step);
       return;
     }
+    if (type === 'route-pills') {
+      const drop = element.offsetHeight + 4;
+      element.querySelectorAll('.v2-route-badge').forEach((badge, index) => {
+        badge.animate([{translate: '0 ' + drop + 'px'}, {translate: '0 0'}],
+          {duration: slide.duration, easing: slide.easing, delay: delay + index * 160, fill: 'backwards'});
+      });
+      element.querySelectorAll('.v2-route-sep').forEach((sep, index) => {
+        sep.animate([{opacity: 0}, {opacity: 1}],
+          {duration: 520, easing: ease, delay: delay + 260 + index * 160, fill: 'backwards'});
+      });
+      return;
+    }
+    if (type === 'route-arc') {
+      const arcSvg = element.querySelector('.v3-route-arc-svg');
+      if (arcSvg) {
+        arcSvg.animate([{clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)'}],
+          {duration: 980, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', delay, fill: 'backwards'});
+      }
+      // Lead with the rightmost badge (bus -> plane -> train) so all 3 emerge left-to-right along the arc without colliding.
+      const nodes = [...element.querySelectorAll('.v3-route-node')].reverse();
+      const durations = [1200, 1050, 900];
+      nodes.forEach((node, index) => {
+        const target = node.dataset.arcStop || '50%';
+        node.animate([{offsetDistance: '0%'}, {offsetDistance: target}], {
+          duration: durations[index] || 1000,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          delay: delay + index * 160,
+          fill: 'backwards'
+        });
+      });
+      return;
+    }
     if (type === 'card-art' || type === 'logo-sequence') {
       const artwork = type === 'logo-sequence' ? [...element.children] : [element];
-      const distance = element.closest('[data-entry="feature-card"]').offsetHeight + 2;
+      const card = element.closest('[data-entry="feature-card"], [data-entry="static-card"]');
+      const distance = (card ? card.offsetHeight : element.offsetHeight) + 2;
       artwork.forEach((item, index) => {
         item.animate([{translate: '0 ' + distance + 'px'}, {translate: '0 0'}],
           {duration: slide.duration, easing: slide.easing, delay: delay + index * 160, fill: 'backwards'});
       });
       return;
     }
-    if (type === 'gauge' || type === 'columns') return; // CSS animates the shapes as a group.
+    if (type === 'gauge' || type === 'columns' || type === 'pocket-stage' || type === 'static-card') return; // CSS animates the shapes as a group; static containers never fade.
     const effect = element.hasAttribute('data-reveal-group')
       ? styles['feature-card']
       : styles[type];

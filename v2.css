@@ -1,0 +1,1506 @@
+/* Версия 2 (Figma «вариант 4», node 8072:317) — semantic section & theme overrides.
+   Inherits exact 1220px grid, tokens, typography, squircles, floating header,
+   client marquee, live Hero/Support devices, and all reveal/motion animations. */
+
+/* Custom progress-fill scrollbar for V2 */
+html:has(body.v2-page),
+body.v2-page {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html:has(body.v2-page)::-webkit-scrollbar,
+body.v2-page::-webkit-scrollbar {
+  display: none;
+}
+
+.v2-scrollbar {
+  position: fixed;
+  top: 12px;
+  right: 8px;
+  bottom: 12px;
+  width: 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+  z-index: 80;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Generous invisible grab zone so the sleek 10px track is effortless to click or drag */
+.v2-scrollbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 -6px;
+}
+
+.v2-scrollbar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  border-radius: 999px;
+  background: #d2d4dc;
+  transition: background-color 180ms ease;
+  will-change: height;
+  pointer-events: none;
+}
+
+.v2-scrollbar:hover .v2-scrollbar-fill,
+.v2-scrollbar.is-dragging .v2-scrollbar-fill {
+  background: #c0c3ce;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .v2-scrollbar {
+    right: 4px;
+  }
+}
+
+.v2-page .landing > #webinars {
+  width: calc(100% + var(--inset) * 2);
+  max-width: none;
+  margin-inline: calc(var(--inset) * -1);
+  padding-inline: 0;
+  height: auto;
+  --content-inset: max(calc(24px + var(--inset)), calc((100% - var(--content-width)) / 2));
+}
+
+.v2-page .landing > :is(#v2-platform, #v2-discounts, #v2-blog) {
+  height: auto;
+}
+
+/* Numbers copy measure tweaks for V2 */
+.v2-page #numbers [data-node-id="7751:254"] { max-width: 185px; }
+.v2-page #numbers [data-node-id="7751:258"] { max-width: 196px; }
+.v2-page #numbers [data-node-id="7751:261"] { max-width: 160px; white-space: normal; }
+
+/* 3D ruble + % coins inside «До 35%» card (Figma 8098:470) */
+.v2-savings-art {
+  position: absolute;
+  left: 93.75px;
+  top: 25.5px;
+  width: 332.063px;
+  height: 351.725px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.v2-savings-art-rot {
+  flex: none;
+  width: 229.379px;
+  height: 276.58px;
+  transform: rotate(27.87deg);
+}
+
+.v2-savings-art-rot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+
+/* Trust credentials strip (Figma 8072:407) */
+.v2-trust-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr) 2px minmax(0, 1fr);
+  align-items: center;
+  gap: 30px;
+  padding: 30px;
+  min-height: 125px;
+}
+
+.v2-trust-item {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 25px;
+}
+
+.v2-trust-logo {
+  display: block;
+  flex: none;
+}
+
+.v2-trust-logo--skolkovo { width: 60.316px; height: 60.316px; }
+.v2-trust-logo--mincifry { width: 59.315px; height: 65px; }
+.v2-trust-logo--fstec { width: 48.581px; height: 64.69px; }
+
+.v2-trust-sep {
+  width: 2px;
+  height: 65px;
+  background: #f5f5f7;
+  border-radius: 2px;
+  justify-self: center;
+}
+
+/* =========================================================
+   SECTION: Всё для бизнес-поездок в одном сервисе (#v2-platform)
+   ========================================================= */
+.v2-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+  width: var(--content-width);
+}
+
+.v2-section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  text-align: center;
+  color: #464646;
+}
+
+.v2-section-head--dark {
+  color: #ffffff;
+}
+
+.v2-h2 {
+  font-family: 'TT Neoris', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 60px;
+  line-height: 63.6px;
+  letter-spacing: -1.2px;
+  text-wrap: balance;
+  color: inherit;
+  margin: 0;
+}
+
+.v2-lead {
+  font-family: 'TT Neoris', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 18.4px;
+  text-wrap: pretty;
+  color: inherit;
+  margin: 0;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+/* Consistent cap-height to baseline trim on subtitles & non-H2 text across all V2 sections */
+.v2-page #cases [data-node-id="7764:664"],
+.v2-page #roles [data-node-id="7621:1759"],
+.v2-page #webinars #webinar-track [data-name="Текст карточки"] p {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.v2-blue-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--digital-blue);
+  color: #ffffff;
+  font-family: 'TT Neoris', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19.2px;
+  white-space: nowrap;
+}
+
+.v2-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  height: 1095.5px;
+}
+
+.v2-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 30px;
+  overflow: clip;
+  color: #464646;
+}
+
+.v2-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Cap-height to baseline trim on all card headings, subheadings & body copy (Figma leadingTrim: CAP_HEIGHT).
+   Main 60px section headings (.v2-h2) intentionally remain untrimmed. */
+.v2-card-title {
+  font-family: 'TT Neoris', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 25px;
+  line-height: 1.1;
+  letter-spacing: -1.05px;
+  color: #464646;
+  margin: 0;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.v2-card-sub {
+  font-family: 'TT Neoris', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 18.4px;
+  color: #464646;
+  text-wrap: pretty;
+  margin: 0;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.v2-mini-title {
+  font-family: 'TT Neoris', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.1;
+  color: #464646;
+  margin: 0;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.v2-divider-v {
+  width: 2px;
+  align-self: stretch;
+  background: #f5f5f7;
+  flex: none;
+  border-radius: 2px;
+}
+
+/* Card 1: Tall Content list (row-span 2) */
+.v2-card--content {
+  grid-row: span 2;
+}
+
+.v2-content-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.v2-content-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.v2-content-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: block;
+}
+
+.v2-content-item span {
+  font-family: 'TT Neoris', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 18.4px;
+  color: #464646;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+/* Card 2: Expense Control (col-span 2) */
+.v2-card--control {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 35px;
+}
+
+.v2-control-left {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+.v2-control-left .v2-card-title {
+  width: 229px;
+}
+
+.v2-control-right {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+}
+
+.v2-control-right .v2-mini-block {
+  min-height: 80px;
+}
+
+.v2-mini-block {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.v2-control-macbook {
+  position: absolute;
+  left: 30px;
+  top: 159px;
+  width: 340px;
+  height: 201px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.v2-control-macbook img {
+  position: absolute;
+  left: -8.87%;
+  top: -4.4%;
+  width: 117.36%;
+  height: 138.69%;
+  max-width: none;
+  display: block;
+}
+
+/* Card 3: Combined Routes */
+.v2-route-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border-radius: 100px;
+  background: #f5f5f7;
+  overflow: clip;
+}
+
+.v2-route-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 38px;
+  padding: 7px;
+  border-radius: 100px;
+  flex: none;
+}
+
+.v2-route-badge--blue { background: #0055fe; }
+.v2-route-badge--orange { background: #f96c00; }
+.v2-route-badge--pink { background: #ec72ff; }
+
+.v2-route-badge img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.v2-route-sep {
+  width: 2px;
+  height: 24px;
+  background: #e4e6eb;
+  border-radius: 2px;
+  flex: none;
+}
+
+/* Card 4: AI Analyst */
+.v2-card--ai .v2-card-sub {
+  width: 100%;
+  max-width: 100%;
+  text-wrap: normal;
+}
+
+.v2-ai-art {
+  position: absolute;
+  left: 207.72px;
+  top: 199px;
+  width: 162.28px;
+  height: 221.06px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.v2-ai-art img {
+  position: absolute;
+  left: -20.09%;
+  top: -5.46%;
+  width: 133.99%;
+  height: 108.92%;
+  max-width: none;
+  display: block;
+}
+
+/* Card 5: Integrations (col-span 3) */
+.v2-card--integrations {
+  grid-column: span 3;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 30px;
+}
+
+.v2-int-left {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.v2-int-1c {
+  width: 239.1px;
+  height: 116.61px;
+  display: block;
+  transform: scaleY(-1);
+}
+
+.v2-int-col {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 61px;
+}
+
+/* =========================================================
+   SECTION: Support 24/7 (V2 streamlined left & right columns)
+   ========================================================= */
+.v2-page #support .v2-support-col {
+  height: auto;
+  justify-content: center;
+}
+
+/* =========================================================
+   SECTION: Скидки и кешбэк для бизнеса (#v2-discounts)
+   ========================================================= */
+.v2-discounts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  height: 358px;
+}
+
+.v2-discount-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 30px;
+  overflow: clip;
+  height: 358px;
+}
+
+.v2-discount-card--loyalty {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.v2-discount-card--loyalty .v2-card-sub {
+  width: 277px;
+}
+
+.v2-loyalty-folder {
+  position: absolute;
+  left: 140.5px;
+  top: 144px;
+  width: 337.64px;
+  height: 334.09px;
+  transform: rotate(4.8deg);
+  pointer-events: none;
+}
+
+.v2-loyalty-folder img {
+  width: 104.07%;
+  height: 105.18%;
+  margin-left: -1.83%;
+  margin-top: -5.18%;
+  max-width: none;
+  display: block;
+}
+
+.v2-bonus-pill {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 10px;
+  border-radius: 100px;
+  background: #ffffff;
+  filter: drop-shadow(0 3px 7.5px rgba(0, 0, 0, .05));
+  pointer-events: none;
+}
+
+.v2-bonus-pill span {
+  font-family: 'TT Norms', 'TT Neoris', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 24px;
+  background: linear-gradient(-90deg, #00b300 0%, #068e7e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.v2-bonus-pill img {
+  width: 18.4px;
+  height: 22.32px;
+  display: block;
+}
+
+.v2-bonus-pill--76 {
+  left: 378px;
+  top: 226px;
+  transform: rotate(11.36deg);
+}
+
+.v2-bonus-pill--49 {
+  left: 431px;
+  top: 280px;
+  transform: rotate(-19.77deg);
+}
+
+.v2-bonus-pill--34 {
+  left: 506px;
+  top: 239px;
+  padding: 8px;
+  transform: rotate(-3.69deg);
+}
+
+.v2-bonus-pill--34 span {
+  font-size: 20px;
+  line-height: 16px;
+}
+
+.v2-bonus-pill--34 img {
+  width: 10px;
+  height: 12.1px;
+}
+
+.v2-discount-card--hotels .v2-card-head {
+  width: 306px;
+}
+
+.v2-hotel-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  height: 130px;
+}
+
+.v2-hotel-bars > div {
+  width: 25px;
+  border-radius: 999px;
+  flex: none;
+  background: #f5f5f7;
+}
+
+.v2-hotel-bars > div.is-blue { background: #0055fe; }
+.v2-hotel-bars > div.is-orange { background: #f96c00; }
+
+/* =========================================================
+   SECTION: Trial & Contact Forms (V2 — identical layout, bottom-left caption + dark scrim)
+   ========================================================= */
+.v2-page :is(#trial, #contact) {
+  justify-content: space-between;
+}
+
+.v2-page :is(#trial, #contact)::after {
+  display: block;
+  background:
+    linear-gradient(14deg, rgba(10, 10, 12, 0.82) 0%, rgba(10, 10, 12, 0.50) 28%, rgba(10, 10, 12, 0.12) 52%, transparent 72%),
+    linear-gradient(to top, rgba(10, 10, 12, 0.58) 0%, rgba(10, 10, 12, 0.20) 24%, transparent 48%);
+}
+
+.v2-page :is(#trial, #contact) .trial-caption {
+  align-self: flex-end;
+  padding: 30px;
+  gap: 10px;
+}
+
+.v2-page :is(#trial, #contact) .trial-caption [data-name="Paragraph"] {
+  height: auto;
+  padding-top: 0;
+}
+
+.v2-page :is(#trial, #contact) .trial-caption p {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+/* =========================================================
+   DARK BAND (#stories): Cases + Dark Roles + Pocket Devices
+   ========================================================= */
+.v2-page #stories {
+  height: auto;
+  padding-top: 100px;
+  padding-bottom: 0;
+  gap: 150px;
+}
+
+/* Dark-themed Roles inside #stories */
+.v2-page #stories #roles {
+  width: 1220px;
+  height: auto;
+}
+
+.v2-page #stories #roles h2,
+.v2-page #stories #roles [data-node-id="7751:20"] p {
+  color: #ffffff;
+}
+
+.v2-page #stories #role-tabs [role="tab"][aria-selected="true"] {
+  background: #ffffff;
+}
+
+.v2-page #stories #role-tabs [role="tab"][aria-selected="true"] > * {
+  color: #464646;
+}
+
+.v2-page #stories #role-tabs [role="tab"][aria-selected="false"] {
+  background: #242427;
+}
+
+.v2-page #stories #role-tabs [role="tab"][aria-selected="false"] > * {
+  color: #ffffff;
+}
+
+.v2-page #stories #role-panel {
+  background: #242427;
+}
+
+.v2-page #stories #role-panel h3,
+.v2-page #stories #role-panel .role-benefits p,
+.v2-page #stories #role-panel #role-benefits p {
+  color: #ffffff;
+}
+
+/* Pocket Showcase (#v2-pocket) flush at bottom of dark band */
+.v2-pocket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+  width: 1220px;
+}
+
+.v2-pocket-stage {
+  position: relative;
+  width: 1220px;
+  height: 500px;
+  overflow: visible;
+}
+
+.v2-pocket-glow {
+  position: absolute;
+  left: -152px;
+  top: 97px;
+  width: 1584px;
+  height: 846px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.v2-pocket-macbook {
+  position: absolute;
+  left: 43px;
+  top: 26px;
+  width: 888px;
+  height: 474px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.v2-pocket-mb-frame {
+  position: absolute;
+  left: -10.63%;
+  top: 0;
+  width: 121.24%;
+  height: 134.71%;
+}
+
+/* Vector Loyalty Dashboard inside Pocket MacBook (Figma 8062:4161, 1440 × 936.5px) */
+.lp-dashboard {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 936.5px;
+  transform-origin: 0 0;
+  background: #f6f8fc;
+  color: #050505;
+  font-family: 'TT Norms', 'TT Neoris', sans-serif;
+  user-select: none;
+}
+
+.lp-header {
+  background: #ffffff;
+  width: 100%;
+  height: 129px;
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-top-bar {
+  height: 52px;
+  padding: 0 31px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.lp-top-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 14px/20px 'TT Norms', sans-serif;
+  color: #b3c1d1;
+}
+
+.lp-top-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 100%;
+}
+
+.lp-top-sep {
+  width: 1px;
+  height: 52px;
+  background: #eef2f7;
+  display: block;
+}
+
+.lp-bonus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 31px;
+  padding: 0 10px;
+  border-radius: 99px;
+  background: #ffffff;
+  border: 1px solid #e6eef5;
+}
+
+.lp-bonus-badge-val {
+  font: 700 12px/12px 'TT Norms', sans-serif;
+  background: linear-gradient(-90deg, #00b300 0%, #068e7e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp-pin-icon {
+  display: block;
+}
+
+.lp-sub-bar {
+  flex: 1;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.lp-sub-menu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.lp-avatar {
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  background: #edf1fe;
+  color: #4361ee;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 14px/20px 'TT Norms', sans-serif;
+}
+
+.lp-support-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 131px;
+  height: 42px;
+  border-radius: 99px;
+  background: #4361ee;
+  color: #ffffff;
+  font: 400 14px/14px 'TT Norms', sans-serif;
+}
+
+.lp-support-dot {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #33cc66;
+}
+
+.lp-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 30px 120px 0;
+}
+
+.lp-sidebar {
+  width: 320px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lp-company-select {
+  height: 50px;
+  padding: 0 15px;
+  border-radius: 99px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 400 13px/20px 'TT Norms', sans-serif;
+  color: #050505;
+}
+
+.lp-nav-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.lp-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 14px/14px 'TT Norms', sans-serif;
+  color: #8394a7;
+}
+
+.lp-nav-item.is-active {
+  color: #4361ee;
+}
+
+.lp-future-icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: block;
+}
+
+.lp-future-icon img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.lp-future-icon .lp-f4 { inset: 8.34% 8.33% 8.33% 8.34%; width: 83.33%; height: 83.33%; }
+.lp-future-icon .lp-f1 { left: 50%; top: 25%; width: 15.18%; height: 32.59%; }
+.lp-future-icon .lp-f2 { left: 66.67%; top: 75%; width: 25%; height: 10%; }
+.lp-future-icon .lp-f3 { left: 75%; top: 66.67%; width: 10%; height: 25%; }
+
+.lp-balance-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-balance-main {
+  padding: 28px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.lp-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.lp-stat-row--pad {
+  padding: 20px;
+}
+
+.lp-stat-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-stat-ico--violet { background: rgba(123, 97, 255, 0.06); }
+.lp-stat-ico--green  { background: rgba(0, 179, 0, 0.06); }
+.lp-stat-ico--gray   { background: rgba(131, 148, 167, 0.08); }
+.lp-stat-ico--blue   { background: rgba(67, 97, 238, 0.06); }
+
+.lp-stat-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lp-stat-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 700 16px/16px 'TT Norms', sans-serif;
+  color: #050505;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-stat-label {
+  font: 400 14px/14px 'TT Norms', sans-serif;
+  color: #8394a7;
+}
+
+.lp-transfer-btn {
+  height: 44px;
+  border-radius: 99px;
+  background: #4361ee;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 400 14px/14px 'TT Norms', sans-serif;
+}
+
+.lp-stat-divider {
+  width: 100%;
+  height: 1px;
+  background: #eef2f7;
+}
+
+.lp-rules-card {
+  height: 80px;
+  border-radius: 20px;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lp-rules-thumb {
+  position: relative;
+  width: 97px;
+  height: 80px;
+  flex: none;
+  overflow: hidden;
+}
+
+.lp-rules-thumb img {
+  position: absolute;
+  left: -10.15%;
+  top: 21.74%;
+  width: 100%;
+  height: 132.83%;
+  max-width: none;
+  display: block;
+}
+
+.lp-rules-text {
+  font: 400 14px/18px 'TT Norms', sans-serif;
+  color: #8394a7;
+}
+
+.lp-table-card {
+  width: 860px;
+  flex: none;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.lp-table-head {
+  height: 44px;
+  padding: 0 25px;
+  background: #8394a7;
+  color: #ffffff;
+  font: 700 12px/20px 'TT Norms', sans-serif;
+  display: grid;
+  grid-template-columns: 120px 1fr 145px;
+  align-items: center;
+}
+
+.lp-table-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-tx-row {
+  height: 78px;
+  padding: 0 25px;
+  border-bottom: 1px solid #eef2f7;
+  display: grid;
+  grid-template-columns: 120px 1fr 145px;
+  align-items: center;
+}
+
+.lp-tx-row:last-child {
+  border-bottom: none;
+}
+
+.lp-tx-date {
+  font: 400 14px/14px 'TT Norms', sans-serif;
+  color: #050505;
+  align-self: start;
+  padding-top: 20px;
+}
+
+.lp-tx-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lp-tx-title {
+  font: 400 14px/14px 'TT Norms', sans-serif;
+  color: #050505;
+}
+
+.lp-tx-sub {
+  font: 400 14px/14px 'TT Norms', sans-serif;
+  color: #8394a7;
+}
+
+.lp-tx-link {
+  color: #4361ee;
+}
+
+.lp-tx-sum {
+  font: 400 14px/14px 'TT Norms', sans-serif;
+  color: #050505;
+  align-self: start;
+  padding-top: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-tx-sum.is-pos {
+  color: #33cc66;
+}
+
+.lp-tx-sum.is-muted {
+  color: #8394a7;
+}
+
+/* Vector iPhone 18 Pro Lock Screen + Animated MAX Notification */
+.v2-pocket-iphone {
+  position: absolute;
+  left: 825px;
+  top: 115px;
+  width: 360px;
+  height: 385px;
+  overflow: hidden;
+  cursor: pointer;
+  filter: drop-shadow(-8px 8px 24px rgba(0, 0, 0, .42));
+}
+
+.v2-ios-device {
+  position: relative;
+  width: 360px;
+  height: 743px;
+}
+
+.v2-ios-svg {
+  display: block;
+  width: 360px;
+  height: 743px;
+}
+
+.v2-ios-notif {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 215px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 17px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 26px rgba(0, 32, 108, 0.16);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "TT Neoris", sans-serif;
+  user-select: none;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.motion-ready .v2-ios-notif:not(.is-arrived) {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scale(0.96);
+}
+
+/* Strictly clipped inside the rounded glass pill — never bleeds outside */
+.v2-ios-notif-sheen-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  clip-path: inset(0 round 25px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.v2-ios-notif-sheen {
+  position: absolute;
+  inset: 0;
+  width: 180%;
+  left: -40%;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.0) 32%,
+    rgba(255, 255, 255, 0.09) 43%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.09) 57%,
+    rgba(255, 255, 255, 0.0) 68%,
+    transparent 100%
+  );
+  transform: translate3d(-100%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.v2-ios-notif.is-shimmer .v2-ios-notif-sheen {
+  animation: v2-ios-sheen 1900ms cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+@keyframes v2-ios-sheen {
+  0%   { transform: translate3d(-100%, 0, 0); opacity: 0; }
+  14%  { opacity: 1; }
+  86%  { opacity: 1; }
+  100% { transform: translate3d(100%, 0, 0); opacity: 0; }
+}
+
+.v2-ios-notif-icon {
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v2-ios-notif-icon svg {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+.v2-ios-notif-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v2-ios-notif-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v2-ios-notif-app {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.v2-ios-notif-time {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.v2-ios-notif-from,
+.v2-ios-notif-msg {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Cases cards hover lift (-10px ease-in-out) */
+.v2-page #cases article > a {
+  transition: transform 300ms ease-in-out;
+  will-change: transform;
+}
+
+.v2-page #cases article > a:is(:hover, :focus-visible) {
+  filter: none;
+  transform: translateY(-10px);
+}
+
+/* =========================================================
+   LIGHT-MODE WEBINARS (#webinars outside #stories)
+   ========================================================= */
+.v2-page #webinars {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.v2-page #webinars #webinar-heading h2 {
+  color: #464646;
+}
+
+/* Headroom so cards lifting -10px on hover never clip their top rounded corners */
+.v2-page #webinars #webinar-viewport {
+  height: auto;
+  padding-top: 16px;
+  margin-top: -16px;
+  padding-bottom: 12px;
+  margin-bottom: -12px;
+}
+
+.v2-page #webinars #webinar-track {
+  --webinar-gap: 10px;
+  --webinar-card-width: 400px;
+}
+
+.v2-page #webinars #webinar-track > * {
+  background: #ffffff;
+  cursor: pointer;
+  transition: transform 300ms ease-in-out;
+  will-change: transform;
+}
+
+.v2-page #webinars #webinar-track > *:is(:hover, :focus-visible, :focus-within) {
+  filter: none;
+  transform: translateY(-10px);
+}
+
+.v2-page #webinars #webinar-track > * [data-name="Текст карточки"],
+.v2-page #webinars #webinar-track > * [data-name="Текст карточки"] h3,
+.v2-page #webinars #webinar-track > * [data-name="Текст карточки"] p {
+  color: #464646;
+}
+
+.v2-page #webinars #webinar-track > article [data-name="Текст карточки"],
+.v2-page #webinars #webinar-track > article [data-name="Кнопка регистрации"] {
+  position: static;
+}
+
+.v2-page #webinars #webinar-track > * [data-name="Кнопка регистрации"] {
+  background: var(--digital-blue);
+  transition: background-color 240ms ease-in-out;
+}
+
+.v2-page #webinars #webinar-track > article [data-name="Кнопка регистрации"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.v2-page #webinars #webinar-track > *:is(:hover, :focus-within) [data-name="Кнопка регистрации"] {
+  background: #0045d1;
+  filter: none;
+}
+
+.v2-page #webinars #webinar-track > * [data-name="Кнопка регистрации"] p,
+.v2-page #webinars #webinar-track > * [data-name="Кнопка регистрации"] span {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-page #cases article > a,
+  .v2-page #webinars #webinar-track > *,
+  .v2-page .v2-blog-card {
+    transition: none;
+  }
+  .v2-page #cases article > a:is(:hover, :focus-visible),
+  .v2-page #webinars #webinar-track > *:is(:hover, :focus-visible, :focus-within),
+  .v2-page .v2-blog-card:is(:hover, :focus-visible) {
+    transform: none;
+  }
+}
+
+.v2-page #webinars #webinar-signup {
+  padding-top: 0;
+}
+
+.v2-page #webinars #webinar-signup [data-node-id="7764:758"] {
+  color: #464646;
+  font-size: 25px;
+}
+
+.v2-page #webinars #webinar-signup input[type="email"] {
+  background: #ffffff;
+  color: #464646;
+}
+
+.v2-page #webinars #webinar-signup button[type="submit"] {
+  background: var(--digital-blue);
+}
+
+.v2-page #webinars #webinar-signup button[type="submit"] p {
+  color: #ffffff;
+}
+
+.v2-page #webinars #webinar-signup label p {
+  color: #464646;
+}
+
+/* =========================================================
+   SECTION: Блог (#v2-blog, light 3-card grid)
+   ========================================================= */
+.v2-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  height: 531px;
+}
+
+.v2-blog-card {
+  display: flex;
+  flex-direction: column;
+  height: 531px;
+  padding: 12px;
+  border-radius: 28px;
+  background: #ffffff;
+  overflow: clip;
+  transition: transform 300ms ease-in-out;
+  will-change: transform;
+}
+
+.v2-blog-media {
+  position: relative;
+  width: 100%;
+  height: 247px;
+  border-radius: 18px;
+  overflow: clip;
+  flex: none;
+}
+
+.v2-blog-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.v2-blog-badge {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffffff;
+  font-family: 'TT Neoris', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20.8px;
+}
+
+.v2-blog-body {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px 20px 20px;
+}
+
+.v2-blog-title {
+  font-family: 'TT Neoris', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 32.2px;
+  letter-spacing: -0.7px;
+  color: #464646;
+  margin: 0;
+}
+
+.v2-blog-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 23px;
+  border-radius: 999px;
+  background: #f5f5f7;
+  color: #464646;
+  font-family: 'TT Neoris', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19.2px;
+  transition: background-color 240ms ease;
+}
+
+.v2-blog-card:is(:hover, :focus-visible) {
+  filter: none;
+  transform: translateY(-10px);
+}
+
+.v2-blog-card:is(:hover, :focus-visible) .v2-blog-btn {
+  background: #e9e9ed;
+}
+
+/* Contact Form styles merged above with Trial Form (.v2-page :is(#trial, #contact)) */

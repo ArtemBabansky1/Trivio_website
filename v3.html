@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Trivio — сервис для организации командировок, согласования поездок и управления расходами компании.">
+    <title>Версия 3 — Trivio</title>
+    <link rel="preload" href="fonts/neoris-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/neoris-medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/hero-macbook.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="assets/iphone-home.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="tokens.css?v=49ead3566df7">
+    <link rel="stylesheet" href="layout.css?v=bce81adaf56c">
+    <link rel="stylesheet" href="site.css?v=20261217b">
+    <link rel="stylesheet" href="motion.css?v=20261223a">
+    <link rel="stylesheet" href="v2.css?v=20261217j">
+    <link rel="stylesheet" href="v3.css?v=20261223b">
+    <script defer src="corners.js?v=8e8b58eb19bf"></script>
+        <script defer src="trip-picker.js?v=20261216a"></script>
+    <script defer src="page.js?v=20261217b"></script>
+    <script defer src="phones.js?v=20261217c"></script>
+    <script defer src="reveal.js?v=20261223a"></script>
+    <script defer src="v3-integrations.js?v=20261223a"></script>
+      <link rel="stylesheet" href="version-switcher.css?v=20261217b">
+    <script defer src="version-switcher.js?v=20261225a"></script>
+  </head>
+  <body class="v2-page v3-page">
+    <div class="v2-scrollbar" id="v2-scrollbar" aria-hidden="true">
+      <div class="v2-scrollbar-fill" id="v2-scrollbar-fill"></div>
+    </div>
+    <main class="landing" id="top">
+      <header id="hero" aria-labelledby="hero-title">
+        <div class="bg-[#191919] content-stretch flex flex-col gap-[122px] items-center overflow-clip pt-[50px] px-[300px] relative rounded-[60px] size-full" data-node-id="7623:1828" data-squircle="60" id="hero-panel">
+        <div id="hero-gradient" data-node-id="8043:204" data-entry="hero-gradient" data-delay="300" aria-hidden="true">
+          <div class="hero-gradient-view">
+            <img alt="" class="hero-pattern-image" src="assets/hero-pattern.svg" width="1860" height="975" decoding="async">
+          </div>
+        </div>
+        <div class="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="7622:1774" id="header-row" data-entry="hero-rise">
+          <a class="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="7622:1775" href="#top" aria-label="Trivio — в начало"><div class="col-1 h-[32.597px] ml-0 mt-0 relative row-1 w-[131.546px]" data-node-id="7622:1785"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/trivio-logo.svg" decoding="async"></div>
+</a>
+          <nav class="content-stretch flex items-center relative shrink-0" data-node-id="7622:1792" aria-label="Основная навигация">
+            <a class="content-stretch flex items-center justify-center p-[10px] relative shrink-0" data-node-id="7622:1793" href="#v2-platform"><p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[16px] text-center text-white whitespace-nowrap" data-node-id="7622:1794">О сервисе</p></a>
+            <a class="content-stretch flex items-center justify-center p-[10px] relative shrink-0" data-node-id="7622:1795" href="https://trivio.ru/about"><p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[16px] text-center text-white whitespace-nowrap" data-node-id="7622:1796">О компании</p></a>
+            <a class="content-stretch flex items-center justify-center p-[10px] relative shrink-0" data-node-id="7622:1797" href="#v2-platform"><p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[16px] text-center text-white whitespace-nowrap" data-node-id="7622:1798">Услуги</p></a>
+            <a class="content-stretch flex items-center justify-center p-[10px] relative shrink-0" data-node-id="7622:1799" href="https://trivio.ru/tariffs"><p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[16px] text-center text-white whitespace-nowrap" data-node-id="7622:1800">Тарифы</p></a>
+            <a class="content-stretch flex items-center justify-center p-[10px] relative shrink-0" data-node-id="7622:1801" href="#stories"><p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[16px] text-center text-white whitespace-nowrap" data-node-id="7622:1802">Полезное</p></a>
+            <a class="content-stretch flex items-center justify-center p-[10px] relative shrink-0" data-node-id="7622:1803" href="#footer"><p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[16px] text-center text-white whitespace-nowrap" data-node-id="7622:1804">Контакты</p></a>
+          </nav>
+          <div class="content-stretch flex gap-[10px] items-start relative shrink-0" data-node-id="7622:1805">
+            <button class="bg-white content-stretch flex items-center justify-center p-[10px] relative rounded-[50px] shrink-0 size-[40px]" data-node-id="7622:1806" type="button" aria-label="Выбрать язык" id="language" popovertarget="language-options"><div class="relative shrink-0 size-[20px]" data-node-id="7622:1807" data-name="globe"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/globe.svg" decoding="async"></div>
+</button>
+            <div id="language-options" popover>
+              <a href="/" aria-current="page">Русский <span aria-hidden="true">✓</span></a>
+            </div>
+            <a class="bg-[#0055fe] content-stretch flex h-[40px] items-center justify-center px-[15px] py-[10px] relative rounded-[50px] shrink-0" data-node-id="7622:1808" href="https://login.trivio.ru/"><p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[16px] text-center text-white whitespace-nowrap" data-node-id="7622:1809">Войти</p></a>
+            <a class="bg-white content-stretch flex h-[40px] items-center justify-center px-[15px] py-[10px] relative rounded-[50px] shrink-0" data-node-id="7622:1810" href="#contact"><p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[#464646] text-[16px] text-center whitespace-nowrap" data-node-id="7622:1811">Оставить заявку</p></a>
+          </div>
+        </div>
+        <div class="content-stretch flex flex-col gap-[30px] items-center justify-center relative shrink-0 w-[678px]" data-node-id="7622:1815">
+          <h1 class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Medium'] leading-none min-w-full not-italic relative shrink-0 text-[40px] text-center text-white w-[min-content] whitespace-pre-wrap word-reveal" id="hero-title" data-node-id="7622:1816" data-entry="words">Удобный сервис <br aria-hidden="true">организации командировок</h1>
+          <p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[16px] text-center text-white w-[309.617px]" data-node-id="7622:1817" data-entry="hero-copy" data-delay="150">Управляйте деловыми поездками, экономьте время и деньги</p>
+          <div class="content-stretch flex gap-[10px] h-[40px] items-start relative shrink-0" data-node-id="7622:1818" data-entry="hero-rise" data-delay="220">
+            <a class="bg-[#0055fe] content-stretch flex h-full items-center justify-center px-[15px] py-[10px] relative rounded-[50px] shrink-0" data-node-id="7622:1819" href="#trial"><p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[16px] text-center text-white whitespace-nowrap" data-node-id="7622:1820">Попробовать бесплатно</p></a>
+            <a class="bg-white content-stretch flex h-full items-center justify-center px-[15px] py-[10px] relative rounded-[50px] shrink-0" data-node-id="7622:1821" href="https://trivio.ru/tariffs"><p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.18] not-italic relative shrink-0 text-[#464646] text-[16px] text-center whitespace-nowrap" data-node-id="7622:1822">Тарифы</p></a>
+          </div>
+        </div>
+        <div class="h-[443px] overflow-clip relative shrink-0 w-full" data-node-id="7622:1826" data-name="laptop" id="hero-devices">
+          <div class="absolute h-[578.357px] left-[5.56px] top-[-14px] w-[1004.897px]" data-node-id="7781:9" data-name="download (5) 1" data-entry="hero-device" data-delay="300">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+              <div class="macbook-frame">
+                <img alt="" class="macbook-hardware" src="assets/hero-macbook.webp" decoding="async" fetchpriority="high">
+                <div class="macbook-screen">
+                  <div class="macos-menubar" aria-hidden="true">
+                    <div class="macos-notch"><span class="macos-camera"></span></div>
+                    <div class="macos-status">
+                      <img class="macos-icon macos-icon-wifi" src="assets/macbook-ui/sf-wifi.webp" alt="">
+                      <img class="macos-icon macos-icon-battery" src="assets/macbook-ui/sf-battery.webp" alt="">
+                      <img class="macos-icon macos-icon-search" src="assets/macbook-ui/sf-search.webp" alt="">
+                      <img class="macos-icon macos-icon-control" src="assets/macbook-ui/sf-control.webp" alt="">
+                      <span class="macos-datetime"><span class="macos-date" id="macos-date">Вт 15 дек.</span><span class="macos-time" id="macos-time">17:31</span></span>
+                    </div>
+                  </div>
+                  <div class="macbook-ui" id="macbook-ui" aria-label="Рабочий кабинет Trivio на MacBook">
+                    <div class="mb-dashboard" aria-hidden="true">
+                      <div class="mb-header">
+                        <div class="mb-top-bar" data-mb-anim="top" data-mb-order="0">
+                          <div class="mb-top-left">
+                            <span class="mb-contact"><img src="assets/macbook-ui/phone.svg" width="20" height="20" alt="">+7(800)800-80-80</span>
+                            <span class="mb-contact"><img src="assets/macbook-ui/mail.svg" width="20" height="20" alt="">support@trivio.ru</span>
+                          </div>
+                          <div class="mb-top-right">
+                            <span class="mb-nav-tab is-active">Рабочий стол</span>
+                            <span class="mb-nav-tab">Отчёты</span>
+                            <span class="mb-nav-tab">Поездки</span>
+                            <span class="mb-nav-tab">Моя компания</span>
+                            <span class="mb-nav-tab">Финансы</span>
+                            <span class="mb-loyalty-pill"><span>10 876</span><img src="assets/macbook-ui/coin-t.svg" width="12" height="12" alt=""></span>
+                          </div>
+                        </div>
+                        <div class="mb-main-bar" data-mb-anim="top" data-mb-order="1">
+                          <div class="mb-main-left">
+                            <img class="mb-logo" src="assets/macbook-ui/trivio-mark.svg" width="34" height="30" alt="">
+                            <div class="mb-ai-btn">
+                              <img class="mb-ai-robot" src="assets/macbook-ui/ai-robot.webp" width="180" height="165" decoding="async" alt="">
+                              <span>AI поиск</span>
+                            </div>
+                            <div class="mb-services-pill">
+                              <img src="assets/macbook-ui/nav-1.svg" width="20" height="20" alt="">
+                              <img src="assets/macbook-ui/nav-2.svg" width="20" height="20" alt="">
+                              <img src="assets/macbook-ui/nav-3.svg" width="20" height="20" alt="">
+                              <img src="assets/macbook-ui/nav-4.svg" width="20" height="20" alt="">
+                              <img src="assets/macbook-ui/nav-5.svg" width="20" height="20" alt="">
+                              <img src="assets/macbook-ui/nav-6.svg" width="20" height="20" alt="">
+                              <img src="assets/macbook-ui/nav-7.svg" width="20" height="20" alt="">
+                            </div>
+                            <div class="mb-add-btn"><img src="assets/macbook-ui/add-doc.svg" width="20" height="20" alt=""></div>
+                          </div>
+                          <div class="mb-main-right">
+                            <img src="assets/macbook-ui/search.svg" width="20" height="20" alt="">
+                            <img src="assets/macbook-ui/info.svg" width="20" height="20" alt="">
+                            <img src="assets/macbook-ui/compass.svg" width="20" height="20" alt="">
+                            <span class="mb-avatar">ПМ</span>
+                            <div class="mb-mode-switch">
+                              <span class="mb-mode-active"><img src="assets/macbook-ui/suitcase.svg" width="18" height="18" alt=""></span>
+                              <span class="mb-mode-idle">🌴</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="mb-body">
+                        <div class="mb-rail" data-mb-anim="bottom" data-mb-order="4">
+                          <div class="mb-rail-item"><span>18</span><img src="assets/macbook-ui/rail-1.svg" width="20" height="20" alt=""></div>
+                          <div class="mb-rail-item"><span>86</span><img src="assets/macbook-ui/rail-2.svg" width="20" height="20" alt=""></div>
+                          <div class="mb-rail-item"><span>99+</span><img src="assets/macbook-ui/rail-3.svg" width="20" height="20" alt=""></div>
+                          <div class="mb-rail-item"><span>99+</span><img src="assets/macbook-ui/rail-4.svg" width="20" height="20" alt=""></div>
+                        </div>
+                        <div class="mb-container">
+                          <div class="mb-greet-row" data-mb-anim="bottom" data-mb-order="2">
+                            <div class="mb-greet">👋  Привет, <strong>Евгений!</strong></div>
+                            <div class="mb-company-select"><span>Все компании</span><img src="assets/macbook-ui/chevron-down.svg" width="20" height="20" alt=""></div>
+                          </div>
+                          <div class="mb-ai-card" data-mb-anim="bottom" data-mb-order="3">
+                            <div class="mb-ai-input-row">
+                              <img src="assets/macbook-ui/ai-sparkle.svg" width="24" height="24" alt="">
+                              <span class="mb-ai-placeholder">Куда хотите отправиться? Подберу лучшие варианты!</span>
+                              <div class="mb-ai-actions">
+                                <img src="assets/macbook-ui/mic.svg" width="22" height="22" alt="">
+                                <span class="mb-ai-sep"></span>
+                                <span class="mb-ai-send"><img src="assets/macbook-ui/send.svg" width="18" height="18" alt=""></span>
+                              </div>
+                            </div>
+                            <div class="mb-ai-note">AI агент может совершать ошибки, проверяйте критически-важную информацию</div>
+                          </div>
+                          <div class="mb-finance-card" data-mb-anim="bottom" data-mb-order="5">
+                            <div class="mb-fin-head">
+                              <div class="mb-sec-title">Финансы</div>
+                              <div class="mb-fin-tabs">
+                                <span class="mb-pill">Этот месяц</span>
+                                <span class="mb-pill is-active">7 дней</span>
+                                <span class="mb-pill">14 дней</span>
+                                <span class="mb-pill">30 дней</span>
+                              </div>
+                            </div>
+                            <div class="mb-fin-grid">
+                              <div class="mb-fin-metrics">
+                                <div class="mb-metric">
+                                  <img src="assets/macbook-ui/fin-expenses.svg" width="40" height="40" alt="">
+                                  <div>
+                                    <div class="mb-metric-val">1 268 110 ₽</div>
+                                    <div class="mb-metric-sub">расходы за 7 дней <span class="mb-green">+37%</span></div>
+                                  </div>
+                                </div>
+                                <div class="mb-metric">
+                                  <img src="assets/macbook-ui/fin-balance.svg" width="40" height="40" alt="">
+                                  <div>
+                                    <div class="mb-metric-val">37 789 213 ₽</div>
+                                    <div class="mb-metric-sub">доступно для новых поездок</div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="mb-fin-div"></div>
+                              <div class="mb-fin-bars">
+                                <div class="mb-bar-col"><span class="mb-bar" style="height:66px"></span><span>12.10</span></div>
+                                <div class="mb-bar-col"><span class="mb-bar" style="height:57px"></span><span>13.10</span></div>
+                                <div class="mb-bar-col"><span class="mb-bar" style="height:36px"></span><span>14.10</span></div>
+                                <div class="mb-bar-col"><span class="mb-bar" style="height:88px"></span><span>15.10</span></div>
+                                <div class="mb-bar-col"><span class="mb-bar is-active" style="height:47px"></span><span>16.10</span></div>
+                                <div class="mb-bar-col"><span class="mb-bar" style="height:61px"></span><span>17.10</span></div>
+                                <div class="mb-bar-col"><span class="mb-bar" style="height:47px"></span><span>19.10</span></div>
+                              </div>
+                              <div class="mb-fin-div"></div>
+                              <div class="mb-fin-cats">
+                                <div class="mb-cat-row"><img src="assets/macbook-ui/cat-plane.svg" width="20" height="20" alt=""><span class="mb-cat-bar is-active" style="width:200px"></span><span class="mb-cat-pct is-active">72 %</span></div>
+                                <div class="mb-cat-row"><img src="assets/macbook-ui/cat-hotel.svg" width="20" height="20" alt=""><span class="mb-cat-bar" style="width:95px"></span><span class="mb-cat-pct">18 %</span></div>
+                                <div class="mb-cat-row"><img src="assets/macbook-ui/cat-train.svg" width="20" height="20" alt=""><span class="mb-cat-bar" style="width:63px"></span><span class="mb-cat-pct">6 %</span></div>
+                                <div class="mb-cat-row"><img src="assets/macbook-ui/cat-other.svg" width="20" height="20" alt=""><span class="mb-cat-bar" style="width:141px"></span><span class="mb-cat-pct">21 %</span></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="mb-trips-head" data-mb-anim="bottom" data-mb-order="6">
+                            <div class="mb-sec-title">Актуальные поездки</div>
+                            <div class="mb-trips-tabs">
+                              <span class="mb-trip-pill">Все поездки</span>
+                              <span class="mb-trip-pill is-active">Только мои</span>
+                              <span class="mb-trip-pill">Я автор</span>
+                            </div>
+                          </div>
+                          <div class="mb-trips-wrap">
+                            <span class="mb-carousel-btn is-left" data-mb-anim="bottom" data-mb-order="7"><img src="assets/macbook-ui/arrow-left.svg" width="22" height="22" alt=""></span>
+                            <div class="mb-trip-card" data-mb-anim="bottom" data-mb-order="7">
+                              <div class="mb-trip-top">
+                                <span class="mb-trip-status is-violet">Оформляется</span>
+                                <span class="mb-trip-icons"><img src="assets/macbook-ui/cat-plane.svg" width="20" height="20" alt=""><img src="assets/macbook-ui/cat-hotel.svg" width="20" height="20" alt=""></span>
+                              </div>
+                              <div class="mb-trip-dates">14.12 - 18.12</div>
+                              <div class="mb-trip-route">Москва, Санкт-Петербург</div>
+                              <div class="mb-trip-div"></div>
+                              <div class="mb-trip-user">
+                                <span class="mb-avatar">ПМ</span>
+                                <div>
+                                  <div class="mb-user-name">Синица Евгений Сергеевич</div>
+                                  <div class="mb-user-org">АО “Тривио”</div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="mb-trip-card" data-mb-anim="bottom" data-mb-order="8">
+                              <div class="mb-trip-top">
+                                <span class="mb-trip-status is-green">В процессе</span>
+                                <span class="mb-trip-icons"><img src="assets/macbook-ui/cat-plane.svg" width="20" height="20" alt=""></span>
+                              </div>
+                              <div class="mb-trip-dates">14.12 - 18.12</div>
+                              <div class="mb-trip-route">Москва, Санкт-Петербург</div>
+                              <div class="mb-trip-div"></div>
+                              <div class="mb-trip-user">
+                                <span class="mb-avatar">ПМ</span>
+                                <div>
+                                  <div class="mb-user-name">Синица Евгений Сергеевич</div>
+                                  <div class="mb-user-org">АО “Тривио”</div>
+                                </div>
+                              </div>
+                            </div>
+                            <span class="mb-carousel-btn is-right" data-mb-anim="bottom" data-mb-order="8"><img src="assets/macbook-ui/arrow-right.svg" width="22" height="22" alt=""></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute h-[639.562px] left-[904.03px] shadow-[-4px_0px_11px_0px_rgba(0,0,0,0.15)] top-[26px] w-[310.006px]" data-node-id="7764:525" data-name="home-iphone18-pro-black-1404-transparent 1" data-entry="hero-device" data-delay="420">
+            <img alt="Главный экран Trivio на iPhone" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/iphone-home.webp" decoding="async" fetchpriority="high">
+          </div>
+        </div>
+        </div>
+      </header>
+      <section class="content-stretch flex flex-col gap-[28px] items-start relative size-full" data-node-id="7621:1713" id="clients" style="--section-height:auto" aria-label="Клиенты Trivio">
+        <div class="client-marquee"><div class="client-track">
+          <div class="client-group">
+            <img class="client-logo client-logo-dark" loading="lazy" style="--logo-h:28px" src="assets/clients/lukoil.webp" width="385" height="100" alt="Лукойл" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:24px" src="assets/clients/lime.webp" width="274" height="100" alt="Lime" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/mareven.webp" width="278" height="100" alt="Mareven" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/vk.webp" width="100" height="100" alt="VK" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/sgs.webp" width="207" height="100" alt="SGS" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:30px" src="assets/clients/knauf.webp" width="155" height="100" alt="Knauf" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:34px" src="assets/clients/renewal.webp" width="175" height="100" alt="Renewal" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:30px" src="assets/clients/yadro.webp" width="142" height="100" alt="Yadro" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:24px" src="assets/clients/samolet.webp" width="275" height="100" alt="Самолет" decoding="async">
+          </div>
+          <div class="client-group" aria-hidden="true">
+            <img class="client-logo client-logo-dark" loading="lazy" style="--logo-h:28px" src="assets/clients/lukoil.webp" width="385" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:24px" src="assets/clients/lime.webp" width="274" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/mareven.webp" width="278" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/vk.webp" width="100" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/sgs.webp" width="207" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:30px" src="assets/clients/knauf.webp" width="155" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:34px" src="assets/clients/renewal.webp" width="175" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:30px" src="assets/clients/yadro.webp" width="142" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:24px" src="assets/clients/samolet.webp" width="275" height="100" alt="" decoding="async">
+          </div>
+          <div class="client-group" aria-hidden="true">
+            <img class="client-logo client-logo-dark" loading="lazy" style="--logo-h:28px" src="assets/clients/lukoil.webp" width="385" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:24px" src="assets/clients/lime.webp" width="274" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/mareven.webp" width="278" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/vk.webp" width="100" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/sgs.webp" width="207" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:30px" src="assets/clients/knauf.webp" width="155" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:34px" src="assets/clients/renewal.webp" width="175" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:30px" src="assets/clients/yadro.webp" width="142" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:24px" src="assets/clients/samolet.webp" width="275" height="100" alt="" decoding="async">
+          </div>
+        </div></div>
+        <div class="client-marquee"><div class="client-track">
+          <div class="client-group">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/nps.webp" width="452" height="100" alt="Нацпроектстрой" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/tass.webp" width="161" height="100" alt="ТАСС" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/gsp.svg" width="384" height="100" alt="Газстройпром" decoding="async">
+            <img class="client-logo client-logo-dark" loading="lazy" style="--logo-h:22px" src="assets/clients/rutube.webp" width="354" height="100" alt="Rutube" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:30px" src="assets/clients/petrovich.webp" width="352" height="100" alt="Петрович" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/chernogolovka.webp" width="455" height="100" alt="Черноголовка" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/alfa.webp" width="485" height="100" alt="АльфаСтрахование" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/otp.webp" width="324" height="100" alt="ОТП Банк" decoding="async">
+          </div>
+          <div class="client-group" aria-hidden="true">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/nps.webp" width="452" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/tass.webp" width="161" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/gsp.svg" width="384" height="100" alt="" decoding="async">
+            <img class="client-logo client-logo-dark" loading="lazy" style="--logo-h:22px" src="assets/clients/rutube.webp" width="354" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:30px" src="assets/clients/petrovich.webp" width="352" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/chernogolovka.webp" width="455" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/alfa.webp" width="485" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/otp.webp" width="324" height="100" alt="" decoding="async">
+          </div>
+          <div class="client-group" aria-hidden="true">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/nps.webp" width="452" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/tass.webp" width="161" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/gsp.svg" width="384" height="100" alt="" decoding="async">
+            <img class="client-logo client-logo-dark" loading="lazy" style="--logo-h:22px" src="assets/clients/rutube.webp" width="354" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:30px" src="assets/clients/petrovich.webp" width="352" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:32px" src="assets/clients/chernogolovka.webp" width="455" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/alfa.webp" width="485" height="100" alt="" decoding="async">
+            <img class="client-logo" loading="lazy" style="--logo-h:28px" src="assets/clients/otp.webp" width="324" height="100" alt="" decoding="async">
+          </div>
+        </div></div>
+      </section>
+      <section class="content-stretch flex flex-col gap-[10px] items-start relative size-full" data-node-id="7621:1733" id="numbers" style="--section-height:405px" aria-label="Trivio в цифрах">
+        <div class="content-stretch flex gap-[10px] h-[270px] items-center relative shrink-0 w-full" data-node-id="7751:262">
+          <div class="bg-white content-stretch flex flex-[1_0_0] flex-col gap-[20px] h-full items-start min-w-px overflow-clip p-[30px] relative rounded-[30px]" data-node-id="7751:252" data-squircle="30" data-entry="static-card">
+            <h3 class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Medium'] leading-[48.3px] not-italic relative shrink-0 text-[#464646] text-[42px] tracking-[-1.05px] whitespace-nowrap" data-node-id="7751:253" data-entry="count">6 500+</h3>
+            <p class="leading-[18.4px] [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] not-italic relative shrink-0 text-[#464646] text-[16px]" data-node-id="7751:254" data-content-key="paragraph">компаний доверяют нам</p>
+            <div class="absolute h-[156px] left-[142px] overflow-clip top-[114px] w-[258px]" data-node-id="7796:59" data-entry="card-art">
+              <div class="absolute flex h-[256.498px] items-center justify-center left-[-0.12px] top-[-24px] w-[258.116px]" data-node-id="7796:55">
+                <div class="flex-none rotate-[16.84deg]">
+                  <div class="h-[205.164px] relative w-[207.589px]" data-name="Изображение ChatGPT 25 нояб. 2026 г., 18_14_23 1">
+                    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                      <img alt="" class="absolute h-[120.39%] left-[-10.21%] max-w-none top-[-10.82%] w-[118.99%]" src="assets/numbers-verified.webp" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white content-stretch flex flex-[1_0_0] flex-col gap-[20px] h-full items-start min-w-px overflow-clip p-[30px] relative rounded-[30px]" data-node-id="7751:256" data-squircle="30" data-entry="static-card">
+            <h3 class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Medium'] leading-[48.3px] not-italic relative shrink-0 text-[#464646] text-[42px] tracking-[-1.05px] whitespace-nowrap" data-node-id="7751:257" data-entry="count" data-delay="70">10 000+</h3>
+            <p class="leading-[18.4px] [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] not-italic relative shrink-0 text-[#464646] text-[16px]" data-node-id="7751:258" data-content-key="paragraph">бронирований совершают в сервисе ежедневно</p>
+            <div class="v3-suitcase-art" data-node-id="8112:440" data-entry="card-art" data-delay="70">
+              <div class="v3-suitcase-art-rot" data-node-id="8106:386">
+                <img alt="" src="assets/v3/numbers-suitcase-v3.webp" width="520" height="520" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+          <div class="bg-white content-stretch flex flex-[1_0_0] flex-col gap-[20px] h-full items-start min-w-px overflow-clip p-[30px] relative rounded-[30px]" data-node-id="7751:259" data-squircle="30" data-entry="static-card">
+            <h3 class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Medium'] leading-[48.3px] not-italic relative shrink-0 text-[#464646] text-[42px] tracking-[-1.05px] whitespace-nowrap" data-node-id="7751:260" data-entry="count" data-delay="140">До 35%</h3>
+            <p class="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#464646] text-[16px] text-pretty whitespace-pre" data-node-id="7751:261">экономии бюджета на деловых поездках</p>
+            <div class="v2-savings-art" data-node-id="8098:470" data-entry="card-art" data-delay="140">
+              <div class="v2-savings-art-rot">
+                <img alt="" src="assets/v2/savings-coins.webp" width="229" height="277" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="v2-trust-bar bg-white relative rounded-[30px] shrink-0 w-full" data-node-id="8072:407" data-squircle="30">
+          <div class="v2-trust-item" data-node-id="8072:420">
+            <img alt="" class="v2-trust-logo v2-trust-logo--mincifry" src="assets/v2/mincifry.svg?v=20261217b" width="59.315" height="65" decoding="async" loading="lazy">
+            <p class="[word-break:break-word] font-['TT_Neoris:Medium'] leading-[1.1] not-italic relative shrink-0 text-[#464646] text-[25px] tracking-[-0.7px] w-[190.524px] word-reveal" data-node-id="7751:193" data-entry="words">Входим в реестр российского ПО</p>
+          </div>
+          <div class="v2-trust-sep" aria-hidden="true"></div>
+          <div class="v2-trust-item" data-node-id="8072:408">
+            <img alt="" class="v2-trust-logo v2-trust-logo--skolkovo" src="assets/v2/skolkovo.svg?v=20261217b" width="60.316" height="60.316" decoding="async" loading="lazy">
+            <p class="[word-break:break-word] font-['TT_Neoris:Medium'] leading-[1.1] not-italic relative shrink-0 text-[#464646] text-[25px] tracking-[-0.7px] w-[257.717px] word-reveal" data-node-id="7751:164" data-entry="words" data-delay="70">Являемся резидентом «Сколково»</p>
+          </div>
+          <div class="v2-trust-sep" aria-hidden="true"></div>
+          <div class="v2-trust-item" data-node-id="8072:441">
+            <img alt="" class="v2-trust-logo v2-trust-logo--fstec" src="assets/v2/fstec.webp?v=20261217b" width="48.581" height="64.69" decoding="async" loading="lazy">
+            <p class="leading-[1.1] [word-break:break-word] font-['TT_Neoris:Medium'] not-italic relative shrink-0 text-[#464646] text-[25px] tracking-[-0.7px] w-[213.271px] word-reveal" data-node-id="7751:204" data-content-key="paragraph" data-entry="words" data-delay="140">Сертифицированы<br aria-hidden="true">ФСТЭК России</p>
+          </div>
+        </div>
+      </section>
+      <section class="v2-section" id="v2-platform" data-node-id="8089:1820" aria-labelledby="v2-platform-title">
+        <div class="v2-section-head">
+          <h2 class="v2-h2 word-reveal" id="v2-platform-title" style="max-width:760px" data-entry="words">Всё для бизнес-поездок<br aria-hidden="true">в одном сервисе</h2>
+        </div>
+        <div class="v2-platform-grid">
+          <div class="v2-card v2-card--content" data-squircle="30" data-entry="static-card" data-reveal-group>
+            <div class="v2-card-head">
+              <h3 class="v2-card-title">Контент со всего мира<br aria-hidden="true">по ценам поставщиков</h3>
+              <p class="v2-card-sub">Будьте в курсе, на что тратятся деньги компании и как можно оптимизировать расходы: аналитика по отделам и персональные рекомендации.</p>
+            </div>
+            <ul class="v2-content-list" data-entry="rise" data-delay="90">
+              <li class="v2-content-item"><img class="v2-content-icon" src="assets/v2/ic-plane.svg" alt="" width="24" height="24" decoding="async" loading="lazy"><span>500+ авиакомпаний</span></li>
+              <li class="v2-content-item"><img class="v2-content-icon" src="assets/v2/ic-building.svg" alt="" width="24" height="24" decoding="async" loading="lazy"><span>3,5 млн+ объектов<br aria-hidden="true">размещения</span></li>
+              <li class="v2-content-item"><img class="v2-content-icon" src="assets/v2/ic-train.svg" alt="" width="24" height="24" decoding="async" loading="lazy"><span>Поезда по РФ, СНГ,<br aria-hidden="true">Европе, Азии</span></li>
+              <li class="v2-content-item"><img class="v2-content-icon" src="assets/v2/ic-bus.svg" alt="" width="24" height="24" decoding="async" loading="lazy"><span>Билеты на автобус онлайн</span></li>
+              <li class="v2-content-item"><img class="v2-content-icon" src="assets/v2/ic-car.svg" alt="" width="24" height="24" decoding="async" loading="lazy"><span>Все виды трансфера<br aria-hidden="true">в 90+ странах</span></li>
+              <li class="v2-content-item"><img class="v2-content-icon" src="assets/v2/ic-clipboard.svg" alt="" width="24" height="24" decoding="async" loading="lazy"><span>«Аэроэкспресс», бизнес&#8209;залы<br aria-hidden="true">и многое другое</span></li>
+            </ul>
+          </div>
+
+          <div class="v2-card v2-card--control" data-squircle="30" data-entry="static-card" data-reveal-group>
+            <div class="v2-control-left">
+              <h3 class="v2-card-title">Контроль расходов до поездки</h3>
+            </div>
+            <div class="v2-divider-v" aria-hidden="true"></div>
+            <div class="v2-control-right">
+              <div class="v2-mini-block" data-node-id="8098:1206">
+                <img class="v3-control-icon" src="assets/v3/ic-shield-user.svg" alt="" width="24" height="24" loading="lazy" decoding="async">
+                <h4 class="v2-mini-title">Тревел-политика<br aria-hidden="true">для любой категории услуг</h4>
+                <p class="v2-card-sub">Билеты, проживание, трансфер, такси</p>
+              </div>
+              <div class="v2-mini-block" data-node-id="8098:1202">
+                <img class="v3-control-icon" src="assets/v3/ic-settings.svg" alt="" width="24" height="24" loading="lazy" decoding="async">
+                <h4 class="v2-mini-title">Гибкая настройка</h4>
+                <p class="v2-card-sub">Лимиты трат и другие правила бронирования для всей компании с исключением для групп сотрудников или руководства</p>
+              </div>
+            </div>
+            <div class="v2-control-macbook v3-control-macbook" data-entry="card-art" data-delay="90" aria-hidden="true">
+              <img class="v3-control-macbook-hw" src="assets/v2/macbook-silver.webp" alt="" loading="lazy" decoding="async">
+              <div class="v3-control-screen">
+                <div class="v3-control-screen-stage">
+                  <img class="v3-control-screen-img" src="assets/v3/travel-policy-screen.webp" alt="" width="1600" height="903" loading="lazy" decoding="async">
+                  <div class="v3-control-company-mask">КОМПАНИЯ</div>
+                </div>
+                <span class="v3-control-camera-pill"><span class="v3-control-camera-lens"></span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="v2-card v3-card--routes" data-squircle="30" data-entry="static-card" data-reveal-group>
+            <div class="v2-card-head">
+              <h3 class="v2-card-title">Комбинированные маршруты</h3>
+              <p class="v2-card-sub">Собирайте поездку из нескольких видов транспорта в одном заказе. Стыкуйте авиа-,<br aria-hidden="true">ж/д-рейсы, автобусы и оформляйте билеты сразу на все сегменты маршрута.</p>
+            </div>
+            <div class="v3-route-arc" data-entry="route-arc" data-delay="90" aria-hidden="true">
+              <svg class="v3-route-arc-svg" viewBox="0 0 400 206" width="400" height="206" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="v3-route-arc-dash" d="M -48 202 Q 200 -34 448 202"/>
+              </svg>
+              <div class="v3-route-node v3-route-node--train" data-arc-stop="28.35%">
+                <img src="assets/v2/ic-train-white.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+              </div>
+              <div class="v3-route-node v3-route-node--plane" data-arc-stop="50%">
+                <img src="assets/v2/ic-plane-white.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+              </div>
+              <div class="v3-route-node v3-route-node--bus" data-arc-stop="71.65%">
+                <img src="assets/v2/ic-bus-white.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+
+          <div class="v2-card v2-card--ai" data-squircle="30" data-entry="static-card" data-reveal-group>
+            <div class="v2-card-head">
+              <h3 class="v2-card-title">AI-аналитик командировок внутри платформы</h3>
+              <p class="v2-card-sub">Задайте вопрос умному ассистенту Тео и получите исследование трат, популярных маршрутов, нарушений тревел-политики или статусов бронирования. Выгружайте готовые отчеты в Word или PDF.</p>
+            </div>
+            <div class="v2-ai-art" data-entry="card-art" data-delay="140" aria-hidden="true">
+              <img src="assets/v2/ai-analyst.webp" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="v2-section v3-integrations" id="v3-integrations" data-node-id="8098:918" aria-labelledby="v3-integrations-title">
+        <div class="v2-section-head">
+          <h2 class="v2-h2 word-reveal" id="v3-integrations-title" style="max-width:760px" data-entry="words">Интеграции с внутренними<br aria-hidden="true">контурами компании</h2>
+        </div>
+        <div class="v3-integrations-grid" data-node-id="8098:921">
+          <div class="v3-int-card v3-int-card--accordion" data-squircle="30" data-node-id="8098:922">
+            <h3 class="v3-int-card-title" data-node-id="8098:924">Интеграции с внутренними контурами компании</h3>
+            <div class="v3-accordion" data-node-id="8098:1794">
+              <div class="v3-acc-item" data-integration="1c-erp" data-node-id="8098:1768">
+                <button class="v3-acc-trigger" type="button" id="v3-acc-btn-1c-erp" aria-expanded="false" aria-controls="v3-acc-panel-1c-erp">
+                  <span class="v3-acc-label">1С:Бухгалтерия и ERP</span>
+                  <span class="v3-acc-chevron" aria-hidden="true"><img src="assets/v3/chevron-down.svg" alt="" width="7.5" height="13.5" loading="lazy" decoding="async"></span>
+                </button>
+                <div class="v3-acc-panel" id="v3-acc-panel-1c-erp" role="region" aria-labelledby="v3-acc-btn-1c-erp">
+                  <div class="v3-acc-panel-inner">
+                    <p class="v3-acc-desc">автоматически формируем и передаем закрывающие документы, отчеты и счета</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="v3-acc-item" data-integration="1c-zup" data-node-id="8098:1776">
+                <button class="v3-acc-trigger" type="button" id="v3-acc-btn-1c-zup" aria-expanded="false" aria-controls="v3-acc-panel-1c-zup">
+                  <span class="v3-acc-label">1С:ЗУП</span>
+                  <span class="v3-acc-chevron" aria-hidden="true"><img src="assets/v3/chevron-down.svg" alt="" width="7.5" height="13.5" loading="lazy" decoding="async"></span>
+                </button>
+                <div class="v3-acc-panel" id="v3-acc-panel-1c-zup" role="region" aria-labelledby="v3-acc-btn-1c-zup">
+                  <div class="v3-acc-panel-inner">
+                    <p class="v3-acc-desc">синхронизируйте данные сотрудников — структура компании будет сразу видна в системе</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="v3-acc-item" data-integration="edo" data-node-id="8098:1746">
+                <button class="v3-acc-trigger" type="button" id="v3-acc-btn-edo" aria-expanded="false" aria-controls="v3-acc-panel-edo">
+                  <span class="v3-acc-label">ЭДО</span>
+                  <span class="v3-acc-chevron" aria-hidden="true"><img src="assets/v3/chevron-down.svg" alt="" width="7.5" height="13.5" loading="lazy" decoding="async"></span>
+                </button>
+                <div class="v3-acc-panel" id="v3-acc-panel-edo" role="region" aria-labelledby="v3-acc-btn-edo">
+                  <div class="v3-acc-panel-inner">
+                    <p class="v3-acc-desc">подключайте любых операторов и получайте документы в удобном формате</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="v3-acc-item is-open" data-integration="kedo" data-node-id="8098:1784">
+                <button class="v3-acc-trigger" type="button" id="v3-acc-btn-kedo" aria-expanded="true" aria-controls="v3-acc-panel-kedo">
+                  <span class="v3-acc-label">КЭДО</span>
+                  <span class="v3-acc-chevron" aria-hidden="true"><img src="assets/v3/chevron-down.svg" alt="" width="7.5" height="13.5" loading="lazy" decoding="async"></span>
+                </button>
+                <div class="v3-acc-panel" id="v3-acc-panel-kedo" role="region" aria-labelledby="v3-acc-btn-kedo">
+                  <div class="v3-acc-panel-inner">
+                    <p class="v3-acc-desc">создавайте и подписывайте документы<br aria-hidden="true">для командировки онлайн прямо в системе</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="v3-acc-item" data-integration="api" data-node-id="8098:1760">
+                <button class="v3-acc-trigger" type="button" id="v3-acc-btn-api" aria-expanded="false" aria-controls="v3-acc-panel-api">
+                  <span class="v3-acc-label">Открытый API</span>
+                  <span class="v3-acc-chevron" aria-hidden="true"><img src="assets/v3/chevron-down.svg" alt="" width="7.5" height="13.5" loading="lazy" decoding="async"></span>
+                </button>
+                <div class="v3-acc-panel" id="v3-acc-panel-api" role="region" aria-labelledby="v3-acc-btn-api">
+                  <div class="v3-acc-panel-inner">
+                    <p class="v3-acc-desc">интегрируйте сервис с любыми внутренними системами компании</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="v3-int-card v3-int-card--diagram" data-squircle="30" data-node-id="8098:925" aria-live="polite" aria-label="Интерактивная схема интеграции">
+            <div class="v3-diag-stage">
+              <svg class="v3-diag-svg" viewBox="0 0 605 450" width="605" height="450" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path class="v3-edge is-primary" d="M 102 148 C 170 148, 234 148, 302.5 148"/>
+                <path class="v3-edge is-primary" d="M 302.5 148 C 371 148, 435 148, 503 148"/>
+                <path class="v3-edge is-primary" d="M 503 148 C 396 200, 295 250, 188 302"/>
+                <path class="v3-edge is-primary" d="M 188 302 C 266 302, 339 302, 417 302"/>
+                <path class="v3-edge is-dashed" d="M 302.5 148 C 341 200, 378 250, 417 302"/>
+                <circle class="v3-packet" r="3.2" cx="102" cy="148" opacity="0"/>
+                <circle class="v3-packet" r="3.2" cx="302.5" cy="148" opacity="0"/>
+                <circle class="v3-packet" r="3.2" cx="503" cy="148" opacity="0"/>
+                <circle class="v3-packet v3-packet--alt" r="3.2" cx="188" cy="302" opacity="0"/>
+                <circle class="v3-packet v3-packet--alt" r="2.8" cx="302.5" cy="148" opacity="0"/>
+              </svg>
+
+              <div class="v3-node v3-node--hub" data-node-idx="0">
+                <span class="v3-node-ico" aria-hidden="true"></span>
+                <span class="v3-node-copy">
+                  <span class="v3-node-title">Trivio · КЭДО</span>
+                  <span class="v3-node-sub">HRlink · Контур</span>
+                </span>
+              </div>
+              <div class="v3-node" data-node-idx="1">
+                <span class="v3-node-ico" aria-hidden="true"></span>
+                <span class="v3-node-copy">
+                  <span class="v3-node-title">Сотрудник</span>
+                  <span class="v3-node-sub">Заявка на поездку</span>
+                </span>
+              </div>
+              <div class="v3-node" data-node-idx="2">
+                <span class="v3-node-ico" aria-hidden="true"></span>
+                <span class="v3-node-copy">
+                  <span class="v3-node-title">Руководитель</span>
+                  <span class="v3-node-sub">Приказ Т-9 · УКЭП</span>
+                </span>
+              </div>
+              <div class="v3-node" data-node-idx="3">
+                <span class="v3-node-ico" aria-hidden="true"></span>
+                <span class="v3-node-copy">
+                  <span class="v3-node-title">Подпись онлайн</span>
+                  <span class="v3-node-sub">УНЭП · Госключ</span>
+                </span>
+              </div>
+              <div class="v3-node" data-node-idx="4">
+                <span class="v3-node-ico" aria-hidden="true"></span>
+                <span class="v3-node-copy">
+                  <span class="v3-node-title">АО-1 и архив</span>
+                  <span class="v3-node-sub">Хранение без бумаг</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="gap-x-[20px] gap-y-[20px] grid grid-cols-[repeat(3,minmax(0,1fr))] grid-rows-[_650px] relative size-full" data-node-id="8072:560" data-name="Container" id="support" style="--section-height:650px">
+        <div class="col-1 v2-support-col content-stretch flex flex-col items-end justify-self-stretch relative row-1 self-center shrink-0">
+          <h2 class="[word-break:break-word] font-['TT_Neoris:Medium'] leading-[51.84px] not-italic relative shrink-0 text-[#464646] text-[48px] text-balance text-right tracking-[-1.68px] w-full word-reveal" data-entry="words">Заботливая<br aria-hidden="true">поддержка 24/7</h2>
+        </div>
+        <div class="col-2 content-stretch flex h-[650px] items-center justify-center justify-self-stretch relative row-1 self-center shrink-0">
+          <div class="h-[620.124px] relative shrink-0 w-[300.584px]" data-node-id="7766:1356" data-name="support-iphone18-pro-silver-1404-transparent 1" id="support-phone" data-entry="handset">
+            <img alt="Чат со службой поддержки Trivio" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/iphone-support.webp" decoding="async" loading="lazy">
+          </div>
+        </div>
+        <div class="col-3 v2-support-col content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-center shrink-0">
+          <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#464646] text-[16px] text-pretty w-full" data-entry="copy">Всегда остаемся на связи — по почте, номеру телефона и в мессенджере. Поможем вернуть или обменять билет, оформить групповое бронирование и решить любой другой вопрос в поездке.</p>
+        </div>
+      </section>
+      <section class="v2-section" id="v2-discounts" data-node-id="8082:1500" aria-labelledby="v2-discounts-title">
+        <div class="v2-section-head">
+          <h2 class="v2-h2 word-reveal" id="v2-discounts-title" data-entry="words">Скидки и кешбэк для бизнеса</h2>
+        </div>
+        <div class="v2-discounts-grid">
+          <div class="v2-discount-card v2-discount-card--loyalty" data-squircle="30" data-entry="static-card" data-reveal-group>
+            <div class="v2-card-head">
+              <h3 class="v2-card-title">Программы лояльности<br aria-hidden="true">авиакомпаний</h3>
+              <p class="v2-card-sub">Оценим объем бронирований<br aria-hidden="true">и поможем получить корпоративные скидки на перелеты</p>
+            </div>
+            <div class="v2-loyalty-folder" data-entry="card-art" aria-hidden="true">
+              <img src="assets/v2/loyalty-folder.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="v2-bonus-pill v2-bonus-pill--76" data-entry="card-art" data-delay="90" aria-hidden="true">
+              <span>76</span><img src="assets/v2/bonus-sign.svg" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="v2-bonus-pill v2-bonus-pill--49" data-entry="card-art" data-delay="140" aria-hidden="true">
+              <span>49</span><img src="assets/v2/bonus-sign.svg" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="v2-bonus-pill v2-bonus-pill--34" data-entry="card-art" data-delay="190" aria-hidden="true">
+              <span>34</span><img src="assets/v2/bonus-sign-sm.svg" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+
+          <div class="v2-discount-card v2-discount-card--hotels" data-squircle="30" data-entry="static-card" data-reveal-group>
+            <div class="v2-card-head">
+              <h3 class="v2-card-title">Корпоративные тарифы<br aria-hidden="true">отелей</h3>
+              <p class="v2-card-sub">Активируем действующие предложения или договоримся о специальных условиях проживания за вас</p>
+            </div>
+            <div class="v2-hotel-bars" data-entry="columns" aria-hidden="true">
+              <div style="--column-height:72.797px"></div>
+              <div style="--column-height:44.195px"></div>
+              <div style="--column-height:55.898px"></div>
+              <div style="--column-height:68.898px"></div>
+              <div class="is-blue" style="--column-height:32.5px"></div>
+              <div style="--column-height:52px"></div>
+              <div style="--column-height:76.695px"></div>
+              <div style="--column-height:109.195px"></div>
+              <div style="--column-height:70px"></div>
+              <div class="is-blue" style="--column-height:40px"></div>
+              <div style="--column-height:85px"></div>
+              <div style="--column-height:70px"></div>
+              <div style="--column-height:50px"></div>
+              <div style="--column-height:80px"></div>
+              <div style="--column-height:110px"></div>
+              <div class="is-orange" style="--column-height:130px"></div>
+              <div style="--column-height:80.594px"></div>
+              <div style="--column-height:105.297px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="content-stretch flex items-center justify-between p-[10px] relative rounded-[30px] size-full" data-node-id="7764:552" data-squircle="30" id="trial" style="--section-height:589px">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[30px] size-full" src="assets/trial-office-clean.webp" decoding="async" loading="lazy">
+        <div class="trial-caption content-stretch flex flex-col items-start relative shrink-0" id="trial-caption" data-node-id="7764:532" data-name="Container">
+          <div class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7764:533" data-name="Heading 2">
+            <h2 class="[word-break:break-word] font-['TT_Neoris:Medium'] leading-[51.84px] not-italic relative shrink-0 text-[48px] text-balance text-white tracking-[-1.68px] w-[481px] word-reveal" data-node-id="7764:534" data-entry="words">Хотите протестировать?</h2>
+          </div>
+          <div class="content-stretch flex flex-col h-[29px] items-start pt-[10px] relative shrink-0" data-node-id="7764:535" data-name="Paragraph">
+            <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[16px] text-[rgba(255,255,255,0.85)] text-pretty whitespace-nowrap" data-node-id="7764:536" data-entry="copy">Заполните небольшую форму, чтобы получить доступ</p>
+          </div>
+        </div>
+        <form class="backdrop-blur-[24px] bg-[rgba(255,255,255,0.12)] content-stretch flex flex-col gap-[10px] h-full items-start p-[28px] relative rounded-[20px] shrink-0 w-[502.734px]" data-node-id="7764:531" data-name="Form" aria-label="Запрос тестового доступа" method="dialog">
+          <div class="trial-fields content-stretch flex flex-col gap-[10px] items-start relative w-full" data-node-id="7764:537">
+            <input class="bg-[rgba(255,255,255,0.92)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex flex-col h-[50px] items-start justify-center min-h-[50px] overflow-clip px-[16px] py-[14px] relative rounded-[15px] shrink-0 w-[446.734px]" data-node-id="7764:538" data-name="Text Input - Имя" type="text" placeholder="Имя" aria-label="Имя" name="name" autocomplete="name">
+            <input class="bg-[rgba(255,255,255,0.92)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex flex-col h-[50px] items-start justify-center min-h-[50px] overflow-clip px-[16px] py-[14px] relative rounded-[15px] shrink-0 w-[446.734px]" data-node-id="7764:540" data-name="Text Input - Название компании" type="text" placeholder="Название компании" aria-label="Название компании" name="organization" autocomplete="organization">
+            <input class="bg-[rgba(255,255,255,0.92)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex flex-col h-[50px] items-start justify-center min-h-[50px] overflow-clip px-[16px] py-[14px] relative rounded-[15px] shrink-0 w-[446.734px]" data-node-id="7764:542" data-name="Email Input - E-mail" type="email" placeholder="E-mail *" aria-label="E-mail" name="email" autocomplete="email" required="">
+            <input class="bg-[rgba(255,255,255,0.92)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex flex-col h-[50px] items-start justify-center min-h-[50px] overflow-clip px-[16px] py-[14px] relative rounded-[15px] shrink-0 w-[446.734px]" data-node-id="7764:544" data-name="Phone Input - Телефон" type="tel" placeholder="Телефон *" aria-label="Телефон" name="tel" autocomplete="tel" required="" pattern="[+0-9\s\(\)\-]{7,28}" title="Введите номер телефона">
+            <div class="trip-picker">
+              <input type="hidden" name="trips" value="">
+              <button class="trip-trigger" type="button" role="combobox" aria-label="Кол-во командировок в компании" aria-expanded="false" aria-controls="trial-trip-options" aria-haspopup="listbox">
+                <span class="trip-value">Кол-во командировок в компании</span><span class="trip-chevron" aria-hidden="true"></span>
+              </button>
+              <ul id="trial-trip-options" class="trip-options" role="listbox" aria-label="Кол-во командировок в компании" hidden>
+                <li id="trial-trip-option-0" role="option" aria-selected="false">До 10 в месяц</li>
+                <li id="trial-trip-option-1" role="option" aria-selected="false">От 10 до 50 в месяц</li>
+                <li id="trial-trip-option-2" role="option" aria-selected="false">От 51 до 100 в месяц</li>
+                <li id="trial-trip-option-3" role="option" aria-selected="false">Более 100 в месяц</li>
+              </ul>
+            </div>
+            <div class="trial-marketing content-stretch flex flex-col items-start pt-[2px] relative shrink-0 w-full" data-name="Label:margin">
+              <label class="content-stretch flex gap-[10px] items-start relative shrink-0 w-full" data-name="Label"><div class="content-stretch flex items-start pt-[2px] relative shrink-0" data-name="Checkbox:margin"><input class="bg-white border border-[#767676] border-solid h-[18px] relative rounded-[2px] shrink-0 w-[16.031px]" data-name="Checkbox" type="checkbox" name="marketing" aria-label="Согласие на получение рассылки"></div>
+<div class="content-stretch flex flex-col items-start relative shrink-0" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[16px] text-[rgba(255,255,255,0.85)] w-[421px] whitespace-pre-wrap">Я согласен на получение рекламной <br aria-hidden="true">и информационной рассылки</p></div>
+</label>
+            </div>
+            <div class="trial-submit content-stretch flex flex-col items-start relative shrink-0" data-node-id="7764:546" data-name="Button:margin">
+              <button class="backdrop-blur-[8px] bg-[var(--new-blue,#0055fe)] content-stretch flex items-center justify-center px-[23px] py-[14px] relative rounded-[999px] shrink-0 w-[446.734px]" data-node-id="7764:547" data-name="Button" type="submit"><div class="content-stretch flex flex-col items-center relative shrink-0" data-node-id="7764:548" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris_Hero:Medium'] leading-[19.2px] not-italic relative shrink-0 text-[16px] text-center text-white whitespace-nowrap" data-node-id="7764:549">Отправить запрос</p></div>
+</button>
+            </div>
+          </div>
+          <div class="trial-consent content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7764:550" data-name="Paragraph:margin">
+            <p class="[word-break:break-word] font-['Arimo:Regular'] font-normal leading-[0] not-italic relative shrink-0 text-[12px] text-[rgba(255,255,255,0.72)] text-pretty w-[447px] whitespace-pre-wrap" data-node-id="7764:551"><span class="font-['TT_Neoris:Regular'] leading-[18px]">Нажимая на эту кнопку, Вы даете согласие на </span><a class="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-from-font decoration-solid font-['TT_Neoris:Regular'] leading-[18px] underline" href="https://trivio.ru/policy">обработку персональных данных</a><span class="font-['TT_Neoris:Regular'] leading-[18px]">, принимаете условия </span><a class="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-from-font decoration-solid font-['TT_Neoris:Regular'] leading-[18px] underline" href="https://trivio.ru/policy">Политики обработки персональных данных</a><span class="font-['TT_Neoris:Regular'] leading-[18px]"> <br aria-hidden="true">и </span><a class="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-from-font decoration-solid font-['TT_Neoris:Regular'] leading-[18px] underline" href="https://trivio.ru/agreement">Пользовательского соглашения</a></p>
+          </div>
+        </form>
+      </section>
+      <section class="bg-[#191919] content-stretch flex flex-col items-center overflow-clip px-[300px] relative rounded-[60px] size-full" data-node-id="8072:749" data-squircle="60" id="stories">
+        <div class="content-stretch flex flex-col gap-[50px] items-start relative shrink-0 w-[1220px]" data-node-id="7764:667" id="cases">
+          <div class="content-stretch flex flex-col gap-[20px] items-center relative shrink-0 w-full" data-node-id="7764:662" data-name="Container">
+            <h2 class="[word-break:break-word] font-['TT_Neoris:Medium'] leading-[63.6px] min-w-full not-italic relative shrink-0 text-[60px] text-balance text-center text-white tracking-[-1.2px] w-[min-content] word-reveal" data-node-id="7764:663" data-entry="words">Кейсы наших клиентов</h2>
+            <p class="leading-[18.4px] [word-break:break-word] font-['TT_Neoris:Regular'] not-italic relative shrink-0 text-[16px] text-center text-white w-[470.438px]" data-node-id="7764:664" data-entry="copy" data-content-key="paragraph">Как компании оптимизируют командировки и превращают их в эффективный бизнес-инструмент</p>
+            <a class="bg-[#0055fe] content-stretch flex h-[42px] items-center justify-center min-h-[42px] px-[18px] py-[10px] relative rounded-[999px] shrink-0" data-node-id="7764:665" data-name="Link" href="https://trivio.ru/cases" data-entry="rise"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7764:666">Смотреть все кейсы</p></a>
+          </div>
+          <div class="gap-x-[20px] gap-y-[20px] grid grid-cols-[repeat(3,minmax(0,1fr))] grid-rows-[_530.88px] h-[530.875px] relative shrink-0 w-full" data-node-id="7764:554" data-name="Container">
+            <article class="col-1 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="7764:555" data-name="Article">
+              <a class="bg-[#242427] content-stretch flex flex-col h-[530.875px] items-start overflow-clip p-[12px] relative rounded-[28px] shrink-0 w-full" data-node-id="7764:556" data-name="Link" href="https://trivio.ru/lukoil"><div class="content-stretch flex flex-col h-[246.875px] items-start overflow-clip relative rounded-[18px] shrink-0 w-full" data-node-id="7764:557" data-name="Text"><div class="h-[246.875px] relative shrink-0 w-full" data-node-id="7764:558" data-name="Image (Здание ПАО «ЛУКОЙЛ» под ясным синим небом)" data-entry="photo"><img alt="Здание ПАО «ЛУКОЙЛ» под ясным синим небом" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/case-lukoil.webp" decoding="async" loading="lazy"></div>
+<div class="absolute backdrop-blur-[16px] bg-[rgba(255,255,255,0.14)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex items-center left-[18px] px-[16px] py-[8px] rounded-[999px] top-[18px]" data-node-id="7764:559" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[20.8px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7764:560">ПАО «ЛУКОЙЛ»</p></div>
+</div>
+<div class="content-stretch flex flex-[216_0_0] flex-col items-start justify-between min-h-[260px] pb-[20px] pt-[24px] px-[20px] relative w-full" data-node-id="7764:561" data-name="Text"><div class="content-stretch flex flex-col items-start relative shrink-0 w-[342.664px]" data-node-id="7764:562" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[32.2px] not-italic relative shrink-0 text-[25px] text-white tracking-[-0.7px] w-[343px] whitespace-pre-wrap" data-node-id="7764:563">Сократили процесс оформления командировок <br aria-hidden="true">с трёх дней до 15 минут.</p></div>
+<div class="content-stretch flex flex-[1_0_0] flex-col items-start justify-end min-h-px relative" data-node-id="7764:564" data-name="Text:align"><div class="bg-[#121214] content-stretch flex items-center justify-center px-[23px] py-[14px] relative rounded-[999px] shrink-0 w-[128.563px]" data-node-id="7764:565" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7764:566">Подробнее</p></div>
+</div>
+</div>
+</a>
+            </article>
+            <article class="col-2 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="7764:567" data-name="Article">
+              <a class="bg-[#242427] content-stretch flex flex-col h-[530.875px] items-start overflow-clip p-[12px] relative rounded-[28px] shrink-0 w-full" data-node-id="7764:568" data-name="Link" href="https://trivio.ru/vkontakte"><div class="content-stretch flex flex-col h-[246.875px] items-start overflow-clip relative rounded-[18px] shrink-0 w-full" data-node-id="7764:569" data-name="Text"><div class="h-[246.875px] relative shrink-0 w-full" data-node-id="7764:570" data-name="Image (Офис VKontakte)" data-entry="photo" data-delay="70"><img alt="Офис VKontakte" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/case-vk.webp" decoding="async" loading="lazy"></div>
+<div class="absolute backdrop-blur-[16px] bg-[rgba(255,255,255,0.14)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex items-center left-[18px] px-[16px] py-[8px] rounded-[999px] top-[18px]" data-node-id="7764:571" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[20.8px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7764:572">VKontakte</p></div>
+</div>
+<div class="content-stretch flex flex-[216_0_0] flex-col items-start justify-between min-h-[260px] pb-[20px] pt-[24px] px-[20px] relative w-full" data-node-id="7764:573" data-name="Text"><div class="content-stretch flex flex-col items-start relative shrink-0 w-[342.664px]" data-node-id="7764:574" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[32.2px] not-italic relative shrink-0 text-[25px] text-white tracking-[-0.7px] w-[343px] whitespace-pre-wrap" data-node-id="7764:575">Установили рекорд <br aria-hidden="true">по скорости: сократили <br aria-hidden="true">процесс бронирования <br aria-hidden="true">до 50 секунд.</p></div>
+<div class="content-stretch flex flex-[1_0_0] flex-col items-start justify-end min-h-px relative" data-node-id="7764:576" data-name="Text:align"><div class="bg-[#121214] content-stretch flex items-center justify-center px-[23px] py-[14px] relative rounded-[999px] shrink-0 w-[128.563px]" data-node-id="7764:577" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7764:578">Подробнее</p></div>
+</div>
+</div>
+</a>
+            </article>
+            <article class="col-3 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="7764:579" data-name="Article">
+              <a class="bg-[#242427] content-stretch flex flex-col h-[530.875px] items-start overflow-clip p-[12px] relative rounded-[28px] shrink-0 w-full" data-node-id="7764:580" data-name="Link" href="https://trivio.ru/engs"><div class="content-stretch flex flex-col h-[246.875px] items-start overflow-clip relative rounded-[18px] shrink-0 w-full" data-node-id="7764:581" data-name="Text"><div class="h-[246.875px] relative shrink-0 w-full" data-node-id="7764:582" data-name="Image (Буровая установка и производственные здания компании ЭНГС)" data-entry="photo" data-delay="140"><img alt="Буровая установка и производственные здания компании ЭНГС" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/case-engs.webp" decoding="async" loading="lazy"></div>
+<div class="absolute backdrop-blur-[16px] bg-[rgba(255,255,255,0.14)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex items-center left-[18px] px-[16px] py-[8px] rounded-[999px] top-[18px]" data-node-id="7764:583" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[20.8px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7764:584">ООО «ЭНГС»</p></div>
+</div>
+<div class="content-stretch flex flex-[216_0_0] flex-col items-start justify-between min-h-[260px] pb-[20px] pt-[24px] px-[20px] relative w-full" data-node-id="7764:585" data-name="Text"><div class="content-stretch flex flex-col items-start relative shrink-0 w-[342.664px]" data-node-id="7764:586" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[32.2px] not-italic relative shrink-0 text-[25px] text-white tracking-[-0.7px] w-[343px] whitespace-pre-wrap" data-node-id="7764:587">Ушли от Excel-таблиц <br aria-hidden="true">и скрытых сборов <br aria-hidden="true">при покупке авиабилетов.</p></div>
+<div class="content-stretch flex flex-[1_0_0] flex-col items-start justify-end min-h-px relative" data-node-id="7764:588" data-name="Text:align"><div class="bg-[#121214] content-stretch flex items-center justify-center px-[23px] py-[14px] relative rounded-[999px] shrink-0 w-[128.563px]" data-node-id="7764:589" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7764:590">Подробнее</p></div>
+</div>
+</div>
+</a>
+            </article>
+          </div>
+        </div>
+      <section class="content-stretch flex flex-col gap-[50px] items-center relative size-full" data-node-id="7621:1756" id="roles" >
+        <div class="content-stretch flex flex-col items-center relative shrink-0 w-full" data-node-id="7621:1757" data-name="Container">
+          <div class="[word-break:break-word] content-stretch flex flex-col gap-[20px] items-center not-italic relative shrink-0 text-[#464646] text-center w-full" data-node-id="7751:20">
+            <h2 class="font-['TT_Neoris:Medium'] leading-[1.1] min-w-full relative shrink-0 text-[60px] text-balance tracking-[-0.6px] w-[min-content] word-reveal" data-node-id="7621:1758" data-entry="words">Полезно для каждой роли </h2>
+            <p class="font-['TT_Neoris:Regular'] leading-[18.4px] relative shrink-0 text-[16px] text-pretty w-[470.438px]" data-node-id="7621:1759" data-entry="copy">Trivio объединяет оформление поездок, согласование, отчётность и аналитику в одном рабочем пространстве. Выбирайте нужные инструменты для каждого этапа командировки.</p>
+          </div>
+        </div>
+        <div class="content-stretch flex flex-col gap-[30px] items-center relative shrink-0 w-full" data-node-id="7751:32">
+          <div class="content-stretch flex gap-[10px] items-center relative shrink-0 w-[790px]" data-node-id="7751:33" id="role-tabs" role="tablist" aria-label="Для кого" data-entry="rise">
+            <button class="bg-[#464646] content-stretch flex flex-[1_0_0] items-center justify-center min-w-px px-[20px] py-[10px] relative rounded-[30px]" data-node-id="7751:34" data-name="Попробовать бесплатно" type="button" role="tab" id="role-0" aria-controls="role-panel" aria-selected="true" tabindex="0"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.4] not-italic relative shrink-0 text-[16px] text-white tracking-[-0.16px] whitespace-nowrap" data-node-id="7751:35">Сотрудник</p></button>
+            <button class="bg-white content-stretch flex flex-[1_0_0] items-center justify-center min-w-px px-[20px] py-[10px] relative rounded-[30px]" data-node-id="7751:36" data-name="Попробовать бесплатно" type="button" role="tab" id="role-1" aria-controls="role-panel" aria-selected="false" tabindex="-1"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.4] not-italic relative shrink-0 text-[#171719] text-[16px] tracking-[-0.16px] whitespace-nowrap" data-node-id="7751:37">Бухгалтер</p></button>
+            <button class="bg-white content-stretch flex flex-[1_0_0] items-center justify-center min-w-px px-[20px] py-[10px] relative rounded-[30px]" data-node-id="7751:38" data-name="Попробовать бесплатно" type="button" role="tab" id="role-2" aria-controls="role-panel" aria-selected="false" tabindex="-1"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.4] not-italic relative shrink-0 text-[#171719] text-[16px] tracking-[-0.16px] whitespace-nowrap" data-node-id="7751:39">Тревел-координатор</p></button>
+            <button class="bg-white content-stretch flex flex-[1_0_0] items-center justify-center min-w-px px-[20px] py-[10px] relative rounded-[30px]" data-node-id="7751:40" data-name="Попробовать бесплатно" type="button" role="tab" id="role-3" aria-controls="role-panel" aria-selected="false" tabindex="-1"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.4] not-italic relative shrink-0 text-[#171719] text-[16px] tracking-[-0.16px] whitespace-nowrap" data-node-id="7751:41">Руководитель</p></button>
+          </div>
+          <div class="bg-white content-stretch flex gap-[62px] h-[463px] items-start p-[10px] relative rounded-[30px] shrink-0" data-node-id="7751:97" data-squircle="30" id="role-panel" role="tabpanel" aria-labelledby="role-0">
+            <div class="role-content">
+            <div class="content-stretch flex flex-col h-full items-start justify-between p-[20px] relative shrink-0 w-[560px]" data-node-id="7751:96" data-entry="rise">
+              <h3 class="[word-break:break-word] font-['TT_Neoris:Medium'] leading-[1.4] min-w-full not-italic relative shrink-0 text-[#464646] text-[42px] tracking-[-0.42px] w-[min-content] word-reveal" data-node-id="7751:44" id="role-title" data-entry="words">Сотрудник</h3>
+              <div class="content-stretch flex flex-col gap-[20px] items-start relative shrink-0 w-full" data-node-id="7751:45" id="role-benefits">
+                <div class="content-stretch flex gap-[10px] items-start relative shrink-0 w-full" data-node-id="7751:76">
+                  <div class="h-[16px] relative shrink-0 w-[8px]" data-node-id="7751:77">
+                    <img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/role-bullet.svg" decoding="async" loading="lazy">
+                  </div>
+                  <p class="[word-break:break-word] flex-[1_0_0] font-['TT_Neoris:Regular'] leading-[1.4] min-w-px not-italic relative text-[#464646] text-[16px] tracking-[-0.16px] whitespace-pre-wrap" data-node-id="7751:49">Выбирайте подходящие билеты, отели <br aria-hidden="true">и другие тревел-услуги в одном месте</p>
+                </div>
+                <div class="content-stretch flex gap-[10px] items-start relative shrink-0 w-full" data-node-id="7751:87">
+                  <div class="h-[16px] relative shrink-0 w-[8px]" data-node-id="7751:78">
+                    <img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/role-bullet.svg" decoding="async" loading="lazy">
+                  </div>
+                  <p class="[word-break:break-word] flex-[1_0_0] font-['TT_Neoris:Regular'] leading-[1.4] min-w-px not-italic relative text-[#464646] text-[16px] tracking-[-0.16px] whitespace-pre-wrap" data-node-id="7751:70">Формируйте авансовый отчет <br aria-hidden="true">для бухгалтерии прямо в Trivio</p>
+                </div>
+                <div class="content-stretch flex gap-[10px] items-start relative shrink-0 w-full" data-node-id="7751:88">
+                  <div class="h-[16px] relative shrink-0 w-[8px]" data-node-id="7751:81">
+                    <img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/role-bullet.svg" decoding="async" loading="lazy">
+                  </div>
+                  <p class="[word-break:break-word] flex-[1_0_0] font-['TT_Neoris:Regular'] leading-[1.4] min-w-px not-italic relative text-[#464646] text-[16px] tracking-[-0.16px] whitespace-pre-wrap" data-node-id="7751:63">Оформляйте командировку в пару кликов <br aria-hidden="true">в интуитивно понятном интерфейсе</p>
+                </div>
+                <div class="content-stretch flex gap-[10px] items-start relative shrink-0" data-node-id="7751:89">
+                  <div class="h-[16px] relative shrink-0 w-[8px]" data-node-id="7751:84">
+                    <img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/role-bullet.svg" decoding="async" loading="lazy">
+                  </div>
+                  <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.4] not-italic relative shrink-0 text-[#464646] text-[16px] tracking-[-0.16px] w-[502px] whitespace-pre-wrap" data-node-id="7751:56">Обращайтесь 24/7 по любым вопросам <br aria-hidden="true">к специалистам поддержки</p>
+                </div>
+              </div>
+              <a class="bg-[#0055fe] content-stretch flex items-center justify-center px-[20px] py-[10px] relative rounded-[30px] shrink-0" data-node-id="7751:93" data-name="Action / 1244" href="#contact"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[1.4] not-italic relative shrink-0 text-[16px] text-white tracking-[-0.16px] whitespace-nowrap" data-node-id="7751:94">Подробнее</p></a>
+            </div>
+            <div class="h-full relative rounded-[20px] shrink-0 w-[577.547px]" data-node-id="7751:43" data-squircle="20" data-name="a83a47222e87da31036cc4b88533189e 1" id="role-photo" data-entry="photo">
+              <div class="absolute inset-0 overflow-hidden pointer-events-none rounded-[20px]">
+                <img alt="Сотрудник с чашкой кофе в офисе" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" src="assets/role-employee-office.webp" decoding="async" loading="lazy">
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+        <div class="v2-pocket" id="v2-pocket" data-node-id="8072:882">
+          <div class="v2-section-head v2-section-head--dark">
+            <h2 class="v2-h2 word-reveal" data-entry="words">Trivio у вас в кармане</h2>
+            <p class="v2-lead" style="max-width:525px" data-entry="copy">Пользуйтесь всеми функциями сервиса в десктоп-версии или<br aria-hidden="true">в мобильном приложении. Получайте уведомления и согласовывайте поездки в личном кабинете, на почте или в MAX-боте.</p>
+          </div>
+          <div class="v2-pocket-stage" data-entry="pocket-stage" data-reveal-group>
+            <img class="v2-pocket-glow" src="assets/v2/pocket-glow.svg" alt="" loading="lazy" decoding="async" aria-hidden="true">
+            <div class="v2-pocket-macbook" id="v2-pocket-macbook" data-entry="pocket-device">
+              <div class="v2-pocket-mb-frame">
+                <img class="macbook-hardware" src="assets/hero-macbook.webp" alt="" loading="lazy" decoding="async">
+                <div class="macbook-screen v2-pocket-mb-screen">
+                  <div class="macos-menubar" aria-hidden="true">
+                    <div class="macos-notch"><span class="macos-camera"></span></div>
+                    <div class="macos-status">
+                      <img class="macos-icon macos-icon-wifi" src="assets/macbook-ui/sf-wifi.webp" alt="" loading="lazy" decoding="async">
+                      <img class="macos-icon macos-icon-battery" src="assets/macbook-ui/sf-battery.webp" alt="" loading="lazy" decoding="async">
+                      <img class="macos-icon macos-icon-search" src="assets/macbook-ui/sf-search.webp" alt="" loading="lazy" decoding="async">
+                      <img class="macos-icon macos-icon-control" src="assets/macbook-ui/sf-control.webp" alt="" loading="lazy" decoding="async">
+                      <span class="macos-datetime"><span class="macos-date" data-macos-date>Чт 17 дек.</span><span class="macos-time" data-macos-time>12:00</span></span>
+                    </div>
+                  </div>
+                  <div class="macbook-ui" id="pocket-macbook-ui" aria-label="Программа лояльности Trivio на MacBook">
+                    <div class="lp-dashboard" aria-hidden="true">
+                      <div class="lp-header" data-lp-anim="top" data-lp-order="0">
+                        <div class="lp-top-bar">
+                          <div class="lp-top-phone">
+                            <img src="assets/v2/loyalty-ui/phone.svg" width="16" height="16" alt="" loading="lazy" decoding="async">
+                            <span>+7(800)800-80-80</span>
+                          </div>
+                          <div class="lp-top-right">
+                            <span class="lp-top-sep"></span>
+                            <span class="lp-bonus-badge">
+                              <span class="lp-bonus-badge-val">876</span>
+                              <img src="assets/v2/loyalty-ui/coin-t-green.svg" width="12" height="12" alt="" loading="lazy" decoding="async">
+                            </span>
+                            <span class="lp-top-sep"></span>
+                            <img class="lp-pin-icon" src="assets/v2/loyalty-ui/ic-pin.svg" width="20" height="20" alt="" loading="lazy" decoding="async">
+                          </div>
+                        </div>
+                        <div class="lp-sub-bar" data-lp-anim="top" data-lp-order="1">
+                          <div class="lp-sub-menu">
+                            <img src="assets/v2/loyalty-ui/ic-search.svg" width="20" height="20" alt="" loading="lazy" decoding="async">
+                            <img src="assets/v2/loyalty-ui/ic-alert.svg" width="20" height="20" alt="" loading="lazy" decoding="async">
+                            <img src="assets/v2/loyalty-ui/ic-apps.svg" width="20" height="20" alt="" loading="lazy" decoding="async">
+                            <span class="lp-avatar">ПМ</span>
+                            <span class="lp-support-btn">
+                              <img src="assets/v2/loyalty-ui/ic-chat.svg" width="20" height="20" alt="" loading="lazy" decoding="async">
+                              <span>Поддержка</span>
+                              <span class="lp-support-dot"></span>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="lp-body">
+                        <div class="lp-sidebar">
+                          <div class="lp-company-select" data-lp-anim="bottom" data-lp-order="2">
+                            <span>АО “Трансстроймеханизация”</span>
+                            <img src="assets/v2/loyalty-ui/chevron-down.svg" width="20" height="20" alt="" loading="lazy" decoding="async">
+                          </div>
+                          <div class="lp-nav-card" data-lp-anim="bottom" data-lp-order="3">
+                            <div class="lp-nav-item is-active">
+                              <img src="assets/v2/loyalty-ui/ic-history.svg" width="20" height="20" alt="" loading="lazy" decoding="async">
+                              <span>История транзакций</span>
+                            </div>
+                            <div class="lp-nav-item">
+                              <span class="lp-future-icon">
+                                <img class="lp-f4" src="assets/v2/loyalty-ui/ic-future-4.svg" alt="" loading="lazy" decoding="async">
+                                <img class="lp-f1" src="assets/v2/loyalty-ui/ic-future-1.svg" alt="" loading="lazy" decoding="async">
+                                <img class="lp-f2" src="assets/v2/loyalty-ui/ic-future-2.svg" alt="" loading="lazy" decoding="async">
+                                <img class="lp-f3" src="assets/v2/loyalty-ui/ic-future-3.svg" alt="" loading="lazy" decoding="async">
+                              </span>
+                              <span>Будущие начисления</span>
+                            </div>
+                            <div class="lp-nav-item">
+                              <img src="assets/v2/loyalty-ui/ic-expiring.svg" width="20" height="20" alt="" loading="lazy" decoding="async">
+                              <span>Сгорающие бонусы</span>
+                            </div>
+                            <div class="lp-nav-item">
+                              <img src="assets/v2/loyalty-ui/ic-balance.svg" width="20" height="20" alt="" loading="lazy" decoding="async">
+                              <span>Баланс сотрудников</span>
+                            </div>
+                          </div>
+                          <div class="lp-balance-card" data-lp-anim="bottom" data-lp-order="4">
+                            <div class="lp-balance-main">
+                              <div class="lp-stat-row">
+                                <span class="lp-stat-ico lp-stat-ico--violet"><img src="assets/v2/loyalty-ui/ic-wallet.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span>
+                                <div class="lp-stat-copy">
+                                  <div class="lp-stat-val"><span data-lp-count="121876">121 876</span><img src="assets/v2/loyalty-ui/coin-t.svg" width="16" height="16" alt="" loading="lazy" decoding="async"></div>
+                                  <div class="lp-stat-label">доступно для перевода</div>
+                                </div>
+                              </div>
+                              <div class="lp-transfer-btn">
+                                <span>Перевести бонусы</span>
+                                <img src="assets/v2/loyalty-ui/arrow-right.svg" width="20" height="20" alt="" loading="lazy" decoding="async">
+                              </div>
+                            </div>
+                            <div class="lp-stat-divider"></div>
+                            <div class="lp-stat-row lp-stat-row--pad">
+                              <span class="lp-stat-ico lp-stat-ico--green"><img src="assets/v2/loyalty-ui/ic-clock-plus.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span>
+                              <div class="lp-stat-copy">
+                                <div class="lp-stat-val"><span data-lp-count="33111">33 111</span><img src="assets/v2/loyalty-ui/coin-t.svg" width="16" height="16" alt="" loading="lazy" decoding="async"></div>
+                                <div class="lp-stat-label">будет начислено в будущем</div>
+                              </div>
+                            </div>
+                            <div class="lp-stat-divider"></div>
+                            <div class="lp-stat-row lp-stat-row--pad">
+                              <span class="lp-stat-ico lp-stat-ico--gray"><img src="assets/v2/loyalty-ui/ic-clock-back.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span>
+                              <div class="lp-stat-copy">
+                                <div class="lp-stat-val"><span data-lp-count="218002">218 002</span><img src="assets/v2/loyalty-ui/coin-t.svg" width="16" height="16" alt="" loading="lazy" decoding="async"></div>
+                                <div class="lp-stat-label">накоплено за все время</div>
+                              </div>
+                            </div>
+                            <div class="lp-stat-divider"></div>
+                            <div class="lp-stat-row lp-stat-row--pad">
+                              <span class="lp-stat-ico lp-stat-ico--blue"><img src="assets/v2/loyalty-ui/ic-history.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span>
+                              <div class="lp-stat-copy">
+                                <div class="lp-stat-val"><span data-lp-count="96777">96 777</span><img src="assets/v2/loyalty-ui/coin-t.svg" width="16" height="16" alt="" loading="lazy" decoding="async"></div>
+                                <div class="lp-stat-label">было переведено коллегам</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="lp-rules-card" data-lp-anim="bottom" data-lp-order="5">
+                            <div class="lp-rules-thumb">
+                              <img src="assets/v2/loyalty-ui/gift-box.webp" alt="" loading="lazy" decoding="async">
+                            </div>
+                            <div class="lp-rules-text">Полные правила<br>программы лояльности</div>
+                          </div>
+                        </div>
+                        <div class="lp-table-card" data-lp-anim="bottom" data-lp-order="3">
+                          <div class="lp-table-head">
+                            <span>Дата</span>
+                            <span>Описание транзакции</span>
+                            <span>Сумма</span>
+                          </div>
+                          <div class="lp-table-body">
+                            <div class="lp-tx-row" data-lp-row="0">
+                              <span class="lp-tx-date">10.12.2022</span>
+                              <div class="lp-tx-desc">
+                                <div class="lp-tx-title">Зачисление бонусов</div>
+                                <div class="lp-tx-sub">Поездка <span class="lp-tx-link">#112878</span>, Проживание, Синица Евгений Сергеевич</div>
+                              </div>
+                              <span class="lp-tx-sum is-pos">+ 586</span>
+                            </div>
+                            <div class="lp-tx-row" data-lp-row="1">
+                              <span class="lp-tx-date">10.12.2022</span>
+                              <div class="lp-tx-desc">
+                                <div class="lp-tx-title">Зачисление бонусов</div>
+                                <div class="lp-tx-sub">Перевод со счета Синица Евгений Сергеевич</div>
+                              </div>
+                              <span class="lp-tx-sum is-pos">+ 417</span>
+                            </div>
+                            <div class="lp-tx-row" data-lp-row="2">
+                              <span class="lp-tx-date">09.12.2022</span>
+                              <div class="lp-tx-desc">
+                                <div class="lp-tx-title">Перевод бонусов для Семенов Дмитрий Сергеевич</div>
+                                <div class="lp-tx-sub">Исполнитель: Синица Евгений Сергеевич</div>
+                              </div>
+                              <span class="lp-tx-sum">- 30 000</span>
+                            </div>
+                            <div class="lp-tx-row" data-lp-row="3">
+                              <span class="lp-tx-date">08.12.2022</span>
+                              <div class="lp-tx-desc">
+                                <div class="lp-tx-title">Аннуляция бонусов по сроку действия</div>
+                                <div class="lp-tx-sub">Поездка <span class="lp-tx-link">#112878</span>, Проживание, Синица Евгений Сергеевич</div>
+                              </div>
+                              <span class="lp-tx-sum is-muted">- 412</span>
+                            </div>
+                            <div class="lp-tx-row" data-lp-row="4">
+                              <span class="lp-tx-date">07.12.2022</span>
+                              <div class="lp-tx-desc">
+                                <div class="lp-tx-title">Зачисление бонусов</div>
+                                <div class="lp-tx-sub">Перевод от АО “Трансстроймеханизация”</div>
+                              </div>
+                              <span class="lp-tx-sum is-pos">+ 98 417</span>
+                            </div>
+                            <div class="lp-tx-row" data-lp-row="5">
+                              <span class="lp-tx-date">07.12.2022</span>
+                              <div class="lp-tx-desc">
+                                <div class="lp-tx-title">Перевод бонусов на счет АО “Ромашка”</div>
+                                <div class="lp-tx-sub">Исполнитель: Синица Евгений Сергеевич</div>
+                              </div>
+                              <span class="lp-tx-sum">- 24 000</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="v2-pocket-iphone" id="v2-pocket-iphone" data-entry="pocket-device" data-delay="140" role="button" tabindex="0" aria-label="Уведомления Trivio на экране iPhone — нажмите, чтобы повторить анимацию">
+              <div class="v2-ios-device">
+                <svg class="v2-ios-svg" viewBox="0 0 360 743" width="360" height="743" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ios-frame-grad" x1="0" y1="0" x2="360" y2="743" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#2c2d31"/>
+                      <stop offset="16%" stop-color="#141518"/>
+                      <stop offset="50%" stop-color="#232428"/>
+                      <stop offset="84%" stop-color="#101114"/>
+                      <stop offset="100%" stop-color="#26272b"/>
+                    </linearGradient>
+                    <linearGradient id="ios-wall-base" x1="16" y1="16" x2="344" y2="727" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0052ff"/>
+                      <stop offset="28%" stop-color="#0a7cff"/>
+                      <stop offset="60%" stop-color="#69caff"/>
+                      <stop offset="100%" stop-color="#d8f3ff"/>
+                    </linearGradient>
+                    <radialGradient id="ios-wall-deep" cx="0.28" cy="0.16" r="0.58">
+                      <stop offset="0%" stop-color="#0044eb" stop-opacity="0.98"/>
+                      <stop offset="52%" stop-color="#0060ff" stop-opacity="0.65"/>
+                      <stop offset="100%" stop-color="#0066ff" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="ios-wall-cyan" cx="0.88" cy="0.33" r="0.46">
+                      <stop offset="0%" stop-color="#e3f7ff" stop-opacity="0.96"/>
+                      <stop offset="40%" stop-color="#8de2ff" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#1d8cff" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="ios-wall-left-glow" cx="0.12" cy="0.37" r="0.40">
+                      <stop offset="0%" stop-color="#c2efff" stop-opacity="0.85"/>
+                      <stop offset="50%" stop-color="#5ec2ff" stop-opacity="0.38"/>
+                      <stop offset="100%" stop-color="#0066ff" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="ios-wall-ribbon" cx="0.48" cy="0.44" r="0.44">
+                      <stop offset="0%" stop-color="#0052f5" stop-opacity="0.92"/>
+                      <stop offset="55%" stop-color="#0c78ff" stop-opacity="0.42"/>
+                      <stop offset="100%" stop-color="#8ad7ff" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="ios-wall-mist" cx="0.14" cy="0.56" r="0.48">
+                      <stop offset="0%" stop-color="#e6f8ff" stop-opacity="0.95"/>
+                      <stop offset="55%" stop-color="#96dcff" stop-opacity="0.48"/>
+                      <stop offset="100%" stop-color="#4eb5ff" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="ios-lens" cx="0.35" cy="0.35" r="0.65">
+                      <stop offset="0%" stop-color="#294872"/>
+                      <stop offset="55%" stop-color="#0f1829"/>
+                      <stop offset="100%" stop-color="#040508"/>
+                    </radialGradient>
+                    <clipPath id="ios-screen-clip">
+                      <rect x="16" y="16" width="328" height="711" rx="44"/>
+                    </clipPath>
+                  </defs>
+                  <!-- Hardware side buttons -->
+                  <rect x="0" y="138" width="3" height="26" rx="1.5" fill="#1e1f23"/>
+                  <rect x="0" y="182" width="3" height="50" rx="1.5" fill="#1e1f23"/>
+                  <rect x="0" y="246" width="3" height="50" rx="1.5" fill="#1e1f23"/>
+                  <rect x="357" y="196" width="3" height="72" rx="1.5" fill="#1e1f23"/>
+                  <!-- Outer metallic chassis -->
+                  <rect x="3" y="3" width="354" height="737" rx="56" fill="url(#ios-frame-grad)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+                  <!-- Inner glass bezel -->
+                  <rect x="7" y="7" width="346" height="729" rx="52" fill="#070709"/>
+                  <!-- Live SVG Lock Screen -->
+                  <g clip-path="url(#ios-screen-clip)">
+                    <rect x="16" y="16" width="328" height="711" fill="url(#ios-wall-base)"/>
+                    <ellipse cx="110" cy="112" rx="220" ry="190" fill="url(#ios-wall-deep)"/>
+                    <ellipse cx="312" cy="252" rx="155" ry="185" fill="url(#ios-wall-cyan)"/>
+                    <ellipse cx="52" cy="285" rx="135" ry="155" fill="url(#ios-wall-left-glow)"/>
+                    <ellipse cx="178" cy="340" rx="145" ry="195" fill="url(#ios-wall-ribbon)"/>
+                    <ellipse cx="70" cy="420" rx="155" ry="200" fill="url(#ios-wall-mist)"/>
+                    <!-- Dynamic Island -->
+                    <rect x="131" y="27" width="98" height="28" rx="14" fill="#060608"/>
+                    <circle cx="211" cy="41" r="5" fill="url(#ios-lens)" stroke="rgba(255,255,255,0.08)" stroke-width="0.75"/>
+                    <!-- Status bar: live clock left -->
+                    <text id="pocket-ios-status-time" x="69" y="45.5" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'TT Neoris', sans-serif" font-size="14" font-weight="600" letter-spacing="-0.2">09:41</text>
+                    <!-- Status bar: signal, Wi-Fi, battery right -->
+                    <g transform="translate(254, 34.5)" fill="#ffffff">
+                      <rect x="0" y="6.5" width="3" height="4.5" rx="1"/>
+                      <rect x="4.5" y="4.5" width="3" height="6.5" rx="1"/>
+                      <rect x="9" y="2.2" width="3" height="8.8" rx="1"/>
+                      <rect x="13.5" y="0" width="3" height="11" rx="1"/>
+                      <path d="M29.5 9.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9Zm-3.6-2.4a5.3 5.3 0 0 1 7.2 0 .85.85 0 0 1-1.15 1.25 3.6 3.6 0 0 0-4.9 0 .85.85 0 0 1-1.15-1.25Zm-2.7-2.6a9.2 9.2 0 0 1 12.6 0 .85.85 0 0 1-1.18 1.22 7.5 7.5 0 0 0-10.24 0 .85.85 0 0 1-1.18-1.22Z" transform="translate(0, -1)"/>
+                      <rect x="43" y="0.6" width="21.5" height="10.2" rx="3" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+                      <rect x="44.8" y="2.3" width="17.8" height="6.8" rx="1.6" fill="#ffffff"/>
+                      <path d="M65.8 4.1c.85.22 1.35.95 1.35 1.75s-.5 1.53-1.35 1.75V4.1Z" fill="#ffffff" fill-opacity="0.5"/>
+                    </g>
+                    <!-- Live Russian date & giant lock-screen clock -->
+                    <text id="pocket-ios-date" x="180" y="108" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'TT Neoris', sans-serif" font-size="14.5" font-weight="500" letter-spacing="-0.15">Четверг, 17 декабря</text>
+                    <text id="pocket-ios-time" x="180" y="179" text-anchor="middle" fill="rgba(255,255,255,0.97)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'SF Pro Display', sans-serif" font-size="76" font-weight="600" letter-spacing="-2.5">09:41</text>
+                  </g>
+                </svg>
+                <!-- Animated frosted-glass MAX push notification -->
+                <div class="v2-ios-notif" id="pocket-ios-notif" aria-hidden="true">
+                  <span class="v2-ios-notif-sheen-clip" aria-hidden="true"><span class="v2-ios-notif-sheen"></span></span>
+                  <div class="v2-ios-notif-icon">
+                    <svg viewBox="0 0 36 36" width="38" height="38" shape-rendering="geometricPrecision" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="max-badge-grad" x1="2" y1="3" x2="34" y2="33" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#14c4ff"/>
+                          <stop offset="48%" stop-color="#4e58ff"/>
+                          <stop offset="100%" stop-color="#ad24ff"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M17.53 1.47c1.03-.05 2.06-.02 3.08.11 4.48.57 8.55 2.91 11.3 6.5 2.88 3.71 4.17 8.41 3.59 13.07-.57 4.53-2.92 8.65-6.54 11.44-3.63 2.82-8.07 4.17-12.65 3.6-2.64-.41-3.45-1.01-5.64-2.41-.31.34-.63.67-1.05.96-1.46 1.01-4.32 2.37-5.99 1.13-.64-.47-.5-1.9-.58-2.69-.42-4.17-2.17-8.1-2.41-12.3-.61-10.5 6.25-18.8 16.89-19.41Zm-4.08 24.73c1.36.8 2.18 1.22 3.81 1.44.84.07 1.65.07 2.48-.08 3.83-.72 6.99-4.03 7.32-7.95.2-2.32-.62-4.68-2.12-6.44-1.54-1.8-3.73-2.91-6.09-3.1-.41-.03-.81-.04-1.22-.02-6.43.38-8.84 6.69-8.31 12.25.16 1.67.35 3.9 1.4 5.29.58.73 2.26-1.02 2.73-1.39Z" fill="url(#max-badge-grad)"/>
+                    </svg>
+                  </div>
+                  <div class="v2-ios-notif-body">
+                    <div class="v2-ios-notif-top">
+                      <span class="v2-ios-notif-app">Trivio</span>
+                      <span class="v2-ios-notif-time">сейчас</span>
+                    </div>
+                    <div class="v2-ios-notif-from">from MAX</div>
+                    <div class="v2-ios-notif-msg">Командировка согласована</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+        <section class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="8082:1665" id="webinars">
+          <div class="content-stretch flex items-end justify-between px-[300px] relative shrink-0 w-full" data-node-id="7764:668" data-name="Container" id="webinar-heading">
+            <div class="content-stretch flex flex-col items-start relative shrink-0" data-node-id="7764:669" data-name="Heading 2">
+              <h2 class="font-['TT_Neoris:Medium'] leading-[63.6px] relative shrink-0 text-[#f5f5f7] text-[60px] tracking-[-1.2px] word-reveal" data-node-id="7764:670" data-content-key="paragraph" data-entry="words">Наши последние вебинары</h2>
+            </div>
+            <div class="content-stretch flex gap-[10px] items-center justify-center relative shrink-0" data-node-id="7764:671" data-name="Container" data-entry="rise">
+              <button class="bg-white opacity-38 relative rounded-[22px] shrink-0 size-[44px]" data-node-id="7764:672" data-name="Button - Предыдущий вебинар" type="button" aria-label="Предыдущий вебинар" id="webinar-prev" disabled><div class="absolute flex items-center justify-center left-[17.93px] size-[14.142px] top-[14.93px]" data-node-id="7764:673"><div class="flex-none rotate-135"><div class="border-[#464646] border-b-[1.5px] border-r-[1.5px] border-solid relative size-[10px]" data-name="Text"></div>
+</div>
+</div>
+</button>
+              <button class="bg-white relative rounded-[22px] shrink-0 size-[44px]" data-node-id="7764:674" data-name="Button - Следующий вебинар" type="button" aria-label="Следующий вебинар" id="webinar-next"><div class="absolute flex items-center justify-center left-[11.93px] size-[14.142px] top-[14.93px]" data-node-id="7764:675"><div class="-rotate-45 flex-none"><div class="border-[#464646] border-b-[1.5px] border-r-[1.5px] border-solid relative size-[10px]" data-name="Text"></div>
+</div>
+</div>
+</button>
+              <a class="backdrop-blur-[8px] bg-white content-stretch flex items-center justify-center px-[23px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="7764:676" data-name="Link" href="https://trivio.ru/webinars_all"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[#1e1e1e] text-[16px] whitespace-nowrap" data-node-id="7764:677">Показать все вебинары</p></a>
+            </div>
+          </div>
+          <div class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7764:678" data-name="Вебинары. Перетаскивайте карточки или используйте стрелки клавиатуры.:margin">
+            <div class="content-stretch flex flex-col h-[500px] items-start overflow-clip relative shrink-0 w-[1895px]" data-node-id="7764:679" data-name="Вебинары. Перетаскивайте карточки или используйте стрелки клавиатуры." id="webinar-viewport" tabindex="0" aria-label="Вебинары, перемещение стрелками влево и вправо" data-entry="pocket-stage" data-reveal-group>
+              <div class="content-stretch flex gap-[20px] items-center px-[300px] relative shrink-0 w-[3626.648px]" data-node-id="7764:680" data-name="Container" id="webinar-track">
+                <article class="bg-[#282828] content-stretch flex flex-col h-[500px] items-start min-h-[200px] overflow-clip p-[10px] relative rounded-[24px] shrink-0" data-node-id="7764:681" data-name="Карточка · Поддержка">
+                  <div class="content-stretch flex flex-col h-[250px] items-start overflow-clip p-[10px] relative rounded-[20px] shrink-0 w-full" data-node-id="7764:682" data-name="Обложка" data-entry="photo">
+                    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" src="assets/webinar-support-ticket.webp" loading="lazy" decoding="async">
+                    <div class="backdrop-blur-[16px] bg-[rgba(255,255,255,0.7)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex gap-[8px] items-center px-[16px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="7764:684" data-name="Бейдж">
+                      <div class="content-stretch flex items-start pr-[6px] relative shrink-0" data-node-id="7764:685" data-name="Text:margin">
+                        <div class="bg-[#ec72ff] relative rounded-[4px] shrink-0 size-[8px]" data-node-id="7764:686" data-name="Text"></div>
+                      </div>
+                      <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[#464646] text-[16px] whitespace-nowrap" data-node-id="7764:687">LIVE 4 августа</p>
+                    </div>
+                  </div>
+                  <div class="content-stretch flex flex-[1_0_0] flex-col items-start justify-between min-h-px p-[20px] relative w-full" data-node-id="7764:688" data-name="Текст карточки">
+                    <div class="[word-break:break-word] content-stretch flex flex-col font-['TT_Neoris:Regular'] gap-[16px] items-start not-italic relative shrink-0 text-white w-full" data-node-id="7820:10">
+                      <p class="leading-[32.2px] relative shrink-0 text-[25px] tracking-[-0.7px] w-full word-reveal" data-node-id="7764:690" data-entry="words">Как в 2026 работает поддержка в бизнес-тревел</p>
+                      <p class="leading-[18.4px] overflow-hidden relative shrink-0 text-[16px] text-ellipsis text-pretty w-full" data-node-id="7764:692" data-entry="copy">Ближайший вебинар · 4 августа, 11:00</p>
+                    </div>
+                    <a class="bg-white content-stretch flex items-start px-[23px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="7764:693" data-name="Кнопка регистрации" href="https://trivio.ru/webinars" data-entry="rise" data-delay="90">
+                      <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[#464646] text-[16px] whitespace-nowrap" data-node-id="7764:694">Зарегистрироваться</p>
+                    </a>
+                  </div>
+                </article>
+                <a class="bg-[#282828] content-stretch flex flex-col h-[500px] items-start min-h-[200px] overflow-clip p-[10px] relative rounded-[24px] shrink-0" data-node-id="7764:695" data-name="Карточка · Визы" href="https://trivio.ru/webinars_all">
+                  <div class="content-stretch flex flex-col h-[250px] items-start overflow-clip p-[10px] relative rounded-[20px] shrink-0 w-full" data-node-id="7764:696" data-name="Обложка" data-entry="photo" data-delay="55">
+                    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" src="assets/webinar-visa-crossword.webp" loading="lazy" decoding="async">
+                    <div class="backdrop-blur-[16px] bg-[rgba(255,255,255,0.5)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex items-center px-[16px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="7764:698" data-name="Бейдж">
+                      <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[#464646] text-[16px] whitespace-nowrap" data-node-id="7764:699">Запись</p>
+                    </div>
+                  </div>
+                  <div class="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-['TT_Neoris:Regular'] gap-[16px] items-start min-h-px not-italic p-[20px] relative text-white w-full" data-node-id="7764:700" data-name="Текст карточки">
+                    <p class="leading-[32.2px] relative shrink-0 text-[25px] tracking-[-0.7px] w-full word-reveal" data-node-id="7764:702" data-entry="words" data-delay="55">Вебинар «Визы в 2026 году»</p>
+                    <p class="leading-[18.4px] overflow-hidden relative shrink-0 text-[16px] text-ellipsis text-pretty w-full" data-node-id="7764:704" data-entry="copy" data-delay="55">Все о визах для граждан РФ и иностранцев. Руководитель отдела визового сопровождения Trivio расскажет, в какие страны проще всего получить разрешение на въезд, как избежать ошибок при подаче заявлений и что нужно знать перед оформлением шенгена и визы США.</p>
+                  </div>
+                </a>
+                <a class="bg-[#282828] content-stretch flex flex-col h-[500px] items-start min-h-[200px] overflow-clip p-[10px] relative rounded-[24px] shrink-0" data-node-id="7764:705" data-name="Карточка · Большая четвёрка" href="https://trivio.ru/webinars_all">
+                  <div class="content-stretch flex flex-col h-[250px] items-start overflow-clip p-[10px] relative rounded-[20px] shrink-0 w-full" data-node-id="7764:706" data-name="Обложка" data-entry="photo" data-delay="110">
+                    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" src="assets/webinar-four-platforms.webp" loading="lazy" decoding="async">
+                    <div class="backdrop-blur-[16px] bg-[rgba(255,255,255,0.7)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex items-center px-[16px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="7764:708" data-name="Бейдж">
+                      <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[#464646] text-[16px] whitespace-nowrap" data-node-id="7764:709">Запись</p>
+                    </div>
+                  </div>
+                  <div class="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-['TT_Neoris:Regular'] gap-[16px] items-start min-h-px not-italic p-[20px] relative text-white w-full" data-node-id="7764:710" data-name="Текст карточки">
+                    <p class="leading-[32.2px] relative shrink-0 text-[25px] tracking-[-0.7px] w-full whitespace-pre-wrap word-reveal" data-node-id="7764:712" data-entry="words" data-delay="110">Вебинар «Большой четверки»: Trivio, Контур, Т-Банк, Авито</p>
+                    <p class="leading-[18.4px] overflow-hidden relative shrink-0 text-[16px] text-ellipsis text-pretty w-full" data-node-id="7764:714" data-entry="copy" data-delay="110">Узнайте, как ведущие игроки рынков вместе упрощают процессы и увеличивают бизнес-показатели.</p>
+                  </div>
+                </a>
+                <a class="bg-[#282828] content-stretch flex flex-col h-[500px] items-start min-h-[200px] overflow-clip p-[10px] relative rounded-[24px] shrink-0" data-node-id="7764:715" data-name="Карточка · Стресс в командировках" href="https://trivio.ru/webinars_all">
+                  <div class="content-stretch flex flex-col h-[250px] items-start overflow-clip p-[10px] relative rounded-[20px] shrink-0 w-full" data-node-id="7764:716" data-name="Обложка" data-entry="photo" data-delay="165">
+                    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" src="assets/webinar-trip-stress.webp" loading="lazy" decoding="async">
+                    <div class="backdrop-blur-[16px] bg-[rgba(255,255,255,0.7)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex items-center px-[16px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="7764:718" data-name="Бейдж">
+                      <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[#464646] text-[16px] whitespace-nowrap" data-node-id="7764:719">Запись</p>
+                    </div>
+                  </div>
+                  <div class="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-['TT_Neoris:Regular'] gap-[16px] items-start min-h-px not-italic p-[20px] relative text-white w-full" data-node-id="7764:720" data-name="Текст карточки">
+                    <p class="leading-[32.2px] relative shrink-0 text-[25px] tracking-[-0.7px] w-full word-reveal" data-node-id="7764:722" data-entry="words" data-delay="165">Как помочь команде справиться со стрессом в командировках: Alter X Trivio</p>
+                    <p class="leading-[18.4px] overflow-hidden relative shrink-0 text-[16px] text-ellipsis text-pretty w-full" data-node-id="7764:724" data-entry="copy" data-delay="165">Практикующий психотерапевт расскажет, почему командировки изматывают сотрудников и как с помощью корпоративных инструментов поддержки снизить стресс без лишних затрат для бизнеса.</p>
+                  </div>
+                </a>
+                <a class="bg-[#282828] content-stretch flex flex-col h-[500px] items-start min-h-[200px] overflow-clip p-[10px] relative rounded-[24px] shrink-0" data-node-id="7764:725" data-name="Карточка · Возможности Trivio" href="https://trivio.ru/webinars_all">
+                  <div class="content-stretch flex flex-col h-[250px] items-start overflow-clip p-[10px] relative rounded-[20px] shrink-0 w-full" data-node-id="7764:726" data-name="Обложка">
+                    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" src="assets/webinar-service-features.webp" loading="lazy" decoding="async">
+                    <div class="backdrop-blur-[16px] bg-[rgba(234,238,244,0.7)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex items-center px-[16px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="7764:728" data-name="Бейдж">
+                      <p class="[word-break:break-word] font-['TT_Neoris_Hero:Medium'] leading-[19.2px] not-italic relative shrink-0 text-[#191919] text-[16px] whitespace-nowrap" data-node-id="7764:729">Запись</p>
+                    </div>
+                  </div>
+                  <div class="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px not-italic p-[20px] relative text-white w-full" data-node-id="7764:730" data-name="Текст карточки">
+                    <p class="font-['TT_Neoris:Medium'] leading-[32.2px] relative shrink-0 text-[25px] tracking-[-0.7px] w-full word-reveal" data-node-id="7764:732" data-entry="words">Возможности сервиса Trivio 2026</p>
+                    <p class="font-['TT_Neoris:Regular'] leading-[18.4px] overflow-hidden relative shrink-0 text-[16px] text-ellipsis text-pretty w-full" data-node-id="7764:734">Узнайте, как Trivio автоматизирует командировки, помогает сократить расходы и время оформления поездок — на примере реальных клиентов и последних обновлений платформы.</p>
+                  </div>
+                </a>
+                <a class="bg-[#282828] content-stretch flex flex-col h-[500px] items-start min-h-[200px] overflow-clip p-[10px] relative rounded-[24px] shrink-0" data-node-id="7764:735" data-name="Карточка · Корпоративные перевозки" href="https://trivio.ru/webinars_all">
+                  <div class="content-stretch flex flex-col h-[250px] items-start overflow-clip p-[10px] relative rounded-[20px] shrink-0 w-full" data-node-id="7764:736" data-name="Обложка">
+                    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" src="assets/webinar-corporate-travel.webp" loading="lazy" decoding="async">
+                    <div class="backdrop-blur-[16px] bg-[rgba(234,238,244,0.7)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex items-center px-[16px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="7764:738" data-name="Бейдж">
+                      <p class="[word-break:break-word] font-['TT_Neoris_Hero:Medium'] leading-[19.2px] not-italic relative shrink-0 text-[#464646] text-[16px] whitespace-nowrap" data-node-id="7764:739">Запись</p>
+                    </div>
+                  </div>
+                  <div class="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px not-italic p-[20px] relative text-white w-full" data-node-id="7764:740" data-name="Текст карточки">
+                    <p class="font-['TT_Neoris:Medium'] leading-[32.2px] relative shrink-0 text-[25px] tracking-[-0.7px] w-full word-reveal" data-node-id="7764:742" data-entry="words">Настоящее и будущее корпоративных перевозок</p>
+                    <p class="font-['TT_Neoris:Regular'] leading-[18.4px] overflow-hidden relative shrink-0 text-[16px] text-ellipsis text-pretty w-full" data-node-id="7764:744">На вебинаре разобрали, как планировать командировочный бюджет с учётом авиатрендов, какие рейсы появятся в 2026 году и какие преимущества даёт тариф «Вахта» и программа S7 Corp.</p>
+                  </div>
+                </a>
+                <a class="bg-[#282828] content-stretch flex flex-col h-[500px] items-start min-h-[200px] overflow-clip p-[10px] relative rounded-[24px] shrink-0" data-node-id="7764:745" data-name="Карточка · Блог" href="https://trivio.ru/blog">
+                  <div class="content-stretch flex flex-col h-[250px] items-start overflow-clip p-[10px] relative rounded-[20px] shrink-0 w-full" data-node-id="7764:746" data-name="Обложка">
+                    <div class="absolute inset-0 overflow-hidden pointer-events-none rounded-[20px]">
+                      <img alt="" class="absolute h-[175.76%] left-0 max-w-none top-[-56.82%] w-full" src="assets/webinar-travel-blog.webp" loading="lazy" decoding="async">
+                    </div>
+                    <div class="backdrop-blur-[16px] bg-[rgba(234,238,244,0.7)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex items-center px-[16px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="7764:748" data-name="Бейдж">
+                      <p class="[word-break:break-word] font-['TT_Neoris_Hero:Medium'] leading-[19.2px] not-italic relative shrink-0 text-[#191919] text-[16px] whitespace-nowrap" data-node-id="7764:749">Блог</p>
+                    </div>
+                  </div>
+                  <div class="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px not-italic p-[20px] relative text-white w-full" data-node-id="7764:750" data-name="Текст карточки">
+                    <p class="font-['TT_Neoris:Medium'] leading-[32.2px] relative shrink-0 text-[25px] tracking-[-0.7px] w-full word-reveal" data-node-id="7764:752" data-entry="words">Интересное из нашего блога</p>
+                    <p class="font-['TT_Neoris:Regular'] leading-[18.4px] overflow-hidden relative shrink-0 text-[16px] text-ellipsis text-pretty w-full" data-node-id="7764:754">Статьи о бизнес-тревел: тренды, инструкции и опыт клиентов Trivio.</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="content-stretch flex flex-col items-start pt-[50px] px-[300px] relative shrink-0 w-full" data-node-id="7764:755" data-name="Container" id="webinar-signup">
+            <form class="gap-y-[8px] grid grid-cols-[repeat(2,minmax(0,1fr))] grid-rows-[_140.40px] relative shrink-0 w-full" data-node-id="7764:756" data-name="Form" aria-label="Подписка на вебинары" method="dialog">
+              <div class="col-1 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="7764:757" data-name="Container">
+                <p class="[word-break:break-word] font-['TT_Neoris:Medium'] leading-[32.2px] not-italic relative shrink-0 text-[#f5f5f7] text-[28px] text-balance tracking-[-0.7px] w-[470px] word-reveal" data-node-id="7764:758" data-entry="words">Получите доступ к прошедшим вебинарам и подпишитесь на новые</p>
+              </div>
+              <div class="col-2 content-stretch flex flex-col items-start justify-self-stretch pt-[10px] relative row-1 self-stretch shrink-0" data-node-id="7764:759" data-name="Container:margin" data-entry="rise">
+                <div class="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full" data-node-id="7764:760" data-name="Container">
+                  <div class="content-stretch flex gap-[10px] items-start relative shrink-0 w-full" data-node-id="7764:761" data-name="Container">
+                    <input class="bg-[#282828] content-stretch flex flex-[406.203_0_0] flex-col h-[50px] items-start justify-center min-h-[50px] min-w-px overflow-clip px-[16px] py-[14px] relative rounded-[999px]" data-node-id="7764:762" data-name="Email Input - E-mail" type="email" placeholder="E-mail *" aria-label="E-mail" name="email" autocomplete="email" required="">
+                    <button class="backdrop-blur-[8px] bg-white content-stretch flex items-center justify-center px-[23px] py-[14px] relative rounded-[999px] self-stretch shrink-0" data-node-id="7764:764" data-name="Button" type="submit"><div class="content-stretch flex flex-col items-center relative shrink-0" data-node-id="7764:765" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[19.2px] not-italic relative shrink-0 text-[#1e1e1e] text-[16px] text-center whitespace-nowrap" data-node-id="7764:766">Отправить запрос</p></div>
+</button>
+                  </div>
+                  <label class="content-stretch flex gap-[10px] h-[29px] items-center pt-[10px] relative shrink-0 w-full" data-node-id="7764:767" data-name="Label"><input class="bg-white border border-[#767676] border-solid relative rounded-[2px] shrink-0 size-[18px]" data-node-id="7764:768" data-name="Checkbox" type="checkbox" name="marketing" aria-label="Согласие на получение рассылки"><div class="content-stretch flex flex-col items-start relative shrink-0" data-node-id="7764:772" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7764:773">Я согласен на получение рекламной и информационной рассылки</p></div>
+</label>
+                  <div class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7764:774" data-name="Paragraph">
+                    <p class="[word-break:break-word] font-['Arimo:Regular'] font-normal leading-[0] not-italic relative shrink-0 text-[#a0a0a8] text-[12px] text-pretty w-full" data-node-id="7764:775"><span class="font-['TT_Neoris:Regular'] leading-[18px]">Нажимая на эту кнопку, Вы даете согласие на </span><a class="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-from-font decoration-solid font-['TT_Neoris:Regular'] leading-[18px] underline" href="https://trivio.ru/policy">обработку персональных данных</a><span class="font-['TT_Neoris:Regular'] leading-[18px]">, принимаете условия </span><a class="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-from-font decoration-solid font-['TT_Neoris:Regular'] leading-[18px] underline" href="https://trivio.ru/policy">Политики обработки персональных данных</a><span class="font-['TT_Neoris:Regular'] leading-[18px]"> и </span><a class="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-from-font decoration-solid font-['TT_Neoris:Regular'] leading-[18px] underline" href="https://trivio.ru/agreement">Пользовательского соглашения</a></p>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+      <section class="v2-section" id="v2-blog" data-node-id="8089:1760" aria-labelledby="v2-blog-title">
+        <div class="v2-section-head">
+          <h2 class="v2-h2 word-reveal" id="v2-blog-title" data-entry="words">Блог</h2>
+          <a class="v2-blue-pill" href="https://trivio.ru/blog" data-entry="rise">Смотреть блог</a>
+        </div>
+        <div class="v2-blog-grid">
+          <article>
+            <a class="v2-blog-card" href="https://trivio.ru/cases">
+              <div class="v2-blog-media" data-entry="photo">
+                <img src="assets/case-lukoil.webp" alt="Здание ПАО «ЛУКОЙЛ»" loading="lazy" decoding="async">
+                <span class="v2-blog-badge">ПАО «ЛУКОЙЛ»</span>
+              </div>
+              <div class="v2-blog-body">
+                <h3 class="v2-blog-title word-reveal" data-entry="words">Сократили процесс оформления командировок<br aria-hidden="true">с трёх дней до 15 минут.</h3>
+                <span class="v2-blog-btn" data-entry="rise" data-delay="90">Подробнее</span>
+              </div>
+            </a>
+          </article>
+          <article>
+            <a class="v2-blog-card" href="https://trivio.ru/cases">
+              <div class="v2-blog-media" data-entry="photo" data-delay="70">
+                <img src="assets/case-vk.webp" alt="Офис VKontakte" loading="lazy" decoding="async">
+                <span class="v2-blog-badge">VKontakte</span>
+              </div>
+              <div class="v2-blog-body">
+                <h3 class="v2-blog-title word-reveal" data-entry="words" data-delay="70">Установили рекорд<br aria-hidden="true">по скорости: сократили<br aria-hidden="true">процесс бронирования<br aria-hidden="true">до 50 секунд.</h3>
+                <span class="v2-blog-btn" data-entry="rise" data-delay="160">Подробнее</span>
+              </div>
+            </a>
+          </article>
+          <article>
+            <a class="v2-blog-card" href="https://trivio.ru/cases">
+              <div class="v2-blog-media" data-entry="photo" data-delay="140">
+                <img src="assets/case-engs.webp" alt="Производственные здания компании ЭНГС" loading="lazy" decoding="async">
+                <span class="v2-blog-badge">ООО «ЭНГС»</span>
+              </div>
+              <div class="v2-blog-body">
+                <h3 class="v2-blog-title word-reveal" data-entry="words" data-delay="140">Ушли от Excel-таблиц<br aria-hidden="true">и скрытых сборов<br aria-hidden="true">при покупке авиабилетов.</h3>
+                <span class="v2-blog-btn" data-entry="rise" data-delay="230">Подробнее</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+<section class="content-stretch flex items-center justify-between p-[10px] relative rounded-[30px] size-full" data-node-id="7765:1172" id="contact" style="--section-height:589px" aria-label="Заявка на подключение">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[30px] size-full" src="assets/contact-team-clean.webp" decoding="async" loading="lazy">
+        <div class="trial-caption content-stretch flex flex-col items-start relative shrink-0" id="contact-caption" data-name="Container">
+          <div class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 2">
+            <h2 class="[word-break:break-word] font-['TT_Neoris:Medium'] leading-[51.84px] not-italic relative shrink-0 text-[48px] text-balance text-white tracking-[-1.68px] w-[481px] word-reveal" data-entry="words">Хотите протестировать?</h2>
+          </div>
+          <div class="content-stretch flex flex-col h-[29px] items-start pt-[10px] relative shrink-0" data-name="Paragraph">
+            <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[16px] text-[rgba(255,255,255,0.85)] text-pretty whitespace-nowrap" data-entry="copy">Заполните небольшую форму, чтобы получить доступ</p>
+          </div>
+        </div>
+        <form class="backdrop-blur-[24px] bg-[rgba(255,255,255,0.12)] content-stretch flex flex-col gap-[10px] h-full items-start p-[28px] relative rounded-[20px] shrink-0 w-[502.734px]" data-node-id="7765:1194" data-name="Form" aria-label="Заявка на подключение" method="dialog">
+          <input class="bg-[rgba(255,255,255,0.92)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex flex-col h-[50px] items-start justify-center min-h-[50px] overflow-clip px-[16px] py-[14px] relative rounded-[15px] shrink-0 w-[446.734px]" data-node-id="7765:1195" data-name="Text Input - Имя" type="text" placeholder="Имя" aria-label="Имя" name="name" autocomplete="name">
+          <input class="bg-[rgba(255,255,255,0.92)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex flex-col h-[50px] items-start justify-center min-h-[50px] overflow-clip px-[16px] py-[14px] relative rounded-[15px] shrink-0 w-[446.734px]" data-node-id="7765:1197" data-name="Text Input - Название компании" type="text" placeholder="Название компании" aria-label="Название компании" name="organization" autocomplete="organization">
+          <input class="bg-[rgba(255,255,255,0.92)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex flex-col h-[50px] items-start justify-center min-h-[50px] overflow-clip px-[16px] py-[14px] relative rounded-[15px] shrink-0 w-[446.734px]" data-node-id="7765:1199" data-name="Email Input - E-mail" type="email" placeholder="E-mail *" aria-label="E-mail" name="email" autocomplete="email" required="">
+          <input class="bg-[rgba(255,255,255,0.92)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex flex-col h-[50px] items-start justify-center min-h-[50px] overflow-clip px-[16px] py-[14px] relative rounded-[15px] shrink-0 w-[446.734px]" data-node-id="7765:1201" data-name="Phone Input - Телефон" type="tel" placeholder="Телефон *" aria-label="Телефон" name="tel" autocomplete="tel" required="" pattern="[+0-9\s\(\)\-]{7,28}" title="Введите номер телефона">
+          <div class="trip-picker">
+            <input type="hidden" name="trips" value="">
+            <button class="trip-trigger" type="button" role="combobox" aria-label="Кол-во командировок в компании" aria-expanded="false" aria-controls="trip-options" aria-haspopup="listbox">
+              <span class="trip-value">Кол-во командировок в компании</span><span class="trip-chevron" aria-hidden="true"></span>
+            </button>
+            <ul id="trip-options" class="trip-options" role="listbox" aria-label="Кол-во командировок в компании" hidden>
+              <li id="trip-option-0" role="option" aria-selected="false">До 10 в месяц</li>
+              <li id="trip-option-1" role="option" aria-selected="false">От 10 до 50 в месяц</li>
+              <li id="trip-option-2" role="option" aria-selected="false">От 51 до 100 в месяц</li>
+              <li id="trip-option-3" role="option" aria-selected="false">Более 100 в месяц</li>
+            </ul>
+          </div>
+          <div class="content-stretch flex flex-col items-start pt-[2px] relative shrink-0 w-full" data-node-id="7765:1206" data-name="Label:margin">
+            <label class="content-stretch flex gap-[10px] items-start relative shrink-0 w-full" data-node-id="7765:1207" data-name="Label"><div class="content-stretch flex items-start pt-[2px] relative shrink-0" data-node-id="7765:1208" data-name="Checkbox:margin"><input class="bg-white border border-[#767676] border-solid h-[18px] relative rounded-[2px] shrink-0 w-[16.031px]" data-node-id="7765:1209" data-name="Checkbox" type="checkbox" name="marketing" aria-label="Согласие на получение рассылки"></div>
+<div class="content-stretch flex flex-col items-start relative shrink-0" data-node-id="7765:1213" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[16px] text-[rgba(255,255,255,0.85)] w-[421px] whitespace-pre-wrap" data-node-id="7765:1214">Я согласен на получение рекламной <br aria-hidden="true">и информационной рассылки</p></div>
+</label>
+          </div>
+          <div class="content-stretch flex flex-col items-start pt-[6px] relative shrink-0" data-node-id="7765:1215" data-name="Button:margin">
+            <button class="backdrop-blur-[8px] bg-[var(--new-blue,#0055fe)] content-stretch flex items-center justify-center px-[23px] py-[14px] relative rounded-[999px] shrink-0 w-[446.734px]" data-node-id="7765:1216" data-name="Button" type="submit"><div class="content-stretch flex flex-col items-center relative shrink-0" data-node-id="7765:1217" data-name="Text"><p class="[word-break:break-word] font-['TT_Neoris_Hero:Medium'] leading-[19.2px] not-italic relative shrink-0 text-[16px] text-center text-white whitespace-nowrap" data-node-id="7765:1218">Отправить запрос</p></div>
+</button>
+          </div>
+          <div class="content-stretch flex flex-col items-start pt-[14px] relative shrink-0 w-full" data-node-id="7765:1219" data-name="Paragraph:margin">
+            <p class="[word-break:break-word] font-['Arimo:Regular'] font-normal leading-[0] not-italic relative shrink-0 text-[12px] text-[rgba(255,255,255,0.72)] text-pretty w-[447px] whitespace-pre-wrap" data-node-id="7765:1220"><span class="font-['TT_Neoris:Regular'] leading-[18px]">Нажимая на эту кнопку, Вы даете согласие на </span><a class="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-from-font decoration-solid font-['TT_Neoris:Regular'] leading-[18px] underline" href="https://trivio.ru/policy">обработку персональных данных</a><span class="font-['TT_Neoris:Regular'] leading-[18px]">, принимаете условия </span><a class="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-from-font decoration-solid font-['TT_Neoris:Regular'] leading-[18px] underline" href="https://trivio.ru/policy">Политики обработки персональных данных</a><span class="font-['TT_Neoris:Regular'] leading-[18px]"> <br aria-hidden="true">и </span><a class="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-from-font decoration-solid font-['TT_Neoris:Regular'] leading-[18px] underline" href="https://trivio.ru/agreement">Пользовательского соглашения</a></p>
+          </div>
+        </form>
+      </section>
+      <footer class="bg-[#121214] content-stretch flex flex-col items-center overflow-clip px-[330px] py-[50px] relative rounded-[60px] size-full" data-node-id="7766:1234" data-name="Container" id="footer" style="--section-height:375.391px">
+        <div class="gap-x-[23px] gap-y-[64px] grid grid-cols-[__239.20px_956.80px] grid-rows-[_166.39px] pb-[56px] relative shrink-0 w-[1220px]" data-node-id="7766:1235" data-name="Container">
+          <div class="col-1 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="7766:1236" data-name="Container">
+            <a class="h-[32.82px] overflow-clip relative shrink-0 w-[132px]" data-node-id="7766:1237" data-name="Icon" href="#top" aria-label="Trivio — в начало"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/trivio-footer.svg" decoding="async" loading="lazy"></a>
+            <div class="content-stretch flex flex-[1_0_0] flex-col items-start justify-end min-h-px relative" data-node-id="7766:1245" data-name="Container:align">
+              <div class="content-stretch flex gap-[10px] items-center relative shrink-0" data-node-id="7766:1246" data-name="Container">
+                <a class="content-stretch flex items-center justify-center opacity-92 relative shrink-0 size-[24px]" data-node-id="7766:1247" data-name="Link - Telegram" href="https://t.me/trivio_ru" aria-label="Telegram"><div class="relative shrink-0 size-[22px]" data-node-id="7766:1321" data-name="Image [Vectorized]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/telegram.svg" decoding="async" loading="lazy"></div>
+</a>
+                <a class="content-stretch flex items-center justify-center opacity-92 relative shrink-0 size-[24px]" data-node-id="7766:1249" data-name="Link - VK" href="https://vk.com/trivio_ru" aria-label="ВКонтакте"><div class="relative shrink-0 size-[23px]" data-node-id="7766:1317" data-name="Image [Vectorized]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/vk.svg" decoding="async" loading="lazy"></div>
+</a>
+                <a class="content-stretch flex items-center justify-center opacity-92 relative shrink-0 size-[24px]" data-node-id="7766:1251" data-name="Link - MAX" href="https://clck.ru/3St3DB" aria-label="MAX"><div class="relative shrink-0 size-[20px]" data-node-id="7766:1319" data-name="Image [Vectorized]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/max.svg" decoding="async" loading="lazy"></div>
+</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-2 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="7766:1253" data-name="Navigation - Карта сайта:transform">
+            <div class="absolute gap-x-[24px] gap-y-[24px] grid-cols-[repeat(4,fit-content(100%))] grid-rows-[repeat(1,minmax(0,1fr))] h-[166px] inline-grid left-[63.81px] top-0" data-node-id="7766:1254" data-name="Navigation - Карта сайта">
+              <div class="col-1 content-stretch flex flex-col gap-[10px] items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="7766:1255" data-name="Container">
+                <div class="content-stretch flex flex-col h-[25px] items-start pb-[6px] relative shrink-0 w-[221.195px]" data-node-id="7766:1256" data-name="Bold Text">
+                  <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7766:1257">Услуги</p>
+                </div>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1258" data-name="Link" href="https://trivio.ru/flights"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1259">Авиабилеты</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1260" data-name="Link" href="https://trivio.ru/trains"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1261">Билеты на поезд</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1262" data-name="Link" href="https://trivio.ru/stays"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1263">Проживание</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1264" data-name="Link" href="https://trivio.ru/transfer"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1265">Трансферы и такси</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1266" data-name="Link" href="https://trivio.ru/mice"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1267">MICE</p></a>
+              </div>
+              <div class="col-2 content-stretch flex flex-col gap-[10px] items-start justify-self-stretch relative row-1 self-start shrink-0" data-node-id="7766:1268" data-name="Container">
+                <div class="content-stretch flex flex-col h-[25px] items-start pb-[6px] relative shrink-0 w-[221.203px]" data-node-id="7766:1269" data-name="Bold Text">
+                  <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7766:1270">Полезное</p>
+                </div>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1271" data-name="Link" href="https://trivio.ru/cases"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1272">Кейсы</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1273" data-name="Link" href="https://trivio.ru/webinars_all"><p class="[word-break:break-word] font-['TT_Neoris_Hero:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1274">Вебинары</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1275" data-name="Link" href="https://trivio.ru/blog"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1276">Наш блог</p></a>
+              </div>
+              <div class="col-3 content-stretch flex flex-col gap-[10px] items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="7766:1277" data-name="Container">
+                <div class="content-stretch flex flex-col h-[25px] items-start pb-[6px] relative shrink-0 w-[221.203px]" data-node-id="7766:1278" data-name="Bold Text">
+                  <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7766:1279">Прочее</p>
+                </div>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1280" data-name="Link" href="#v2-platform"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1281">О сервисе</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1282" data-name="Link" href="https://trivio.ru/about"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1283">О компании</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1284" data-name="Link" href="https://trivio.ru/tariffs"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1285">Тарифы</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1286" data-name="Link" href="https://trivio.ru/contacts"><p class="[word-break:break-word] font-['TT_Neoris_Hero:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1287">Контакты</p></a>
+              </div>
+              <div class="col-4 content-stretch flex flex-col gap-[10px] items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="7766:1288" data-name="Container">
+                <div class="content-stretch flex flex-col h-[25px] items-start pb-[6px] relative shrink-0 w-[221.203px]" data-node-id="7766:1289" data-name="Bold Text">
+                  <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="7766:1290">Контакты</p>
+                </div>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1291" data-name="Text" href="https://trivio.ru/contacts"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] w-[222px]" data-node-id="7766:1292">Москва, Холодильный переулок д. 3</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1293" data-name="Link" href="mailto:hello@trivio.ru"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1294">hello@trivio.ru</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1295" data-name="Link" href="tel:+74950235900"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1296">7 (495) 023 59 00</p></a>
+                <a class="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="7766:1297" data-name="Link" href="tel:88007077038"><p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18.4px] not-italic relative shrink-0 text-[#9aa3b2] text-[16px] whitespace-nowrap" data-node-id="7766:1298">7 (800) 707 70 38</p></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="border-[rgba(255,255,255,0.1)] border-solid border-t content-stretch flex gap-[16px] items-center pt-[22px] relative shrink-0 w-[1220px]" data-node-id="7766:1299" data-name="Container">
+          <div class="content-stretch flex flex-col items-start relative shrink-0" data-node-id="7766:1300" data-name="Paragraph">
+            <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18px] not-italic relative shrink-0 text-[#9aa3b2] text-[12px] text-pretty whitespace-nowrap" data-node-id="7766:1301">АО «Тривио» · ИНН: 7713459640 · КПП: 772601001</p>
+          </div>
+          <div class="content-stretch flex flex-col items-start relative shrink-0" data-node-id="7766:1302" data-name="Paragraph">
+            <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18px] not-italic relative shrink-0 text-[#9aa3b2] text-[12px] text-pretty whitespace-nowrap" data-node-id="7766:1303">ООО «Тривио Сервис» · ИНН: 7726478738 · КПП: 772601001</p>
+          </div>
+          <div class="content-stretch flex gap-[18px] items-start relative shrink-0" data-node-id="7766:1304" data-name="Container">
+            <a class="content-stretch flex flex-col items-start relative self-stretch shrink-0" data-node-id="7766:1305" data-name="Link" href="https://trivio.ru/agreement"><p class="[text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['TT_Neoris_Hero:Regular'] leading-[18px] not-italic relative shrink-0 text-[#9aa3b2] text-[12px] underline whitespace-nowrap" data-node-id="7766:1306">Пользовательское соглашение</p></a>
+            <a class="content-stretch flex flex-col items-start relative self-stretch shrink-0" data-node-id="7766:1307" data-name="Link" href="https://trivio.ru/policy"><p class="[text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['TT_Neoris:Regular'] leading-[18px] not-italic relative shrink-0 text-[#9aa3b2] text-[12px] underline whitespace-nowrap" data-node-id="7766:1308">Политика конфиденциальности</p></a>
+          </div>
+          <div class="content-stretch flex flex-[1_0_0] items-start justify-end min-w-px relative" data-node-id="7766:1309" data-name="Container:align">
+            <div class="content-stretch flex gap-[8px] items-start relative shrink-0" data-node-id="7766:1310" data-name="Container">
+              <div class="border border-[rgba(255,255,255,0.2)] border-solid content-stretch flex items-center px-[12px] py-[5px] relative rounded-[999px] self-stretch shrink-0" data-node-id="7766:1311" data-name="Text">
+                <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18px] not-italic relative shrink-0 text-[#9aa3b2] text-[12px] whitespace-nowrap" data-node-id="7766:1312">Сколково</p>
+              </div>
+              <div class="border border-[rgba(255,255,255,0.2)] border-solid content-stretch flex items-center px-[12px] py-[5px] relative rounded-[999px] self-stretch shrink-0" data-node-id="7766:1313" data-name="Text">
+                <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18px] not-italic relative shrink-0 text-[#9aa3b2] text-[12px] whitespace-nowrap" data-node-id="7766:1314">Минцифры</p>
+              </div>
+              <div class="border border-[rgba(255,255,255,0.2)] border-solid content-stretch flex items-center px-[12px] py-[5px] relative rounded-[999px] self-stretch shrink-0" data-node-id="7766:1315" data-name="Text">
+                <p class="[word-break:break-word] font-['TT_Neoris:Regular'] leading-[18px] not-italic relative shrink-0 text-[#9aa3b2] text-[12px] whitespace-nowrap" data-node-id="7766:1316">ФСТЭК</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <dialog id="form-result" aria-labelledby="form-result-title">
+        <h2 id="form-result-title">Поля заполнены</h2>
+        <p>Это локальный прототип. Данные не отправлены.</p>
+        <form method="dialog">
+          <button autofocus>Закрыть</button>
+        </form>
+      </dialog>
+      <script id="role-data" type="application/json">[
+  {
+    "title": "Бухгалтер",
+    "points": [
+      "Формируйте закрывающие документы\nи авансовые отчеты в пару кликов",
+      "Создавайте, подписывайте и передавайте\nдокументы в любом удобном формате через ЭДО",
+      "Задайте параметры суточных для поездок —\nTrivio применит их при формировании счета",
+      "Связывайтесь с бухгалтерией Trivio\nдля консультации напрямую"
+    ],
+    "photo": "assets/role-accountant.webp",
+    "alt": "Бухгалтер с папкой и блокнотом в офисе"
+  },
+  {
+    "title": "Тревел-координатор",
+    "points": [
+      "Бронируйте услуги в одном сервисе\nпо ценам поставщиков",
+      "Согласовывайте поездки онлайн —\nбез звонков и email-писем",
+      "Устанавливайте лимиты трат\nи другие правила для сотрудников",
+      "Создавайте и подписывайте документы\nдля командировки прямо в системе"
+    ],
+    "photo": "assets/role-coordinator.webp",
+    "alt": "Тревел-координатор с синей папкой в офисе"
+  },
+  {
+    "title": "Руководитель",
+    "points": [
+      "Задавайте ограничения на билеты, отели, такси и трансфер —\nдля всей компании, разных отделов и конкретных сотрудников",
+      "Утверждайте поездки в один клик —\nв личном кабинете, почте или Telegram-боте",
+      "Получайте цены 500+ авиакомпаний\nи 3+ млн вариантов размещения без скрытых сборов",
+      "Отслеживайте траты в реальном времени\nи корректируйте тревел-бюджет"
+    ],
+    "photo": "assets/role-manager.webp",
+    "alt": "Руководитель в костюме и очках в офисе"
+  }
+]</script>
+    </main>
+    <template id="screen-support">
+      <div data-name="SUPPORT" class="screen" data-kind="support" style="background-color:#f6f8fc;position:relative;width:375px;height:812px;left:0;top:0;display:block;overflow:hidden" data-screen-layer="11713">
+        <div class="progressive-blur" style="position:absolute;background-image:linear-gradient(to bottom,var(--from),var(--to));--from:rgba(246,248,252,0);height:88px;--to:#c6c9d0;width:375px;left:0px;top:724px;display:block" data-screen-layer="11714">
+          <div class="progressive-blur" style="position:absolute;background-image:linear-gradient(to bottom,var(--from),var(--to));--from:rgba(246,248,252,0);height:88px;--to:#c6c9d0;left:0px;top:0px;width:375px;display:block" data-screen-layer="11715">
+            <div style="position:absolute;align-content:stretch;display:block;flex-direction:column;height:88px;align-items:center;justify-content:center;left:0px;top:0px;width:375px" data-screen-layer="11716">
+              <div style="align-content:stretch;display:block;gap:10px;align-items:flex-start;position:absolute;flex-shrink:0;width:335px;left:20px;top:24px;height:40px" data-screen-layer="11717">
+                <div style="background-color:rgba(255,255,255,0.8);align-content:stretch;display:block;flex:1 0 0;height:40px;align-items:center;justify-content:space-between;min-width:1px;position:absolute;border-radius:30px;left:0px;top:0px;width:265px" data-screen-layer="11718">
+                  <div style="align-content:stretch;display:block;gap:10px;align-items:center;position:absolute;flex-shrink:0;width:207px;left:15px;top:12.5px;height:15px" data-screen-layer="11719">
+                    <div data-name="icon container" style="position:absolute;flex-shrink:0;width:15px;height:15px;left:0px;top:0.0px;display:block" data-screen-layer="11720">
+                      <div data-name="info-circle" style="position:absolute;width:15px;height:15px;left:0px;top:0.0px;display:block" data-screen-layer="38">
+                        <img alt="" src="assets/phones/support-af6d7.svg" style="position:absolute;display:block;inset:0;max-width:none">
+                      </div>
+                    </div>
+                    <div style='overflow-wrap:break-word;display:flex;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:400;justify-content:center;line-height:0;font-style:normal;position:absolute;flex-shrink:0;color:#8394a7;font-size:12px;text-align:center;white-space:nowrap;left:25px;top:2.5px;width:144px;height:10px' data-screen-layer="11721">
+                      <p style="line-height:10px">Введите ваше сообщение</p>
+                    </div>
+                  </div>
+                </div>
+                <div style="background-color:#4361ee;align-content:stretch;display:block;height:40px;align-items:center;position:absolute;border-radius:30px;flex-shrink:0;left:275px;top:0px;width:60px" data-screen-layer="11722">
+                  <div data-name="tabler-icon-send" style="position:absolute;flex-shrink:0;width:20px;height:20px;left:20px;top:10px;display:block" data-screen-layer="11723">
+                    <img alt="" src="assets/phones/support-b2efd.svg" style="position:absolute;display:block;inset:0;max-width:none">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="progressive-blur" style="position:absolute;display:block;height:88px;align-items:center;justify-content:center;width:375px;left:0px;top:51.33203125px" data-screen-layer="11725">
+          <div style="display:contents">
+            <div style="display:contents">
+              <div style="position:absolute;display:block;align-items:center;justify-content:center;left:20px;top:18.999998750000003px;width:335px;height:50px" data-screen-layer="11726">
+                <div style="display:contents">
+                  <div style="display:contents">
+                    <div style="display:block;place-items:start;position:absolute;flex-shrink:0;left:0px;top:0.0px;width:50px;height:50px" data-screen-layer="11727">
+                      <div data-name="bg / 289x44 / search" style="position:absolute;width:50px;height:50px;left:0px;top:0.0px;display:block" data-screen-layer="11728">
+                        <div style="position:absolute;inset:-8%">
+                          <img alt="" height="58" src="assets/phones/support-85342.webp" width="58" style="display:block;max-width:none;width:100%;height:100%">
+                        </div>
+                      </div>
+                      <div data-name="majesticons:arrow-left-line" style="position:absolute;width:24px;height:24px;left:13px;top:13.0px;display:block" data-screen-layer="11729">
+                        <img alt="" src="assets/phones/support-3f499.svg" style="position:absolute;display:block;inset:0;max-width:none">
+                      </div>
+                    </div>
+                    <div style="display:block;place-items:start;position:absolute;flex-shrink:0;left:56px;top:0.0px;width:223px;height:50px" data-screen-layer="11730">
+                      <div data-name="bg / 289x44 / search" class="glass" style="height:50px;position:absolute;width:223px;left:0px;top:0.0px;display:block;border-radius:25px;backdrop-filter:blur(8px)" data-screen-layer="11731">
+                        <img alt="" height="50" src="assets/phones/original-support.svg" width="223" style="position:absolute;display:block;inset:0;max-width:none">
+                      </div>
+                      <div style="overflow-wrap:break-word;align-content:stretch;display:block;flex-direction:column;gap:6px;align-items:center;justify-content:center;font-style:normal;position:absolute;font-size:12px;text-align:center;width:179.90822px;white-space:nowrap;left:21.544920000000005px;top:10.0px;height:30px" data-screen-layer="11732">
+                        <div style='display:flex;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:700;justify-content:center;position:absolute;flex-shrink:0;color:#050505;left:8.955079999999995px;top:0.0px;width:162px;height:12px' data-screen-layer="11733">
+                          <p style="line-height:12px">Поездка в Санкт-Петербург</p>
+                        </div>
+                        <div style='display:flex;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:400;justify-content:center;position:absolute;flex-shrink:0;color:#8394a7;left:39.455079999999995px;top:18.0px;width:101px;height:12px' data-screen-layer="11734">
+                          <p style="line-height:12px">Чат с поддержкой</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display:block;place-items:start;position:absolute;flex-shrink:0;left:285px;top:0.0px;width:50px;height:50px" data-screen-layer="11735">
+                      <div data-name="bg / 289x44 / search" style="position:absolute;width:50px;height:50px;left:0px;top:0.0px;display:block" data-screen-layer="11736">
+                        <div style="position:absolute;inset:-8%">
+                          <img alt="" height="58" src="assets/phones/support-85342.webp" width="58" style="display:block;max-width:none;width:100%;height:100%">
+                        </div>
+                      </div>
+                      <div data-name="tabler-icon-dots-vertical" style="position:absolute;width:20px;height:20px;left:15px;top:15.0px;display:block" data-screen-layer="11737">
+                        <img alt="" src="assets/phones/support-5f441.svg" style="position:absolute;display:block;inset:0;max-width:none">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute;align-content:stretch;display:block;flex-direction:column;gap:16px;align-items:flex-start;width:345px;left:15px;top:159.33203px;height:481px" data-screen-layer="11739">
+          <div style="align-content:stretch;display:block;gap:10px;align-items:flex-end;position:absolute;flex-shrink:0;width:345px;left:0px;top:0.0px;height:64px" data-screen-layer="11740">
+            <div style="opacity:0;position:absolute;flex-shrink:0;width:30px;height:30px;left:0px;top:34.0px;display:block" data-screen-layer="11741">
+              <img alt="" height="30" src="assets/phones/support-04b1a.webp" width="30" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%">
+            </div>
+            <div class="glass" style="background-color:rgba(255,255,255,0.8);border-width:rgba(255,255,255,0.06);border-style:solid;align-content:stretch;display:block;flex:1 0 0;align-items:center;min-width:1px;position:absolute;border-bottom-left-radius:5px;border-bottom-right-radius:15px;border-top-left-radius:15px;border-top-right-radius:15px;left:40px;top:0.0px;width:305px;height:64px;backdrop-filter:blur(8px)" data-screen-layer="11742">
+              <div style='overflow-wrap:break-word;display:flex;flex:1 0 0;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:400;justify-content:center;line-height:0;min-width:1px;font-style:normal;position:absolute;font-size:12px;color:#000;left:16px;top:16.0px;width:278px;height:32px' data-screen-layer="11743">
+                <p style="line-height:16px;margin-bottom:0">Игорь, Добрый день!</p>
+                <p style="line-height:16px">Похоже, что ваш рейс только что отменили</p>
+              </div>
+            </div>
+          </div>
+          <div style="align-content:stretch;display:block;gap:10px;align-items:flex-end;position:absolute;flex-shrink:0;width:345px;left:0px;top:80.0px;height:64px" data-screen-layer="11744">
+            <div style="position:absolute;flex-shrink:0;width:30px;height:30px;left:0px;top:33.99999999999997px;display:block" data-screen-layer="11745">
+              <img alt="" height="30" src="assets/phones/support-56368.webp" width="30" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%">
+            </div>
+            <div class="glass" style="background-color:rgba(255,255,255,0.8);border-width:rgba(255,255,255,0.06);border-style:solid;align-content:stretch;display:block;flex:1 0 0;align-items:center;min-width:1px;position:absolute;border-bottom-left-radius:5px;border-bottom-right-radius:15px;border-top-left-radius:15px;border-top-right-radius:15px;left:40px;top:0.0px;width:305px;height:64px;backdrop-filter:blur(8px)" data-screen-layer="11746">
+              <div style='overflow-wrap:break-word;display:flex;flex:1 0 0;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:400;justify-content:center;line-height:0;min-width:1px;font-style:normal;position:absolute;font-size:12px;color:#000;left:16px;top:16.0px;width:278px;height:32px' data-screen-layer="11747">
+                <p style="line-height:16px">Есть рейс авиакомпании S7. Вылет из этого же аэропорта в 10:50. Оформить для Вас замену?</p>
+              </div>
+            </div>
+          </div>
+          <div style="align-content:stretch;display:block;gap:10px;align-items:flex-end;justify-content:flex-end;position:absolute;flex-shrink:0;width:345px;left:0px;top:159.99999999999997px;height:40px" data-screen-layer="11748">
+            <div style="opacity:0;position:absolute;flex-shrink:0;width:30px;height:30px;left:138px;top:10.0px;display:block" data-screen-layer="11749">
+              <img alt="" height="30" src="assets/phones/support-04b1a.webp" width="30" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%">
+            </div>
+            <div class="glass" style="display:block;align-items:center;justify-content:center;position:absolute;flex-shrink:0;left:178px;top:1.2500000252657628e-06px;width:167px;height:40px;backdrop-filter:blur(8px)" data-screen-layer="11750">
+              <div style="display:contents">
+                <div style="background-color:#3b4c8a;align-content:stretch;display:block;align-items:center;justify-content:flex-end;position:absolute;border-bottom-left-radius:15px;border-bottom-right-radius:2px;border-top-left-radius:15px;border-top-right-radius:15px;width:100%;left:0;top:0;height:100%">
+                  <div style="display:flex;align-items:center;justify-content:center;position:absolute;flex-shrink:0;left:15px;top:14.999998749999975px;width:128px;height:10px;flex-direction:column" data-screen-layer="11751">
+                    <div style="flex:none">
+                      <div style='overflow-wrap:break-word;display:flex;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:400;justify-content:center;line-height:0;font-style:normal;position:relative;font-size:12px;color:#fff;white-space:nowrap'>
+                        <p style="line-height:10px">Да, давайте оформлять</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="align-content:stretch;display:block;gap:10px;align-items:flex-end;position:absolute;flex-shrink:0;width:345px;left:0px;top:215.99999999999997px;height:209px" data-screen-layer="11752">
+            <div style="position:absolute;flex-shrink:0;width:30px;height:30px;left:0px;top:179.00000000000006px;display:block" data-screen-layer="11753">
+              <img alt="" height="30" src="assets/phones/support-56368.webp" width="30" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%">
+            </div>
+            <div style="display:block;line-height:0;place-items:start;position:absolute;flex-shrink:0;left:40px;top:0.0px;width:305px;height:209px" data-screen-layer="11754">
+              <div style="height:209px;position:absolute;width:305px;left:0px;top:0.0px;display:block" data-screen-layer="11755">
+                <div data-name="bg / gray card / 3" style="position:absolute;background-color:#fff;height:209px;border-radius:20px;width:305px;left:0px;top:0.0px;display:block" data-screen-layer="11756"></div>
+              </div>
+              <div style="display:block;height:0px;align-items:center;justify-content:center;position:absolute;width:305px;left:0px;top:142.00000125000003px" data-screen-layer="11757">
+                <div style="flex:none;--rot:180deg;transform:translate(var(--tx,0),var(--ty,0)) rotate(var(--rot,0deg)) scaleY(var(--sy,1))">
+                  <div style="height:0;position:relative;width:305px">
+                    <div style="position:absolute;inset:-1px 0 0 0">
+                      <img alt="" src="assets/phones/support-24d8e.svg" style="display:block;max-width:none">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="height:10.21973px;position:absolute;width:52.02832px;left:236px;top:19.0px;display:block" data-screen-layer="11758">
+                <img alt="" src="assets/phones/support-f65ed.svg" style="position:absolute;display:block;inset:0;max-width:none">
+              </div>
+              <div style="display:block;place-items:start;position:absolute;left:20px;top:15.0px;width:67px;height:22px" data-screen-layer="11760">
+                <div style="background-color:#00b300;height:22px;opacity:0.05000000074505806;position:absolute;border-radius:6px;width:67px;left:0px;top:0.0px;display:block" data-screen-layer="11761"></div>
+                <div style='overflow-wrap:break-word;display:flex;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:400;justify-content:center;font-style:normal;position:absolute;color:#00b300;font-size:10px;white-space:nowrap;left:5px;top:5.0px;width:57px;height:12px' data-screen-layer="11762">
+                  <p style="line-height:12px">Оформлено</p>
+                </div>
+              </div>
+              <div style='overflow-wrap:break-word;display:flex;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:700;justify-content:center;font-style:normal;position:absolute;color:#050505;font-size:12px;white-space:nowrap;left:20px;top:52.0px;width:163px;height:12px' data-screen-layer="11763">
+                <p style="line-height:12px">Москва → Санкт-Петербург</p>
+              </div>
+              <div style='overflow-wrap:break-word;display:flex;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:400;justify-content:center;font-style:normal;position:absolute;color:#050505;font-size:10px;white-space:nowrap;left:41px;top:77.0px;width:88px;height:10px' data-screen-layer="11764">
+                <p style="line-height:10px">S7 Airlines, Эконом</p>
+              </div>
+              <div data-name="S_FC_RGB 1" style="position:absolute;width:16px;height:16px;left:20px;top:74.0px;display:block" data-screen-layer="11765">
+                <img alt="" src="assets/phones/support-89552.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%">
+              </div>
+              <div data-name="Vector" style="height:24.67578px;position:absolute;width:66.74219px;left:20.40039px;top:101.42188000000004px;display:block" data-screen-layer="11766">
+                <img alt="" src="assets/phones/support-0eb26.svg" style="position:absolute;display:block;inset:0;max-width:none">
+              </div>
+              <div style="height:40px;position:absolute;width:275px;left:15px;top:156.00000000000006px;display:block" data-screen-layer="11767">
+                <div data-name="bg / gray card / 4" class="glass" style="position:absolute;background-color:#4361ee;height:38px;border-radius:45px;width:265px;left:5px;top:1.0px;display:block;backdrop-filter:blur(8px)" data-screen-layer="11768"></div>
+                <div style='overflow-wrap:break-word;position:absolute;display:flex;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:400;justify-content:center;line-height:0;font-style:normal;font-size:12px;text-align:center;color:#fff;white-space:nowrap;left:86px;top:14.0px;width:105px;height:12px' data-screen-layer="11769">
+                  <p style="line-height:1">Перейти к поездке</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="align-content:stretch;display:block;gap:10px;align-items:flex-end;justify-content:flex-end;position:absolute;flex-shrink:0;width:345px;left:0px;top:441.0px;height:40px" data-screen-layer="11770">
+            <div style="opacity:0;position:absolute;flex-shrink:0;width:30px;height:30px;left:200px;top:10.0px;display:block" data-screen-layer="11771">
+              <img alt="" height="30" src="assets/phones/support-04b1a.webp" width="30" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%">
+            </div>
+            <div class="glass" style="display:block;align-items:center;justify-content:center;position:absolute;flex-shrink:0;left:240px;top:1.249999968422344e-06px;width:105px;height:40px;backdrop-filter:blur(8px)" data-screen-layer="11772">
+              <div style="display:contents">
+                <div style="background-color:#3b4c8a;align-content:stretch;display:block;align-items:center;justify-content:flex-end;position:absolute;border-bottom-left-radius:15px;border-bottom-right-radius:2px;border-top-left-radius:15px;border-top-right-radius:15px;width:100%;left:0;top:0;height:100%">
+                  <div style="display:flex;align-items:center;justify-content:center;position:absolute;flex-shrink:0;left:15px;top:14.999998750000032px;width:66px;height:10px;flex-direction:column" data-screen-layer="11773">
+                    <div style="flex:none">
+                      <div style='overflow-wrap:break-word;display:flex;flex-direction:column;font-family:"TT Norms", "Flight Symbols", sans-serif;font-weight:400;justify-content:center;line-height:0;font-style:normal;position:relative;font-size:12px;color:#fff;white-space:nowrap'>
+                        <p style="line-height:10px">Благодарю!</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>

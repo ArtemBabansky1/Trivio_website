@@ -28,7 +28,7 @@ app.use('/admin-icons',express.static(path.join(cms,'node_modules/lucide-static/
 app.use('/thumbnails',express.static(path.join(cms,'thumbs')))
 app.use('/assets',express.static(path.join(root,'assets'),{maxAge:'1h'}))
 app.use('/fonts',express.static(path.join(root,'fonts'),{maxAge:'7d'}))
-const siteFiles=['corners.js','hero-fluid.js','layout.css','lock-screen.html','motion.css','page.js','phones.js','policies.js','reveal.js','site.css','tokens.css','trip-picker.js']
+const siteFiles=['corners.js','hero-fluid.js','layout.css','lock-screen.html','motion.css','page.js','phones.js','policies.js','reveal.js','site.css','tokens.css','trip-picker.js','v2.css','v3.css','v3-integrations.js','version-switcher.css','version-switcher.js']
 const mimeTypes={'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8'}
 function sendCompressed(req,res,buf,type,cacheControl){
   res.set('Cache-Control',cacheControl).set('Vary','Accept-Encoding').type(type)
@@ -63,7 +63,9 @@ function homepage() {
   return html
 }
 let publicHTML=homepage()
-app.get(['/','/index.html'],(req,res)=>sendCompressed(req,res,Buffer.from(publicHTML,'utf8'),'text/html; charset=utf-8','no-cache'))
+app.get(['/','/index.html','/v1','/v1/'],(req,res)=>sendCompressed(req,res,Buffer.from(publicHTML,'utf8'),'text/html; charset=utf-8','no-cache'))
+app.get(['/v2','/v2/','/v2.html'],(req,res)=>sendCompressed(req,res,fs.readFileSync(path.join(root,'v2.html')),'text/html; charset=utf-8','no-cache'))
+app.get(['/v3','/v3/','/v3.html'],(req,res)=>sendCompressed(req,res,fs.readFileSync(path.join(root,'v3.html')),'text/html; charset=utf-8','no-cache'))
 app.get('/tracking.js',(_,res)=>res.sendFile(path.join(cms,'server','tracking.js')))
 app.use('/api',(_,res,next)=>{res.set('Cache-Control','no-store');next()})
 app.post('/api/login',async(req,res)=>{

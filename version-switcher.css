@@ -1,0 +1,91 @@
+/* Floating top-left Version Switcher (V1 / V2 / V3) across all 3 landing versions */
+.trivio-ver-switch {
+  position: fixed;
+  top: 20px;
+  left: 12px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  padding: 3px 3px 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(25, 25, 25, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  font-family: 'TT Neoris', Arial, sans-serif;
+  user-select: none;
+}
+
+.trivio-ver-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.15px;
+  color: #757b83;
+  margin-right: 3px;
+}
+
+.trivio-ver-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: #464646;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.trivio-ver-btn:hover {
+  background: rgba(0, 85, 254, 0.08);
+  color: #0055fe;
+  filter: none;
+}
+
+.trivio-ver-btn[aria-current="page"] {
+  background: #0055fe;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.trivio-ver-btn:focus-visible {
+  outline: 2px solid #0055fe;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1240px) {
+  .trivio-ver-switch {
+    padding: 3px;
+  }
+  .trivio-ver-label {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .trivio-ver-switch {
+    top: 10px;
+    left: 10px;
+    height: 30px;
+  }
+  .trivio-ver-btn {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    font-size: 11.5px;
+  }
+}
+
+@media print {
+  .trivio-ver-switch {
+    display: none;
+  }
+}

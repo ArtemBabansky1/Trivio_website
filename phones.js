@@ -33,16 +33,13 @@
   }
 
   function updateMacOSClock() {
-    const timeEl = document.getElementById('macos-time');
-    const dateEl = document.getElementById('macos-date');
-    if (!timeEl && !dateEl) return;
     const now = new Date();
-    if (timeEl) timeEl.textContent = formatLocalTime();
-    if (dateEl) {
-      const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-      const months = ['янв.', 'фев.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сен.', 'окт.', 'ноя.', 'дек.'];
-      dateEl.textContent = days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()];
-    }
+    const timeText = formatLocalTime();
+    const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+    const months = ['янв.', 'фев.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сен.', 'окт.', 'ноя.', 'дек.'];
+    const dateText = days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()];
+    document.querySelectorAll('#macos-time, [data-macos-time]').forEach(el => { el.textContent = timeText; });
+    document.querySelectorAll('#macos-date, [data-macos-date]').forEach(el => { el.textContent = dateText; });
   }
   updateMacOSClock();
   (function tickMacOSClock() {
@@ -102,6 +99,154 @@
     setTimeout(playMacBook, 480);
   }
 
+  // V2 Pocket MacBook (Loyalty UI, Figma 8062:4161) + Vector SVG iPhone with live clock & arriving MAX notification.
+  const pocketMbViewport = document.getElementById('pocket-macbook-ui');
+  if (pocketMbViewport) {
+    const lpDash = pocketMbViewport.querySelector('.lp-dashboard');
+    const scalePocketDash = () => {
+      const w = pocketMbViewport.clientWidth;
+      if (w > 0 && lpDash) lpDash.style.transform = 'scale(' + (w / 1440) + ')';
+    };
+    scalePocketDash();
+    new ResizeObserver(scalePocketDash).observe(pocketMbViewport);
+
+    const numFmt = new Intl.NumberFormat('ru-RU', { useGrouping: 'always' });
+    const animatePocketCounters = () => {
+      lpDash.querySelectorAll('[data-lp-count]').forEach((el, idx) => {
+        const target = Number(el.dataset.lpCount);
+        if (!Number.isFinite(target)) return;
+        const start = performance.now() + 420 + idx * 110;
+        const dur = 950;
+        const step = (now) => {
+          const p = Math.max(0, Math.min(1, (now - start) / dur));
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = numFmt.format(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = numFmt.format(target);
+        };
+        requestAnimationFrame(step);
+      });
+    };
+
+    const playPocketMacBook = () => {
+      if (reduced.matches || !lpDash) return;
+      const topEls = [...lpDash.querySelectorAll('[data-lp-anim="top"]')];
+      const botEls = [...lpDash.querySelectorAll('[data-lp-anim="bottom"]')];
+      const rows = [...lpDash.querySelectorAll('[data-lp-row]')];
+      topEls.forEach((el, i) => {
+        el.animate(
+          [{ translate: '0 -38px', opacity: 0 }, { translate: '0 0', opacity: 1 }],
+          { delay: 140 + i * 95, duration: 860, fill: 'backwards', easing: travel }
+        );
+      });
+      botEls.forEach((el) => {
+        const order = Math.max(0, Number(el.dataset.lpOrder || 2) - 2);
+        el.animate(
+          [
+            { translate: '0 88px', opacity: 0 },
+            { translate: '0 -3px', opacity: 1, offset: .82 },
+            { translate: '0 0', opacity: 1 }
+          ],
+          { delay: 220 + order * 95, duration: 1080, fill: 'backwards', easing: travel }
+        );
+      });
+      rows.forEach((row, i) => {
+        row.animate(
+          [{ translate: '0 22px', opacity: 0 }, { translate: '0 0', opacity: 1 }],
+          { delay: 560 + i * 85, duration: 640, fill: 'backwards', easing: settle }
+        );
+      });
+      animatePocketCounters();
+    };
+
+    const pocketHost = document.getElementById('v2-pocket') || pocketMbViewport;
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        obs.disconnect();
+        playPocketMacBook();
+      }, { threshold: 0.16 });
+      obs.observe(pocketHost);
+    } else {
+      playPocketMacBook();
+    }
+  }
+
+  const pocketIphone = document.getElementById('v2-pocket-iphone');
+  if (pocketIphone) {
+    const statusTimeEl = document.getElementById('pocket-ios-status-time');
+    const lockTimeEl = document.getElementById('pocket-ios-time');
+    const lockDateEl = document.getElementById('pocket-ios-date');
+    const notifEl = document.getElementById('pocket-ios-notif');
+
+    const updatePocketIosClock = () => {
+      const t = formatLocalTime();
+      const d = formatLocalDate();
+      if (statusTimeEl) statusTimeEl.textContent = t;
+      if (lockTimeEl) lockTimeEl.textContent = t;
+      if (lockDateEl) lockDateEl.textContent = d;
+    };
+    updatePocketIosClock();
+    clockListeners.add(updatePocketIosClock);
+
+    const notifSpring = 'linear(0,.0314,.1086,.2111,.3239,.4369,.5433,.6392,.7227,.7932,.8511,.8975,.9336,.961,.9811,.9952,1.0047,1.0106,1.0138,1.0151,1.015,1.0141,1.0127,1.011,1.0093,1.0076,1.0061,1.0047,1.0036,1.0026,1.0018,1.0012,1,1)';
+    let notifAnim = null;
+    let sheenTimer = 0;
+
+    const playNotifArrival = (delayMs = 0) => {
+      if (!notifEl) return;
+      clearTimeout(sheenTimer);
+      notifAnim?.cancel();
+      notifEl.classList.remove('is-shimmer');
+      if (reduced.matches) {
+        notifEl.classList.add('is-arrived');
+        return;
+      }
+      notifEl.classList.add('is-arrived');
+      notifAnim = notifEl.animate(
+        [
+          { opacity: 0, transform: 'translate3d(0, -18px, 0) scale(0.96)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+        ],
+        {
+          delay: delayMs,
+          duration: 820,
+          fill: 'backwards',
+          easing: notifSpring
+        }
+      );
+      notifAnim.finished.then(() => {
+        sheenTimer = setTimeout(() => {
+          notifEl.classList.remove('is-shimmer');
+          void notifEl.offsetWidth;
+          notifEl.classList.add('is-shimmer');
+        }, 120);
+      }).catch(() => {});
+    };
+
+    if (reduced.matches) {
+      if (notifEl) notifEl.classList.add('is-arrived');
+    } else if ('IntersectionObserver' in window) {
+      const pocketHost = document.getElementById('v2-pocket') || pocketIphone;
+      const obs = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        obs.disconnect();
+        playNotifArrival(980);
+      }, { threshold: 0.16 });
+      obs.observe(pocketHost);
+    } else {
+      playNotifArrival(450);
+    }
+
+    pocketIphone.addEventListener('click', () => playNotifArrival(0));
+    pocketIphone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        playNotifArrival(0);
+      }
+    });
+  }
+
   function formatLocalDate() {
     const str = new Intl.DateTimeFormat('ru-RU', {
       weekday: 'long',
@@ -159,7 +304,35 @@
     [15, 411, 345, 50, 24, .32], [15, 476, 310, 208, 20, .40], [340, 476, 310, 208, 20, .48],
   ];
 
-  // Replace baked "14:04" using the poster's own adjacent status-bar pixels (zero color mismatch).
+  // Crisp iOS battery icon matching #v2-pocket-iphone (translucent shell + inset fill + terminal nub).
+  function drawIosBattery(ctx, x, y) {
+    const rrect = (rx, ry, rw, rh, rr) => {
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(rx, ry, rw, rh, rr);
+      else ctx.rect(rx, ry, rw, rh);
+    };
+    ctx.save();
+    rrect(x + 0.55, y + 0.55, 22.9, 10.9, 3.2);
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = 'rgba(5, 5, 5, 0.38)';
+    ctx.stroke();
+    rrect(x + 2.55, y + 2.55, 18.9, 6.9, 1.7);
+    ctx.fillStyle = '#050505';
+    ctx.fill();
+    ctx.beginPath();
+    const nx = x + 25.0;
+    const ny = y + 3.9;
+    const nh = 4.2;
+    ctx.moveTo(nx, ny);
+    ctx.bezierCurveTo(nx + 1.0, ny + 0.28, nx + 1.55, ny + 1.1, nx + 1.55, ny + nh / 2);
+    ctx.bezierCurveTo(nx + 1.55, ny + nh - 1.1, nx + 1.0, ny + nh - 0.28, nx, ny + nh);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(5, 5, 5, 0.45)';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Replace baked "14:04" and solid battery using the poster's own adjacent status-bar pixels (zero color mismatch).
   function paintStatusClock(ctx, poster) {
     ctx.save();
     ctx.drawImage(
@@ -172,6 +345,13 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(formatLocalTime(), 66.5, 27.5);
+    // Replace baked solid battery (322.16..349.10, 21.05..33.43) with crisp iOS battery matching Pocket iPhone.
+    ctx.drawImage(
+      poster,
+      60.32 + 318 * 1211.36 / 375, 62 + 19 * 2623 / 812, 2.5 * 1211.36 / 375, 17 * 2623 / 812,
+      320, 19, 32, 17
+    );
+    drawIosBattery(ctx, 322.2, 21.55);
     ctx.restore();
   }
 
@@ -325,7 +505,7 @@
     return { canvas, draw };
   }
 
-  // Persistent live status-bar clock overlay for support & flights phones (zero background seam).
+  // Persistent live status-bar clock + crisp iOS battery overlay for support & flights phones (zero background seam).
   async function attachStatusClock(host) {
     const poster = host.querySelector(':scope > img');
     if (!poster) return;
@@ -350,6 +530,20 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(formatLocalTime(), 26.5, 11.5);
     };
+    const battCanvas = document.createElement('canvas');
+    const battRatio = 3;
+    battCanvas.width = 32 * battRatio;
+    battCanvas.height = 17 * battRatio;
+    battCanvas.className = 'phone-live-battery';
+    battCanvas.setAttribute('aria-hidden', 'true');
+    const battCtx = battCanvas.getContext('2d');
+    battCtx.scale(battRatio, battRatio);
+    battCtx.drawImage(
+      poster,
+      60.32 + 318 * 1211.36 / 375, 62 + 19 * 2623 / 812, 2.5 * 1211.36 / 375, 17 * 2623 / 812,
+      0, 0, 32, 17
+    );
+    drawIosBattery(battCtx, 2.2, 2.55);
     const size = () => {
       const width = parseFloat(getComputedStyle(poster).width);
       const height = width * 2748 / 1332;
@@ -357,12 +551,16 @@
       canvas.style.top = (height * (62 + 16 * 2623 / 812) / 2748) + 'px';
       canvas.style.width = (width * (58 * 1211.36 / 375) / 1332) + 'px';
       canvas.style.height = (height * (22 * 2623 / 812) / 2748) + 'px';
+      battCanvas.style.left = (width * (60.32 + 320 * 1211.36 / 375) / 1332) + 'px';
+      battCanvas.style.top = (height * (62 + 19 * 2623 / 812) / 2748) + 'px';
+      battCanvas.style.width = (width * (32 * 1211.36 / 375) / 1332) + 'px';
+      battCanvas.style.height = (height * (17 * 2623 / 812) / 2748) + 'px';
     };
     draw();
     size();
     new ResizeObserver(size).observe(host);
     clockListeners.add(draw);
-    host.append(canvas);
+    host.append(canvas, battCanvas);
   }
 
   async function mount(host, kind) {
